@@ -46,7 +46,7 @@ Free, no account and no key.
 - Live demo: https://anishmanchanda.github.io/hack-hackthefashion-global-26/. A static replay of saved Clothsy results and simulator tests. It takes no uploads and makes no API calls.
 - Full app: clone https://github.com/anishmanchanda/hack-hackthefashion-global-26 and run `./run.sh` (macOS or Linux, Python 3.10–3.13), then open http://localhost:8000. The simulator, uploads, render checker and catalogue work without a key. Live rendering needs your own `CLOTHSY_API_KEY` and costs one credit per render, two with a retry.
 
-Judging runs until 8 January 2027.
+Judging runs from 22 to 29 January 2027.
 
 ## Disclosures
 
