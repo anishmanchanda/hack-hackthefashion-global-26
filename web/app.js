@@ -304,7 +304,7 @@ async function ownCheck(e) {
 // ---------- catalogue ----------
 const ADV = { offer: "Offer", review: "Review first", hold: "Do not offer", error: "Could not render", running: "Checking" };
 const CELL = { shown: "Passed", caution: "Unsure", held: "Held back", error: "Error" };
-const CHK = { arms: "arm spacing", body: "shoulders and arms", face: "face", skin: "skin", pose: "pose", colour: "colour", pattern: "pattern", outfit: "outfit" };
+const CHK = { arms: "arm spacing", body: "shoulders and arms", face: "face", skin: "skin", pose: "pose", colour: "colour", pattern: "pattern", outfit: "outfit", waist: "waist outline", hips: "hip outline" };
 async function runBatch(e) {
   e.preventDefault();
   const out = $("#batch-out"), err = $("#batch-error"), b = $(".primary", e.target), people = [...document.querySelectorAll("#batch-people input:checked")].map(i => i.value);

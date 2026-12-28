@@ -44,7 +44,8 @@
   {
    "say": "Each top is tried on three drawn people. The table says which tops can be offered, which need a look, and which to leave out, with a file to export.",
    "do": "click",
-   "selector": "#batch-form button.primary"
+   "selector": "#batch-form button.primary",
+   "until": "#csv:not([hidden])"
   },
   {
    "say": "Test results lists the misses and false alarms on simulated images. Accuracy on real people has not been measured.",

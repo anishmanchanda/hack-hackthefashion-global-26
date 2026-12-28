@@ -360,8 +360,18 @@ def batch_fault(gid: str, pid: str, seed: int, rate: float, attempt: int) -> str
     return str(rng.choice([f for f in FAULTS if not (f in NEEDS_PATTERN and plain) and not (f in NEEDS_PLAIN and not plain)]))
 
 
+_cells: dict[str, tuple] = {}
+
+
 def batch_cell(b: dict, gid: str, pid: str, ask: BatchAsk):
     if b.get("stop"):
+        return
+    sample = pid in P.BY_ID and gid in G.BY_ID and ask.source != "live"
+    key = f"{gid}|{pid}|{ask.source}|{ask.loose}|{ask.seed}|{ask.mistake_rate}"
+    if sample and key in _cells:                                # the same samples and settings always give the same cell
+        cell, thumb = _cells[key]
+        b["thumbs"][cell["thumb"]] = thumb
+        b["cells"][f"{gid}|{pid}"] = cell
         return
     a = Ask(person=pid, garment=gid, source=ask.source, loose=ask.loose, seed=zlib.crc32(f"{gid}{pid}{ask.seed}".encode()) % 1_000_000)
     try:
@@ -375,6 +385,8 @@ def batch_cell(b: dict, gid: str, pid: str, ask: BatchAsk):
         im = best.image
         thumbs = owner.thumbnails if owner else b["thumbs"]
         thumbs[cell["thumb"]] = cv2.resize(im, (240, int(240 * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_AREA)
+        if sample and not owner and len(_cells) < 500:
+            _cells[key] = cell, thumbs[cell["thumb"]]
     except Exception as e:
         cell = {"status": "error", "attempts": 0, "reasons": [getattr(e, "detail", None) or "The render could not be made."], "checks": [], "values": {}, "thumb": None}
     b["cells"][f"{gid}|{pid}"] = cell
