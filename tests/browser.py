@@ -34,11 +34,17 @@ class Browser:
     def __init__(self):
         self.tmp = tempfile.mkdtemp(prefix="mirror-ui-")
         self.proc, port, self.name = self._start()
-        page = next(t for t in json.loads(wait_http(f"http://127.0.0.1:{port}/json/list", self.proc, 10)) if t["type"] == "page")
-        self.ws = connect(page["webSocketDebuggerUrl"], max_size=None, origin=f"http://127.0.0.1:{port}")
-        self.n, self.errors = itertools.count(1), []
-        for d in ("Page", "Runtime", "Log"):
-            self.call(d + ".enable")
+        try:
+            page = next(t for t in json.loads(wait_http(f"http://127.0.0.1:{port}/json/list", self.proc, 10)) if t["type"] == "page")
+            self.ws = connect(page["webSocketDebuggerUrl"], max_size=None, origin=f"http://127.0.0.1:{port}")
+            self.n, self.errors = itertools.count(1), []
+            for d in ("Page", "Runtime", "Log"):
+                self.call(d + ".enable")
+        except Exception as e:
+            # A browser that starts and then drops the connection is as unusable as one that never starts.
+            self.proc.kill()
+            shutil.rmtree(self.tmp, ignore_errors=True)
+            raise OSError(f"Chromium unavailable: {e}") from e
 
     def _start(self):
         names = [os.environ.get("BROWSER_BIN"), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium",

@@ -9,6 +9,7 @@ import secrets
 import threading
 import time
 import zlib
+from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
@@ -230,7 +231,25 @@ def live_render(photo, product, title="") -> np.ndarray:
     return images.load(clothsy.try_on(images.jpeg(photo, 95), images.jpeg(product, 95), title), max_side=1600)
 
 
+_kept: OrderedDict[str, tuple] = OrderedDict()
+
+
 def do_tryon(ask: Ask, s, fault_for=None) -> tuple[pipeline.TryOn, np.ndarray, np.ndarray]:
+    """Built-in samples always give the same answer, so theirs is kept. Uploads and live renders never are."""
+    own = ask.person.startswith("upload:") or ask.garment.startswith("upload:") or ask.source == "live" or fault_for
+    if own:
+        return _do_tryon(ask, s, fault_for)
+    key = ask.model_dump_json()
+    got = _kept.get(key)
+    if got is None:
+        got = _kept[key] = (*_do_tryon(ask, s), ask.saved_id)
+        if len(_kept) > 24:
+            _kept.popitem(last=False)
+    *got, ask.saved_id = got
+    return tuple(got)
+
+
+def _do_tryon(ask: Ask, s, fault_for=None) -> tuple[pipeline.TryOn, np.ndarray, np.ndarray]:
     photo, product, cloth, person, garment, loose = _resolve(ask, s)
     if ask.fault and ask.fault not in FAULTS:
         raise HTTPException(422, "Unknown mistake.")

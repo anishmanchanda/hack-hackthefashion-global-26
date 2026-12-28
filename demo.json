@@ -1,10 +1,55 @@
-{"steps": [
- {"say": "Honest Mirror checks a virtual try-on before anyone relies on it. The person here is drawn by code. The try-on is a saved Clothsy result.", "do": "goto", "text": "/"},
- {"say": "Only a striped top was requested, but the trousers disappeared. The app holds the image back and marks the legs.", "do": "wait", "selector": "#result .mark.changed"},
- {"say": "The measurements sit behind one control. Each check reads matches, changed or unsure, with its limit.", "do": "click", "selector": "#result summary"},
- {"say": "A separate saved request used a title ending in top only. The trousers stayed. Seven renders are too few to say why.", "do": "click", "selector": "#result .compare-title"},
- {"say": "To show the retry, we switch to the local simulator, which stands in for Clothsy.", "do": "click", "selector": "#result .choose"},
- {"say": "This example narrows the shoulders on purpose. The check catches it and tries once more, with the mistake switched off.", "do": "click", "selector": "#shoulders"},
- {"say": "The first attempt is still there to inspect, with the changed area marked.", "do": "click", "selector": "#result .tabs button[data-i='0']"},
- {"say": "Test results lists the misses and false alarms on simulated images. Accuracy on real people has not been measured.", "do": "click", "selector": "nav a[href='#tests']"}
-]}
+{
+ "rehearse": true,
+ "steps": [
+  {
+   "say": "Honest Mirror checks a virtual try-on before anyone relies on it. The person here is drawn by code. The try-on is a saved Clothsy result.",
+   "do": "goto",
+   "text": "/"
+  },
+  {
+   "say": "Only a striped top was requested, but the trousers disappeared. The app holds the image back and marks the legs.",
+   "do": "wait",
+   "selector": "#result .mark.changed"
+  },
+  {
+   "say": "The measurements sit behind one control. Each check reads matches, changed or unsure, with its limit.",
+   "do": "click",
+   "selector": "#result summary"
+  },
+  {
+   "say": "A separate saved request used a title ending in top only. The trousers stayed. Seven renders are too few to say why.",
+   "do": "click",
+   "selector": "#result .compare-title"
+  },
+  {
+   "say": "To show the retry, we switch to the local simulator, which stands in for Clothsy.",
+   "do": "click",
+   "selector": "#result .choose"
+  },
+  {
+   "say": "This example narrows the shoulders on purpose. The check catches it and tries once more, with the mistake switched off.",
+   "do": "click",
+   "selector": "#shoulders"
+  },
+  {
+   "say": "The first attempt is still there to inspect, with the changed area marked.",
+   "do": "click",
+   "selector": "#result .tabs button[data-i='0']"
+  },
+  {
+   "say": "A shop can run its whole catalogue before launch. Here the simulator makes a mistake in three renders out of ten, on purpose.",
+   "do": "click",
+   "selector": "nav a[href='#catalogue']"
+  },
+  {
+   "say": "Each top is tried on three drawn people. The table says which tops can be offered, which need a look, and which to leave out, with a file to export.",
+   "do": "click",
+   "selector": "#batch-form button.primary"
+  },
+  {
+   "say": "Test results lists the misses and false alarms on simulated images. Accuracy on real people has not been measured.",
+   "do": "click",
+   "selector": "nav a[href='#tests']"
+  }
+ ]
+}
