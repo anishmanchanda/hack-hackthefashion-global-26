@@ -1,0 +1,58 @@
+{
+ "limits": {
+  "skin": [
+   2.0,
+   2.5
+  ],
+  "colour": [
+   2.5,
+   3.12
+  ],
+  "body": [
+   3.0,
+   3.75
+  ],
+  "body_torso": [
+   5.95,
+   7.44
+  ],
+  "face": [
+   3.51,
+   4.39
+  ],
+  "pose": [
+   6.28,
+   7.85
+  ],
+  "outfit": [
+   6.0,
+   7.5
+  ],
+  "pattern": [
+   10.45,
+   13.06
+  ],
+  "pattern_plain": [
+   3.0,
+   3.75
+  ],
+  "pattern_fine": [
+   30.0,
+   37.5
+  ]
+ },
+ "from": "96 faithful simulated renders",
+ "margin": 1.25,
+ "floors": {
+  "skin": 2.0,
+  "colour": 2.5,
+  "body": 3.0,
+  "body_torso": 3.0,
+  "face": 3.0,
+  "pose": 4.0,
+  "outfit": 6.0,
+  "pattern": 10.0,
+  "pattern_plain": 3.0,
+  "pattern_fine": 30.0
+ }
+}

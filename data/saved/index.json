@@ -1,0 +1,58 @@
+[
+ {
+  "id": "ana_sun-print_0",
+  "person": "ana",
+  "garment": "sun-print",
+  "file": "ana_sun-print_0.jpg",
+  "recorded": "2026-12-23",
+  "title": "Sunrise print"
+ },
+ {
+  "id": "ana_breton_0",
+  "person": "ana",
+  "garment": "breton",
+  "file": "ana_breton_0.jpg",
+  "recorded": "2026-12-23",
+  "title": "Breton stripe"
+ },
+ {
+  "id": "ben_breton_0",
+  "person": "ben",
+  "garment": "breton",
+  "file": "ben_breton_0.jpg",
+  "recorded": "2026-12-23",
+  "title": "Breton stripe"
+ },
+ {
+  "id": "chi_sun-print_0",
+  "person": "chi",
+  "garment": "sun-print",
+  "file": "chi_sun-print_0.jpg",
+  "recorded": "2026-12-23",
+  "title": "Sunrise print"
+ },
+ {
+  "id": "chi_breton_0",
+  "person": "chi",
+  "garment": "breton",
+  "file": "chi_breton_0.jpg",
+  "recorded": "2026-12-23",
+  "title": "Breton stripe"
+ },
+ {
+  "id": "ana_breton_1",
+  "person": "ana",
+  "garment": "breton",
+  "file": "ana_breton_1.jpg",
+  "title": "Breton stripe T-shirt (top only)",
+  "recorded": "2026-12-23"
+ },
+ {
+  "id": "chi_sun-print_1",
+  "person": "chi",
+  "garment": "sun-print",
+  "file": "chi_sun-print_1.jpg",
+  "title": "Sunrise print T-shirt (top only)",
+  "recorded": "2026-12-23"
+ }
+]

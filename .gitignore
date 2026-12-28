@@ -1,0 +1,10 @@
+.venv/
+.cache/
+node_modules/
+var/
+.env
+__pycache__/
+.pytest_cache/
+.hackpilot/
+.claude/
+.DS_Store

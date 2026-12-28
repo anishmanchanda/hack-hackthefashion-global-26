@@ -1,0 +1,5624 @@
+{
+ "clean": {
+  "n": 96,
+  "changed": 0,
+  "unsure": 5,
+  "matches": 91,
+  "false_alarm_ci": [
+   0,
+   0.0385
+  ]
+ },
+ "altered": {
+  "n": 240,
+  "changed": 222,
+  "unsure": 17,
+  "matches": 1,
+  "caught_ci": [
+   0.8846,
+   0.952
+  ],
+  "right_reason": 218
+ },
+ "faults": [
+  {
+   "fault": "narrow_shoulders",
+   "label": "Narrows the shoulders",
+   "check": "body",
+   "n": 24,
+   "changed": 17,
+   "unsure": 7,
+   "matches": 0,
+   "right_reason": 14,
+   "mild": {
+    "n": 13,
+    "changed": 9,
+    "unsure": 4,
+    "matches": 0
+   },
+   "strong": {
+    "n": 11,
+    "changed": 8,
+    "unsure": 3,
+    "matches": 0
+   }
+  },
+  {
+   "fault": "slim_face",
+   "label": "Slims the face",
+   "check": "face",
+   "n": 24,
+   "changed": 24,
+   "unsure": 0,
+   "matches": 0,
+   "right_reason": 24,
+   "mild": {
+    "n": 12,
+    "changed": 12,
+    "unsure": 0,
+    "matches": 0
+   },
+   "strong": {
+    "n": 12,
+    "changed": 12,
+    "unsure": 0,
+    "matches": 0
+   }
+  },
+  {
+   "fault": "lighten_skin",
+   "label": "Lightens the skin",
+   "check": "skin",
+   "n": 24,
+   "changed": 23,
+   "unsure": 1,
+   "matches": 0,
+   "right_reason": 23,
+   "mild": {
+    "n": 12,
+    "changed": 11,
+    "unsure": 1,
+    "matches": 0
+   },
+   "strong": {
+    "n": 12,
+    "changed": 12,
+    "unsure": 0,
+    "matches": 0
+   }
+  },
+  {
+   "fault": "darken_skin",
+   "label": "Darkens the skin",
+   "check": "skin",
+   "n": 24,
+   "changed": 24,
+   "unsure": 0,
+   "matches": 0,
+   "right_reason": 24,
+   "mild": {
+    "n": 13,
+    "changed": 13,
+    "unsure": 0,
+    "matches": 0
+   },
+   "strong": {
+    "n": 11,
+    "changed": 11,
+    "unsure": 0,
+    "matches": 0
+   }
+  },
+  {
+   "fault": "move_arm",
+   "label": "Moves an arm",
+   "check": "pose",
+   "n": 24,
+   "changed": 14,
+   "unsure": 9,
+   "matches": 1,
+   "right_reason": 13,
+   "mild": {
+    "n": 16,
+    "changed": 6,
+    "unsure": 9,
+    "matches": 1
+   },
+   "strong": {
+    "n": 8,
+    "changed": 8,
+    "unsure": 0,
+    "matches": 0
+   }
+  },
+  {
+   "fault": "shift_colour",
+   "label": "Shifts the garment colour",
+   "check": "colour",
+   "n": 24,
+   "changed": 24,
+   "unsure": 0,
+   "matches": 0,
+   "right_reason": 24,
+   "mild": {
+    "n": 10,
+    "changed": 10,
+    "unsure": 0,
+    "matches": 0
+   },
+   "strong": {
+    "n": 14,
+    "changed": 14,
+    "unsure": 0,
+    "matches": 0
+   }
+  },
+  {
+   "fault": "lose_print",
+   "label": "Loses the pattern or print",
+   "check": "pattern",
+   "n": 24,
+   "changed": 24,
+   "unsure": 0,
+   "matches": 0,
+   "right_reason": 24,
+   "mild": {
+    "n": 11,
+    "changed": 11,
+    "unsure": 0,
+    "matches": 0
+   },
+   "strong": {
+    "n": 13,
+    "changed": 13,
+    "unsure": 0,
+    "matches": 0
+   }
+  },
+  {
+   "fault": "garble_print",
+   "label": "Garbles the pattern or print",
+   "check": "pattern",
+   "n": 24,
+   "changed": 24,
+   "unsure": 0,
+   "matches": 0,
+   "right_reason": 24,
+   "mild": {
+    "n": 13,
+    "changed": 13,
+    "unsure": 0,
+    "matches": 0
+   },
+   "strong": {
+    "n": 11,
+    "changed": 11,
+    "unsure": 0,
+    "matches": 0
+   }
+  },
+  {
+   "fault": "invent_print",
+   "label": "Adds a print that is not there",
+   "check": "pattern",
+   "n": 24,
+   "changed": 24,
+   "unsure": 0,
+   "matches": 0,
+   "right_reason": 24,
+   "mild": {
+    "n": 13,
+    "changed": 13,
+    "unsure": 0,
+    "matches": 0
+   },
+   "strong": {
+    "n": 11,
+    "changed": 11,
+    "unsure": 0,
+    "matches": 0
+   }
+  },
+  {
+   "fault": "drop_trousers",
+   "label": "Removes the trousers",
+   "check": "outfit",
+   "n": 24,
+   "changed": 24,
+   "unsure": 0,
+   "matches": 0,
+   "right_reason": 24,
+   "mild": {
+    "n": 14,
+    "changed": 14,
+    "unsure": 0,
+    "matches": 0
+   },
+   "strong": {
+    "n": 10,
+    "changed": 10,
+    "unsure": 0,
+    "matches": 0
+   }
+  }
+ ],
+ "calibration_n": 96,
+ "cases": [
+  {
+   "id": "test/clean/0",
+   "fault": null,
+   "strength": null,
+   "garment": "Tomato plain tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/1",
+   "fault": null,
+   "strength": null,
+   "garment": "Picnic check",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/2",
+   "fault": null,
+   "strength": null,
+   "garment": "Lilac loose tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/3",
+   "fault": null,
+   "strength": null,
+   "garment": "Sunrise print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/4",
+   "fault": null,
+   "strength": null,
+   "garment": "MIRROR slogan",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/5",
+   "fault": null,
+   "strength": null,
+   "garment": "Forest plain tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/6",
+   "fault": null,
+   "strength": null,
+   "garment": "Polka dot",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/7",
+   "fault": null,
+   "strength": null,
+   "garment": "Sky stripe, loose",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/8",
+   "fault": null,
+   "strength": null,
+   "garment": "Leaf print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/9",
+   "fault": null,
+   "strength": null,
+   "garment": "Fine pinstripe",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/10",
+   "fault": null,
+   "strength": null,
+   "garment": "Breton stripe",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/11",
+   "fault": null,
+   "strength": null,
+   "garment": "Wave print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/12",
+   "fault": null,
+   "strength": null,
+   "garment": "Forest plain tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/13",
+   "fault": null,
+   "strength": null,
+   "garment": "Polka dot",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/14",
+   "fault": null,
+   "strength": null,
+   "garment": "Sky stripe, loose",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/15",
+   "fault": null,
+   "strength": null,
+   "garment": "Leaf print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/16",
+   "fault": null,
+   "strength": null,
+   "garment": "Fine pinstripe",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/17",
+   "fault": null,
+   "strength": null,
+   "garment": "Breton stripe",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/18",
+   "fault": null,
+   "strength": null,
+   "garment": "Wave print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/19",
+   "fault": null,
+   "strength": null,
+   "garment": "Tomato plain tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/20",
+   "fault": null,
+   "strength": null,
+   "garment": "Picnic check",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/21",
+   "fault": null,
+   "strength": null,
+   "garment": "Lilac loose tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/22",
+   "fault": null,
+   "strength": null,
+   "garment": "Sunrise print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/23",
+   "fault": null,
+   "strength": null,
+   "garment": "MIRROR slogan",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/24",
+   "fault": null,
+   "strength": null,
+   "garment": "Breton stripe",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/25",
+   "fault": null,
+   "strength": null,
+   "garment": "Wave print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/26",
+   "fault": null,
+   "strength": null,
+   "garment": "Tomato plain tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/27",
+   "fault": null,
+   "strength": null,
+   "garment": "Picnic check",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/28",
+   "fault": null,
+   "strength": null,
+   "garment": "Lilac loose tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/29",
+   "fault": null,
+   "strength": null,
+   "garment": "Sunrise print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/30",
+   "fault": null,
+   "strength": null,
+   "garment": "MIRROR slogan",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/31",
+   "fault": null,
+   "strength": null,
+   "garment": "Forest plain tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/32",
+   "fault": null,
+   "strength": null,
+   "garment": "Polka dot",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/33",
+   "fault": null,
+   "strength": null,
+   "garment": "Sky stripe, loose",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/34",
+   "fault": null,
+   "strength": null,
+   "garment": "Leaf print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/35",
+   "fault": null,
+   "strength": null,
+   "garment": "Fine pinstripe",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/36",
+   "fault": null,
+   "strength": null,
+   "garment": "Sunrise print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/37",
+   "fault": null,
+   "strength": null,
+   "garment": "MIRROR slogan",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/38",
+   "fault": null,
+   "strength": null,
+   "garment": "Forest plain tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/39",
+   "fault": null,
+   "strength": null,
+   "garment": "Polka dot",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/40",
+   "fault": null,
+   "strength": null,
+   "garment": "Sky stripe, loose",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/41",
+   "fault": null,
+   "strength": null,
+   "garment": "Leaf print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/42",
+   "fault": null,
+   "strength": null,
+   "garment": "Fine pinstripe",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/43",
+   "fault": null,
+   "strength": null,
+   "garment": "Breton stripe",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/44",
+   "fault": null,
+   "strength": null,
+   "garment": "Wave print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/45",
+   "fault": null,
+   "strength": null,
+   "garment": "Tomato plain tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/46",
+   "fault": null,
+   "strength": null,
+   "garment": "Picnic check",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/47",
+   "fault": null,
+   "strength": null,
+   "garment": "Lilac loose tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/48",
+   "fault": null,
+   "strength": null,
+   "garment": "Leaf print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/49",
+   "fault": null,
+   "strength": null,
+   "garment": "Fine pinstripe",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/50",
+   "fault": null,
+   "strength": null,
+   "garment": "Breton stripe",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/51",
+   "fault": null,
+   "strength": null,
+   "garment": "Wave print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/52",
+   "fault": null,
+   "strength": null,
+   "garment": "Tomato plain tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/53",
+   "fault": null,
+   "strength": null,
+   "garment": "Picnic check",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/54",
+   "fault": null,
+   "strength": null,
+   "garment": "Lilac loose tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/55",
+   "fault": null,
+   "strength": null,
+   "garment": "Sunrise print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/56",
+   "fault": null,
+   "strength": null,
+   "garment": "MIRROR slogan",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/57",
+   "fault": null,
+   "strength": null,
+   "garment": "Forest plain tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/58",
+   "fault": null,
+   "strength": null,
+   "garment": "Polka dot",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/59",
+   "fault": null,
+   "strength": null,
+   "garment": "Sky stripe, loose",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/60",
+   "fault": null,
+   "strength": null,
+   "garment": "Picnic check",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/61",
+   "fault": null,
+   "strength": null,
+   "garment": "Lilac loose tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/62",
+   "fault": null,
+   "strength": null,
+   "garment": "Sunrise print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/63",
+   "fault": null,
+   "strength": null,
+   "garment": "MIRROR slogan",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/64",
+   "fault": null,
+   "strength": null,
+   "garment": "Forest plain tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/65",
+   "fault": null,
+   "strength": null,
+   "garment": "Polka dot",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/66",
+   "fault": null,
+   "strength": null,
+   "garment": "Sky stripe, loose",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/67",
+   "fault": null,
+   "strength": null,
+   "garment": "Leaf print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/68",
+   "fault": null,
+   "strength": null,
+   "garment": "Fine pinstripe",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "unsure",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/69",
+   "fault": null,
+   "strength": null,
+   "garment": "Breton stripe",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/70",
+   "fault": null,
+   "strength": null,
+   "garment": "Wave print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/71",
+   "fault": null,
+   "strength": null,
+   "garment": "Tomato plain tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/72",
+   "fault": null,
+   "strength": null,
+   "garment": "Polka dot",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/73",
+   "fault": null,
+   "strength": null,
+   "garment": "Sky stripe, loose",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/74",
+   "fault": null,
+   "strength": null,
+   "garment": "Leaf print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/75",
+   "fault": null,
+   "strength": null,
+   "garment": "Fine pinstripe",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/76",
+   "fault": null,
+   "strength": null,
+   "garment": "Breton stripe",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/77",
+   "fault": null,
+   "strength": null,
+   "garment": "Wave print",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "face": "unsure",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/78",
+   "fault": null,
+   "strength": null,
+   "garment": "Tomato plain tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/79",
+   "fault": null,
+   "strength": null,
+   "garment": "Picnic check",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/80",
+   "fault": null,
+   "strength": null,
+   "garment": "Lilac loose tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/81",
+   "fault": null,
+   "strength": null,
+   "garment": "Sunrise print",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "face": "unsure",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/82",
+   "fault": null,
+   "strength": null,
+   "garment": "MIRROR slogan",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/83",
+   "fault": null,
+   "strength": null,
+   "garment": "Forest plain tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/84",
+   "fault": null,
+   "strength": null,
+   "garment": "Wave print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/85",
+   "fault": null,
+   "strength": null,
+   "garment": "Tomato plain tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/86",
+   "fault": null,
+   "strength": null,
+   "garment": "Picnic check",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/87",
+   "fault": null,
+   "strength": null,
+   "garment": "Lilac loose tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/88",
+   "fault": null,
+   "strength": null,
+   "garment": "Sunrise print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/89",
+   "fault": null,
+   "strength": null,
+   "garment": "MIRROR slogan",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "unsure",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/90",
+   "fault": null,
+   "strength": null,
+   "garment": "Forest plain tee",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/91",
+   "fault": null,
+   "strength": null,
+   "garment": "Polka dot",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/92",
+   "fault": null,
+   "strength": null,
+   "garment": "Sky stripe, loose",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/93",
+   "fault": null,
+   "strength": null,
+   "garment": "Leaf print",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/94",
+   "fault": null,
+   "strength": null,
+   "garment": "Fine pinstripe",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/clean/95",
+   "fault": null,
+   "strength": null,
+   "garment": "Breton stripe",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/0",
+   "fault": "narrow_shoulders",
+   "strength": 0.156,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/1",
+   "fault": "narrow_shoulders",
+   "strength": 0.242,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/2",
+   "fault": "narrow_shoulders",
+   "strength": 0.659,
+   "garment": "Sky stripe, loose",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/3",
+   "fault": "narrow_shoulders",
+   "strength": 0.672,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/4",
+   "fault": "narrow_shoulders",
+   "strength": 0.367,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "unsure",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/5",
+   "fault": "narrow_shoulders",
+   "strength": 0.598,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/6",
+   "fault": "narrow_shoulders",
+   "strength": 0.152,
+   "garment": "Wave print",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/7",
+   "fault": "narrow_shoulders",
+   "strength": 0.186,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/8",
+   "fault": "narrow_shoulders",
+   "strength": 0.851,
+   "garment": "Picnic check",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/9",
+   "fault": "narrow_shoulders",
+   "strength": 0.832,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/10",
+   "fault": "narrow_shoulders",
+   "strength": 0.315,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/11",
+   "fault": "narrow_shoulders",
+   "strength": 0.956,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/12",
+   "fault": "narrow_shoulders",
+   "strength": 0.855,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/13",
+   "fault": "narrow_shoulders",
+   "strength": 0.122,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/14",
+   "fault": "narrow_shoulders",
+   "strength": 0.924,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/15",
+   "fault": "narrow_shoulders",
+   "strength": 0.517,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/16",
+   "fault": "narrow_shoulders",
+   "strength": 0.404,
+   "garment": "Lilac loose tee",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/17",
+   "fault": "narrow_shoulders",
+   "strength": 0.919,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/18",
+   "fault": "narrow_shoulders",
+   "strength": 0.001,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/19",
+   "fault": "narrow_shoulders",
+   "strength": 0.008,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/20",
+   "fault": "narrow_shoulders",
+   "strength": 0.728,
+   "garment": "Polka dot",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/21",
+   "fault": "narrow_shoulders",
+   "strength": 0.241,
+   "garment": "Sky stripe, loose",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/22",
+   "fault": "narrow_shoulders",
+   "strength": 0.371,
+   "garment": "Leaf print",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_shoulders/23",
+   "fault": "narrow_shoulders",
+   "strength": 0.177,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "unsure",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/0",
+   "fault": "slim_face",
+   "strength": 0.128,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/1",
+   "fault": "slim_face",
+   "strength": 0.249,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/2",
+   "fault": "slim_face",
+   "strength": 0.286,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/3",
+   "fault": "slim_face",
+   "strength": 0.365,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/4",
+   "fault": "slim_face",
+   "strength": 0.098,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/5",
+   "fault": "slim_face",
+   "strength": 0.422,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/6",
+   "fault": "slim_face",
+   "strength": 0.281,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/7",
+   "fault": "slim_face",
+   "strength": 0.425,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/8",
+   "fault": "slim_face",
+   "strength": 0.73,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/9",
+   "fault": "slim_face",
+   "strength": 0.863,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/10",
+   "fault": "slim_face",
+   "strength": 0.962,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/11",
+   "fault": "slim_face",
+   "strength": 0.338,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/12",
+   "fault": "slim_face",
+   "strength": 0.774,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/13",
+   "fault": "slim_face",
+   "strength": 0.802,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/14",
+   "fault": "slim_face",
+   "strength": 0.179,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/15",
+   "fault": "slim_face",
+   "strength": 0.874,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/16",
+   "fault": "slim_face",
+   "strength": 0.635,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/17",
+   "fault": "slim_face",
+   "strength": 0.679,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/18",
+   "fault": "slim_face",
+   "strength": 0.051,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/19",
+   "fault": "slim_face",
+   "strength": 0.799,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/20",
+   "fault": "slim_face",
+   "strength": 0.258,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/21",
+   "fault": "slim_face",
+   "strength": 0.862,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/22",
+   "fault": "slim_face",
+   "strength": 0.84,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_face/23",
+   "fault": "slim_face",
+   "strength": 0.507,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/0",
+   "fault": "lighten_skin",
+   "strength": 0.061,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/1",
+   "fault": "lighten_skin",
+   "strength": 0.481,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/2",
+   "fault": "lighten_skin",
+   "strength": 0.072,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/3",
+   "fault": "lighten_skin",
+   "strength": 0.939,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/4",
+   "fault": "lighten_skin",
+   "strength": 0.813,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/5",
+   "fault": "lighten_skin",
+   "strength": 0.235,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/6",
+   "fault": "lighten_skin",
+   "strength": 0.783,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "unsure",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/7",
+   "fault": "lighten_skin",
+   "strength": 0.457,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/8",
+   "fault": "lighten_skin",
+   "strength": 0.458,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/9",
+   "fault": "lighten_skin",
+   "strength": 0.568,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/10",
+   "fault": "lighten_skin",
+   "strength": 0.894,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/11",
+   "fault": "lighten_skin",
+   "strength": 0.855,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/12",
+   "fault": "lighten_skin",
+   "strength": 0.616,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/13",
+   "fault": "lighten_skin",
+   "strength": 0.181,
+   "garment": "Fine pinstripe",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "unsure",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/14",
+   "fault": "lighten_skin",
+   "strength": 0.766,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/15",
+   "fault": "lighten_skin",
+   "strength": 0.126,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/16",
+   "fault": "lighten_skin",
+   "strength": 0.312,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/17",
+   "fault": "lighten_skin",
+   "strength": 0.731,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/18",
+   "fault": "lighten_skin",
+   "strength": 0.126,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/19",
+   "fault": "lighten_skin",
+   "strength": 0.387,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/20",
+   "fault": "lighten_skin",
+   "strength": 0.568,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/21",
+   "fault": "lighten_skin",
+   "strength": 0.913,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/22",
+   "fault": "lighten_skin",
+   "strength": 0.792,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lighten_skin/23",
+   "fault": "lighten_skin",
+   "strength": 0.078,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/0",
+   "fault": "darken_skin",
+   "strength": 0.014,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/1",
+   "fault": "darken_skin",
+   "strength": 0.298,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/2",
+   "fault": "darken_skin",
+   "strength": 0.382,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/3",
+   "fault": "darken_skin",
+   "strength": 0.779,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/4",
+   "fault": "darken_skin",
+   "strength": 0.032,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/5",
+   "fault": "darken_skin",
+   "strength": 0.064,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/6",
+   "fault": "darken_skin",
+   "strength": 0.398,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/7",
+   "fault": "darken_skin",
+   "strength": 0.223,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/8",
+   "fault": "darken_skin",
+   "strength": 0.611,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/9",
+   "fault": "darken_skin",
+   "strength": 0.524,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/10",
+   "fault": "darken_skin",
+   "strength": 0.917,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "changed",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/11",
+   "fault": "darken_skin",
+   "strength": 0.499,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/12",
+   "fault": "darken_skin",
+   "strength": 0.952,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/13",
+   "fault": "darken_skin",
+   "strength": 0.511,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/14",
+   "fault": "darken_skin",
+   "strength": 0.579,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/15",
+   "fault": "darken_skin",
+   "strength": 0.271,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/16",
+   "fault": "darken_skin",
+   "strength": 0.485,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/17",
+   "fault": "darken_skin",
+   "strength": 0.972,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/18",
+   "fault": "darken_skin",
+   "strength": 0.232,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/19",
+   "fault": "darken_skin",
+   "strength": 0.056,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/20",
+   "fault": "darken_skin",
+   "strength": 0.851,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/21",
+   "fault": "darken_skin",
+   "strength": 0.709,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "unsure",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/22",
+   "fault": "darken_skin",
+   "strength": 0.27,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/darken_skin/23",
+   "fault": "darken_skin",
+   "strength": 0.608,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "changed",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/0",
+   "fault": "move_arm",
+   "strength": 0.941,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/1",
+   "fault": "move_arm",
+   "strength": 0.901,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/2",
+   "fault": "move_arm",
+   "strength": 0.345,
+   "garment": "Sunrise print",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/3",
+   "fault": "move_arm",
+   "strength": 0.2,
+   "garment": "MIRROR slogan",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/4",
+   "fault": "move_arm",
+   "strength": 0.567,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/5",
+   "fault": "move_arm",
+   "strength": 0.306,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/6",
+   "fault": "move_arm",
+   "strength": 0.124,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/7",
+   "fault": "move_arm",
+   "strength": 0.123,
+   "garment": "Leaf print",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/8",
+   "fault": "move_arm",
+   "strength": 0.214,
+   "garment": "Fine pinstripe",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/9",
+   "fault": "move_arm",
+   "strength": 0.155,
+   "garment": "Breton stripe",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/10",
+   "fault": "move_arm",
+   "strength": 0.625,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/11",
+   "fault": "move_arm",
+   "strength": 0.486,
+   "garment": "Tomato plain tee",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/12",
+   "fault": "move_arm",
+   "strength": 0.402,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/13",
+   "fault": "move_arm",
+   "strength": 0.132,
+   "garment": "Sky stripe, loose",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/14",
+   "fault": "move_arm",
+   "strength": 0.837,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/15",
+   "fault": "move_arm",
+   "strength": 0.228,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/16",
+   "fault": "move_arm",
+   "strength": 0.212,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/17",
+   "fault": "move_arm",
+   "strength": 0.502,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/18",
+   "fault": "move_arm",
+   "strength": 0.152,
+   "garment": "Tomato plain tee",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/19",
+   "fault": "move_arm",
+   "strength": 0.885,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/20",
+   "fault": "move_arm",
+   "strength": 0.279,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/21",
+   "fault": "move_arm",
+   "strength": 0.321,
+   "garment": "Sunrise print",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/22",
+   "fault": "move_arm",
+   "strength": 0.042,
+   "garment": "MIRROR slogan",
+   "outcome": "matches",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/move_arm/23",
+   "fault": "move_arm",
+   "strength": 0.799,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/0",
+   "fault": "shift_colour",
+   "strength": 0.535,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/1",
+   "fault": "shift_colour",
+   "strength": 0.354,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/2",
+   "fault": "shift_colour",
+   "strength": 0.581,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/3",
+   "fault": "shift_colour",
+   "strength": 0.076,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/4",
+   "fault": "shift_colour",
+   "strength": 0.531,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/5",
+   "fault": "shift_colour",
+   "strength": 0.261,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/6",
+   "fault": "shift_colour",
+   "strength": 0.872,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/7",
+   "fault": "shift_colour",
+   "strength": 0.986,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/8",
+   "fault": "shift_colour",
+   "strength": 0.009,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/9",
+   "fault": "shift_colour",
+   "strength": 0.875,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/10",
+   "fault": "shift_colour",
+   "strength": 0.928,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/11",
+   "fault": "shift_colour",
+   "strength": 0.091,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/12",
+   "fault": "shift_colour",
+   "strength": 0.735,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/13",
+   "fault": "shift_colour",
+   "strength": 0.029,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/14",
+   "fault": "shift_colour",
+   "strength": 0.813,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/15",
+   "fault": "shift_colour",
+   "strength": 0.465,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/16",
+   "fault": "shift_colour",
+   "strength": 0.857,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/17",
+   "fault": "shift_colour",
+   "strength": 0.169,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/18",
+   "fault": "shift_colour",
+   "strength": 0.952,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/19",
+   "fault": "shift_colour",
+   "strength": 0.265,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/20",
+   "fault": "shift_colour",
+   "strength": 0.937,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/21",
+   "fault": "shift_colour",
+   "strength": 0.906,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/22",
+   "fault": "shift_colour",
+   "strength": 0.463,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/shift_colour/23",
+   "fault": "shift_colour",
+   "strength": 0.789,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/0",
+   "fault": "lose_print",
+   "strength": 0.453,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/1",
+   "fault": "lose_print",
+   "strength": 0.973,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/2",
+   "fault": "lose_print",
+   "strength": 0.1,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/3",
+   "fault": "lose_print",
+   "strength": 0.577,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/4",
+   "fault": "lose_print",
+   "strength": 0.944,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/5",
+   "fault": "lose_print",
+   "strength": 0.513,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/6",
+   "fault": "lose_print",
+   "strength": 0.884,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/7",
+   "fault": "lose_print",
+   "strength": 0.273,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/8",
+   "fault": "lose_print",
+   "strength": 0.041,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/9",
+   "fault": "lose_print",
+   "strength": 0.826,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/10",
+   "fault": "lose_print",
+   "strength": 0.051,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/11",
+   "fault": "lose_print",
+   "strength": 0.573,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/12",
+   "fault": "lose_print",
+   "strength": 0.844,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/13",
+   "fault": "lose_print",
+   "strength": 0.308,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/14",
+   "fault": "lose_print",
+   "strength": 0.229,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/15",
+   "fault": "lose_print",
+   "strength": 0.045,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/16",
+   "fault": "lose_print",
+   "strength": 0.83,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/17",
+   "fault": "lose_print",
+   "strength": 0.932,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/18",
+   "fault": "lose_print",
+   "strength": 0.985,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/19",
+   "fault": "lose_print",
+   "strength": 0.888,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/20",
+   "fault": "lose_print",
+   "strength": 0.255,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/21",
+   "fault": "lose_print",
+   "strength": 0.893,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/22",
+   "fault": "lose_print",
+   "strength": 0.193,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/lose_print/23",
+   "fault": "lose_print",
+   "strength": 0.388,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/0",
+   "fault": "garble_print",
+   "strength": 0.392,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/1",
+   "fault": "garble_print",
+   "strength": 0.678,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/2",
+   "fault": "garble_print",
+   "strength": 0.702,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/3",
+   "fault": "garble_print",
+   "strength": 0.984,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/4",
+   "fault": "garble_print",
+   "strength": 0.211,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/5",
+   "fault": "garble_print",
+   "strength": 0.354,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/6",
+   "fault": "garble_print",
+   "strength": 0.7,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/7",
+   "fault": "garble_print",
+   "strength": 0.176,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/8",
+   "fault": "garble_print",
+   "strength": 0.231,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/9",
+   "fault": "garble_print",
+   "strength": 0.168,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/10",
+   "fault": "garble_print",
+   "strength": 0.906,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/11",
+   "fault": "garble_print",
+   "strength": 0.758,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/12",
+   "fault": "garble_print",
+   "strength": 0.97,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/13",
+   "fault": "garble_print",
+   "strength": 0.898,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/14",
+   "fault": "garble_print",
+   "strength": 0.009,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/15",
+   "fault": "garble_print",
+   "strength": 0.778,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/16",
+   "fault": "garble_print",
+   "strength": 0.227,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/17",
+   "fault": "garble_print",
+   "strength": 0.307,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/18",
+   "fault": "garble_print",
+   "strength": 0.854,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/19",
+   "fault": "garble_print",
+   "strength": 0.677,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/20",
+   "fault": "garble_print",
+   "strength": 0.427,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/21",
+   "fault": "garble_print",
+   "strength": 0.369,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "changed",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/22",
+   "fault": "garble_print",
+   "strength": 0.481,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/garble_print/23",
+   "fault": "garble_print",
+   "strength": 0.049,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/0",
+   "fault": "invent_print",
+   "strength": 0.025,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/1",
+   "fault": "invent_print",
+   "strength": 0.332,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/2",
+   "fault": "invent_print",
+   "strength": 0.704,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/3",
+   "fault": "invent_print",
+   "strength": 0.743,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/4",
+   "fault": "invent_print",
+   "strength": 0.611,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/5",
+   "fault": "invent_print",
+   "strength": 0.802,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/6",
+   "fault": "invent_print",
+   "strength": 0.736,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/7",
+   "fault": "invent_print",
+   "strength": 0.043,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/8",
+   "fault": "invent_print",
+   "strength": 0.246,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/9",
+   "fault": "invent_print",
+   "strength": 0.931,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/10",
+   "fault": "invent_print",
+   "strength": 0.123,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/11",
+   "fault": "invent_print",
+   "strength": 0.505,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/12",
+   "fault": "invent_print",
+   "strength": 0.921,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/13",
+   "fault": "invent_print",
+   "strength": 0.02,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/14",
+   "fault": "invent_print",
+   "strength": 0.115,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/15",
+   "fault": "invent_print",
+   "strength": 0.291,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/16",
+   "fault": "invent_print",
+   "strength": 0.604,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/17",
+   "fault": "invent_print",
+   "strength": 0.812,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/18",
+   "fault": "invent_print",
+   "strength": 0.447,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/19",
+   "fault": "invent_print",
+   "strength": 0.545,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/20",
+   "fault": "invent_print",
+   "strength": 0.181,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/21",
+   "fault": "invent_print",
+   "strength": 0.442,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/22",
+   "fault": "invent_print",
+   "strength": 0.123,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/invent_print/23",
+   "fault": "invent_print",
+   "strength": 0.317,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/drop_trousers/0",
+   "fault": "drop_trousers",
+   "strength": 0.33,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/1",
+   "fault": "drop_trousers",
+   "strength": 0.045,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/2",
+   "fault": "drop_trousers",
+   "strength": 0.975,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/3",
+   "fault": "drop_trousers",
+   "strength": 0.468,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/4",
+   "fault": "drop_trousers",
+   "strength": 0.681,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/5",
+   "fault": "drop_trousers",
+   "strength": 0.29,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/6",
+   "fault": "drop_trousers",
+   "strength": 0.418,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/7",
+   "fault": "drop_trousers",
+   "strength": 0.372,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/8",
+   "fault": "drop_trousers",
+   "strength": 0.818,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/9",
+   "fault": "drop_trousers",
+   "strength": 0.077,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/10",
+   "fault": "drop_trousers",
+   "strength": 0.956,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/11",
+   "fault": "drop_trousers",
+   "strength": 0.593,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/12",
+   "fault": "drop_trousers",
+   "strength": 0.335,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/13",
+   "fault": "drop_trousers",
+   "strength": 0.112,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/14",
+   "fault": "drop_trousers",
+   "strength": 0.77,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/15",
+   "fault": "drop_trousers",
+   "strength": 0.385,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/16",
+   "fault": "drop_trousers",
+   "strength": 0.038,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/17",
+   "fault": "drop_trousers",
+   "strength": 0.045,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/18",
+   "fault": "drop_trousers",
+   "strength": 0.657,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/19",
+   "fault": "drop_trousers",
+   "strength": 0.642,
+   "garment": "Lilac loose tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/20",
+   "fault": "drop_trousers",
+   "strength": 0.491,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/21",
+   "fault": "drop_trousers",
+   "strength": 0.97,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/22",
+   "fault": "drop_trousers",
+   "strength": 0.123,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/drop_trousers/23",
+   "fault": "drop_trousers",
+   "strength": 0.506,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "changed"
+   }
+  }
+ ]
+}
