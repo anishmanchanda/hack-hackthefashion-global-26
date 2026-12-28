@@ -21,6 +21,7 @@ THRESHOLDS = ROOT / "data" / "results" / "thresholds.json"
 Outcome = Literal["matches", "changed", "unsure"]
 CHECKS = {
     "body": ("you", "Shoulders and limbs"),
+    "arms": ("you", "Arm spacing"),
     "waist": ("you", "Waist outline"),
     "hips": ("you", "Hip outline"),
     "face": ("you", "Face shape"),
@@ -35,7 +36,7 @@ CHECKS = {
 @dataclass
 class Decision:
     """Adapted from Paper Trail's agent/guard.py: outcome + layer + data + reason."""
-    outcome: Outcome
+    outcome: Outcome | Literal["not_checked"]
     check: str
     value: Optional[float] = None       # the number compared with the thresholds
     unit: str = ""
@@ -62,8 +63,9 @@ class Receipt:
     def score(self) -> float:
         """Lower is better; used to choose between two attempts."""
         rank = {"matches": 0, "unsure": 1, "changed": 3}
-        over = [min((d.value or 0) / d.limit[1], 3) if d.limit else .5 for d in self.decisions]
-        return sum(rank[d.outcome] for d in self.decisions) * 10 + sum(over)
+        scored = [d for d in self.decisions if d.outcome != "not_checked"]
+        over = [min((d.value or 0) / d.limit[1], 3) if d.limit else .5 for d in scored]
+        return sum(rank[d.outcome] for d in scored) * 10 + sum(over)
 
 
 # ---------- helpers ----------
@@ -162,7 +164,45 @@ def _box(pts, shape, pad=.03):
     return [round(float(v), 4) for v in (*lo, *(hi - lo))]
 
 
-def outline(lp, lr, light, part):
+def _band_material(img, lm, cx, y0, y1, length):
+    """Look for positive evidence of the top, bare skin or trousers within one image.
+
+    Compare across the band, not just down the centre where a print can sit.
+    Reference colours come from the upper chest, cheeks and upper legs.
+    """
+    sh = (lm.pose["l_sh"] + lm.pose["r_sh"]) / 2
+    hp = (lm.pose["l_hip"] + lm.pose["r_hip"]) / 2
+    r = max(2, int(.035 * length))
+    chest = _patch(img, [sh + t * (hp - sh) + [dx * length, 0]
+                         for t in (.2, .3, .4) for dx in (-.15, 0, .15)], r)
+    if chest is None:
+        return None, None
+    refs = {"top": np.median(_lab(chest), 0)}
+    if lm.face is not None:
+        cheeks = _patch(img, lm.face[[50, 280, 151]], max(2, r // 2))
+        if cheeks is not None:
+            refs["skin"] = np.median(_lab(cheeks), 0)
+    if lm.ok("l_kn", "r_kn"):
+        thighs = _patch(img, [.5 * (lm.pose[s+"_hip"] + lm.pose[s+"_kn"]) for s in "lr"], r)
+        if thighs is not None:
+            refs["trousers"] = np.median(_lab(thighs), 0)
+    x = int(cx)
+    half = int(.22 * length)
+    if x < half or x + half >= img.shape[1]:
+        return None, None
+    strip = img[y0:y1, x-half:x+half]
+    inside = lm.person[y0:y1, x-half:x+half] > .75
+    if inside.mean() < .7:
+        return None, None
+    lab = _lab(strip[inside])
+    centre = np.median(lab, 0)
+    # Match a majority of pixels, allowing modest fabric shading. If several
+    # materials look alike the silhouette is not evidence of a body change.
+    plausible = [k for k, ref in refs.items() if (np.linalg.norm(lab-ref, axis=1) < 13).mean() > .65]
+    return (plausible[0] if len(plausible) == 1 else None), centre
+
+
+def outline(photo, render, lp, lr, light, part):
     """Use only the central connected span. Outermost pixels often measure the forearms."""
     need = ("l_sh", "r_sh", "l_hip", "r_hip")
     unknown = {"value": None, "why": f"Cannot isolate the {part} outline in the same view."}
@@ -174,6 +214,17 @@ def outline(lp, lr, light, part):
     y0, y1 = int(cy - .055 * length), int(cy + .055 * length)
     if length < 50 or y0 < 0 or y1 >= len(lp.person):
         return unknown
+    before, a_colour = _band_material(photo, lp, cx, y0, y1, length)
+    after, b_colour = _band_material(render, lr, cx, y0, y1, length)
+    if "top" in (before, after):
+        return {"value": None, "covered": True, "before": before, "after": after}
+    if not before or before != after:
+        return unknown
+    if before == "trousers":
+        rgb = cv2.cvtColor(b_colour[None, None], cv2.COLOR_LAB2RGB)[0, 0] * 255
+        corrected = _lab(relight(rgb, light["gain"]))[0]
+        if _de(a_colour, corrected) > 6:
+            return unknown
 
     def edges(l):
         points = []
@@ -196,12 +247,48 @@ def outline(lp, lr, light, part):
     if a is None or b is None:
         return unknown
     signed = float(100 * ((b[1]-b[0]) / (a[1]-a[0]) - 1))
-    return {"value": abs(signed), "signed": signed, "unit": "%",
+    return {"value": abs(signed), "signed": signed, "unit": "%", "material": before,
             "mark": _box([[b[0], y0], [b[1], y1]], lr.person.shape, .012)}
 
 
+def arm_spacing(lp, lr, light):
+    """Independent of the central outline. A local warp can move the arms too."""
+    if not light["ok"] or any(l.person is None or not l.ok("l_sh", "r_sh", "l_hip", "r_hip",
+                                                           "l_el", "r_el", "l_wr", "r_wr") for l in (lp, lr)):
+        return {"value": None, "skip": True}
+    sh, hp = [(lp.pose["l_"+k] + lp.pose["r_"+k]) / 2 for k in ("sh", "hip")]
+    length = hp[1] - sh[1]
+
+    def centres(l, y0, y1):
+        pairs = []
+        for row in l.person[y0:y1]:
+            edges = np.flatnonzero(np.diff(row > .5))
+            if len(edges) != 6 or row[0] >= .5 or row[-1] >= .5:
+                continue
+            a, b, _, _, c, d = edges
+            if .035 * length < min(b-a, d-c) and max(b-a, d-c) < .21 * length:
+                pairs.append(((a+b)/2, (c+d)/2))
+        if len(pairs) >= .5 * (y1-y0):
+            return np.median(pairs, axis=0)
+
+    spans = []
+    for level, label in ((.64, "forearms"), (.95, "wrists")):
+        y = sh[1] + level * length
+        y0, y1 = int(y - .06 * length), int(y + .06 * length)
+        if length < 50 or y0 < 0 or y1 >= len(lp.person):
+            continue
+        a, b = centres(lp, y0, y1), centres(lr, y0, y1)
+        if a is None or b is None:
+            continue
+        signed = float(100 * ((b[1]-b[0]) / (a[1]-a[0]) - 1))
+        spans.append({"value": abs(signed), "unit": "%", "signed": signed, "part": label,
+                      "mark": _box([[b[0], y0], [b[1], y1]], lr.person.shape)})
+    return max(spans, key=lambda m: m["value"], default={"value": None, "skip": True})
+
+
 def check_you(photo, render, lp: Landmarks, lr: Landmarks, light: dict) -> dict[str, dict]:
-    m = {part: outline(lp, lr, light, part) for part in ("waist", "hips")}
+    m = {part: outline(photo, render, lp, lr, light, part) for part in ("waist", "hips")}
+    m["arms"] = arm_spacing(lp, lr, light)
     need = ("l_sh", "r_sh", "l_hip", "r_hip", "l_el", "r_el", "l_wr", "r_wr")
     if lp.ok(*need) and lr.ok(*need):
         J = lr.pose
@@ -468,6 +555,8 @@ def load_thresholds() -> dict[str, list[float]]:
 
 def _say(check: str, m: dict, outcome: str) -> str:
     v = m["value"]
+    if check == "arms":
+        return f"The gap between your {m['part']} is {v:.1f}% {'smaller' if m['signed'] < 0 else 'larger'}."
     if check == "body":
         d = "narrower" if m["signed"] < 0 else "wider"
         if m["ruler"] == "torso":
@@ -502,6 +591,9 @@ def judge(metrics: dict, light: dict, limits: dict, loose: bool = False) -> Rece
         m = dict(metrics[name])
         v = m.pop("value")
         if m.pop("skip", False):
+            continue
+        if m.pop("covered", False):
+            ds.append(Decision("not_checked", name, reason="Covered by the top.", data=m))
             continue
         if loose and name in ("waist", "hips"):
             ds.append(Decision("unsure", name, reason="Loose clothing hides the body outline here.", mark=m.get("mark")))

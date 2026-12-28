@@ -5,9 +5,9 @@ import numpy as np
 import pytest
 
 from mirror import evaluation as ev
-from mirror.checks import CHECKS, THRESHOLDS, check, judge, load_thresholds, measure, product_mask
+from mirror.checks import CHECKS, THRESHOLDS, check, judge, load_thresholds, measure, outline, product_mask
 from mirror.garments import BY_ID as G, product_photo
-from mirror.landmarks import detect
+from mirror.landmarks import Landmarks, detect
 from mirror.people import BY_ID as P, PEOPLE, draw_person, joints
 from mirror.simulator import render_sample
 
@@ -128,16 +128,51 @@ def test_groups_do_not_share_people():
 def test_local_narrowing(fault, part, amount):
     p, g = P["ana"], G["breton"]
     inputs = draw_person(p), product_photo(g), render_sample(p, g, 17901, fault, amount)
-    d = outcome(check(*inputs), part)
-    assert d.outcome == "changed" and d.data["signed"] < 0 and d.mark
-    assert outcome(check(*inputs, loose=True), part).outcome == "unsure"
-    measurements = json.loads((THRESHOLDS.parent / "measurements.json").read_text())
-    assert all(r["id"].startswith("cal/") for r in measurements["calibration"])
-    cases = [r for r in measurements["test"] if r["fault"] == fault]
-    assert len(cases) == ev.N_PER_FAULT
-    for r in cases:
-        d = outcome(judge(r["metrics"], r["light"], load_thresholds(), r["loose"]), part)
-        if r["loose"]:
-            assert d.outcome == "unsure"
-        if d.outcome == "changed":
-            assert d.mark and d.data["signed"] < 0
+    # This warp moves the arms too. The shirt edge is never a body measurement.
+    for loose in (True, False):
+        rec = check(*inputs, loose=loose)
+        d = outcome(rec, part)
+        assert d.outcome == "not_checked" and d.reason == "Covered by the top."
+        assert d.value is None and d.limit is None and d.mark is None
+        arms = outcome(rec, "arms")
+        assert arms.outcome == "changed" and arms.data["signed"] < 0 and arms.mark
+
+
+def test_covered_bands_are_visible_but_do_not_vote():
+    p, g = P["ana"], G["lilac-loose"]
+    rec = check(draw_person(p), product_photo(g), render_sample(p, g, 5), loose=True)
+    assert rec.outcome == "matches"
+    assert {d.check for d in rec.decisions if d.outcome == "not_checked"} == {"waist", "hips"}
+    score = rec.score
+    rec.decisions = [d for d in rec.decisions if d.outcome != "not_checked"]
+    assert rec.score == score
+
+
+def band_sample(width, material, trousers=(33, 58, 72)):
+    pose = {s+"_"+k: np.array([100+dx, y]) for s, dx in (("l", 15), ("r", -15))
+            for k, y in (("sh", 50), ("hip", 150), ("kn", 230))}
+    lm = Landmarks(pose, dict.fromkeys(pose, 1.), np.tile([100., 20.], (468, 1)), np.zeros((250, 200)))
+    img = np.full((250, 200, 3), 240, np.uint8)
+    skin, top = (180, 125, 72), (150, 35, 80)
+    img[:40] = skin
+    img[40:105] = top
+    img[105:165] = {"skin": skin, "top": top, "trousers": trousers, "other": (80, 140, 70)}[material]
+    img[165:] = trousers
+    lm.person[:, 100-width:101+width] = 1.
+    return img, lm
+
+
+@pytest.mark.parametrize("part", ["waist", "hips"])
+@pytest.mark.parametrize("material", ["skin", "trousers"])
+def test_outline_requires_the_same_visible_material_in_both_views(part, material):
+    a, lp = band_sample(32, material)
+    b, lr = band_sample(26, material)
+    light = dict(ok=True, gain=[1., 1., 1.])
+    m = outline(a, b, lp, lr, light, part)
+    assert m["material"] == material and m["signed"] == pytest.approx(-18.75) and m["mark"]
+    top, _ = band_sample(26, "top")
+    assert outline(a, top, lp, lr, light, part)["covered"]
+    assert outline(top, b, lp, lr, light, part)["covered"]
+    for other in (band_sample(26, "other"), band_sample(26, "trousers", (28, 108, 102))):
+        m = outline(a, other[0], lp, other[1], light, part)
+        assert m["value"] is None and "why" in m

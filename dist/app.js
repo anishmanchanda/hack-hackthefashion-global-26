@@ -8,7 +8,7 @@ const api = async (url, opt) => {
   return d;
 };
 const post = (url, body) => api(url, body instanceof FormData ? { method: "POST", body } : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-const WORD = { matches: "Matches", changed: "Changed", unsure: "Unsure" };
+const WORD = { matches: "Matches", changed: "Changed", unsure: "Unsure", not_checked: "Not checked" };
 const replay = window.MIRROR_REPLAY;
 let cfg, seed = 1, sampleFile;
 const policy = $("#up .policy")?.textContent;
@@ -31,7 +31,8 @@ const FROM = {
   simulator: "Simulated try-on", live: AI + " by Clothsy", saved: AI + " by Clothsy",
   yours: "Uploaded try-on", test: "Simulated test render",
 };
-function caption(r) {
+function caption(r, at = r.chosen) {
+  if (r.source === "simulator" && at > 0) return "Simulated retry";
   if (r.recording) return FROM.saved + " · Saved " + r.recording.recorded;
   if (r.source === "yours" && r.ai?.[2]) return AI + " · Uploaded with AI label";
   if (r.sample) return "Simulated try-on · Deliberately lightened skin";
@@ -39,7 +40,7 @@ function caption(r) {
 }
 const faultName = id => cfg.faults.find(f => f.id === id)?.label.toLowerCase();
 
-function receipt(a, r) {
+function receipt(a, r, at) {
   const items = side => a.receipt.decisions.filter(d => d.side === side).sort((x,y) => Number(y.outcome === "changed") - Number(x.outcome === "changed")).map(d => {
     const sw = d.data.from ? `<span class="sw" style="background:${esc(d.data.from)}"></span><span class="sw" style="background:${esc(d.data.to)}"></span>` : "";
     let meter = "";
@@ -51,14 +52,18 @@ function receipt(a, r) {
   }).join("");
   const l = a.receipt.lighting;
   const drift = l.ok ? Math.round((l.gain.reduce((x, y) => x + y) / 3 - 1) * 100) : 0;
-  return `<div class="receipt"><h3>Render receipt</h3><p class="sub">${esc(caption(r))}</p>
+  return `<div class="receipt"><h3>Render receipt</h3><p class="sub">${esc(caption(r, at))}</p>
     <h4>You</h4>${items("you")}<h4>The garment</h4>${items("garment")}
     <p class="foot">${l.ok ? `Room light: ${Math.abs(drift) < 1 ? "no change" : `${Math.abs(drift)}% ${drift > 0 ? "brighter" : "darker"}`}, corrected before comparing colours.` : `Room light: not corrected, because ${esc(l.why)}.`}<br>This does not check size or fit.</p></div>`;
 }
 
 function show(box, r) {
   let at = r.chosen, open = r.status !== "held" || ["saved", "yours", "test"].includes(r.source), x = r.status === "shown" ? 35 : 0;
-  const n = r.attempts.length;
+  const n = r.attempts.length, simulated = r.source === "simulator";
+  const retry = simulated ? "Simulated retry" : "Live retry";
+  const retryNote = simulated && n > 1 && !r.fault ? "Simulated retry without a deliberate change." : simulated && n > 1
+    ? r.every_time ? "Simulated retry with the same deliberate change." : "Simulated retry with the deliberate change switched off."
+    : "";
   const head = () => {
     const a = r.attempts[at], flagged = a.receipt.decisions.filter(d => d.outcome === "changed").map(d => d.label.toLowerCase()).join(", ");
     if (r.recording?.id === "ana_breton_0" &&
@@ -66,8 +71,8 @@ function show(box, r) {
       return '<div class="verdict"><h2>Held back · The trousers disappeared</h2><p>Only the top was requested. Drag across the legs to compare.</p></div>';
     }
     const T = ["saved", "yours", "test"].includes(r.source) ? { shown: ["This render matches", ""], caution: ["Not sure about this one", "See the uncertain checks on the receipt."], held: ["This render changed something", `Changed: ${flagged}.`] }[r.status]
-      : { shown: ["This render passed", n > 1 ? `Attempt 1 was rejected, so it was tried again.` : ""], caution: ["Shown with a caution", "See the uncertain checks on the receipt."], held: ["Held back", n > 1 ? "Both attempts changed something." : "The render changed something and could not be retried."] }[r.status];
-    if (at !== r.chosen) [T[0], T[1]] = ["Rejected attempt", `Changed: ${flagged}. ${r.status === "held" ? "Neither attempt was good enough to show." : `Attempt ${r.chosen + 1} is the one you would see.`}`];
+      : { shown: ["This render passed", n > 1 ? retryNote || "The live retry passed." : ""], caution: ["Shown with a caution", retryNote || "See the uncertain checks on the receipt."], held: ["Held back", n > 1 ? retryNote || "Both live attempts changed something." : "The render changed something."] }[r.status];
+    if (at !== r.chosen) [T[0], T[1]] = [simulated ? "Rejected simulated attempt" : "Rejected live attempt", `Changed: ${flagged}. ${retryNote || (r.status === "held" ? "Both live attempts failed." : "The live retry is selected.")}`];
     return `<div class="verdict"><h2>${T[0]}</h2><p>${T[1]}</p></div>`;
   };
   const draw = () => {
@@ -77,13 +82,13 @@ function show(box, r) {
       return `<div class="mark ${d.outcome} ${t < 8 || d.check === "colour" ? "low" : ""}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"><span>${esc(d.label)}</span></div>`;
     }).join("");
     box.innerHTML = `${head()}<div class="look"><div>
-      ${n > 1 ? `<div class="tabs" role="group" aria-label="Attempts">${r.attempts.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${i === at}">Attempt ${i + 1}: ${WORD[t.receipt.outcome].toLowerCase()}</button>`).join("")}</div>` : ""}
-      <div class="caption">${esc(caption(r))}${r.recording ? `<small>Request title “${esc(r.recording.title)}” · ${esc(r.recording.id)}</small>` : ""}</div>
-      <div class="stage" style="--x:${x}%"><img src="${r.photo}" alt="${r.ai?.[0] ? AI : "Original photo"}"><div class="over"><img src="${a.url}" alt="${esc(caption(r))}">${marks}</div>
+      ${n > 1 ? `<div class="tabs" role="group" aria-label="${simulated ? "Simulated" : "Live"} attempts">${r.attempts.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${i === at}">${i ? retry : simulated ? "Simulation" : "First attempt"}: ${WORD[t.receipt.outcome].toLowerCase()}</button>`).join("")}</div>` : ""}
+      <div class="caption">${esc(caption(r, at))}${r.recording ? `<small>Request title “${esc(r.recording.title)}” · ${esc(r.recording.id)}</small>` : ""}</div>
+      <div class="stage" style="--x:${x}%"><img src="${r.photo}" alt="${r.ai?.[0] ? AI : "Original photo"}"><div class="over"><img src="${a.url}" alt="${esc(caption(r, at))}">${marks}</div>
         ${veil ? `<div class="veil"><strong>We held this one back</strong><span>${a.receipt.decisions.filter(d => d.outcome === "changed").map(d => esc(d.reason)).join("<br>")}</span><button type="button" class="plain" data-open>Show it with the changes marked</button></div>`
       : `<div class="bar-x"></div><span class="tag l">${r.ai?.[0] ? AI : "Original"}</span><span class="tag r">${r.source === "simulator" || r.source === "test" || r.sample ? "Simulated" : r.ai?.[2] || r.source === "saved" || r.source === "live" ? AI : "Render"}</span><input type="range" min="0" max="100" value="${x}" aria-label="Compare the original with the render">`}</div>
-      <div class="under"><img src="${r.product}" alt="${r.ai?.[1] ? AI : "Product photo"}"><span>${r.ai?.[1] ? AI + " as product · " : ""}${esc(caption(r))}.${r.fault ? ` Altered on purpose: it ${esc(faultName(r.fault))}${r.source === "test" ? "" : n > 1 && r.attempts[1].receipt.outcome !== "changed" ? " on the first try" : ""}.` : ""}${r.retry_error ? ` The retry failed: ${esc(r.retry_error)}` : ""}</span></div>
-      </div>${receipt(a, r)}</div>`;
+      <div class="under"><img src="${r.product}" alt="${r.ai?.[1] ? AI : "Product photo"}"><span>${r.ai?.[1] ? AI + " as product · " : ""}${esc(caption(r, at))}.${r.fault ? ` Altered on purpose: it ${esc(faultName(r.fault))}${r.source === "test" ? "" : n > 1 && !r.every_time ? " on the first simulated try" : ""}.` : ""}${r.retry_error ? ` ${retry} failed: ${esc(r.retry_error)}` : ""}</span></div>
+      </div>${receipt(a, r, at)}</div>`;
     const s = $("input[type=range]", box);
     if (s) s.oninput = () => { x = +s.value; $(".stage", box).style.setProperty("--x", x + "%"); };
     box.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { at = +b.dataset.i; open = true; x = r.attempts[at].receipt.outcome === "matches" ? 35 : 0; draw(); $(`[data-i="${at}"]`, box).focus(); });
@@ -230,7 +235,7 @@ async function ownCheck(e) {
 // ---------- catalogue ----------
 const ADV = { offer: "Offer", review: "Review first", hold: "Do not offer", error: "Could not render", running: "Checking" };
 const CELL = { shown: "Passed", caution: "Unsure", held: "Held back", error: "Error" };
-const CHK = { waist: "waist", hips: "hips", body: "body", face: "face", skin: "skin", pose: "pose", colour: "colour", pattern: "pattern", outfit: "outfit" };
+const CHK = { arms: "arm spacing", waist: "waist", hips: "hips", body: "body", face: "face", skin: "skin", pose: "pose", colour: "colour", pattern: "pattern", outfit: "outfit" };
 async function runBatch(e) {
   e.preventDefault();
   const out = $("#batch-out"), err = $("#batch-error"), b = $(".primary", e.target), people = [...document.querySelectorAll("#batch-people input:checked")].map(i => i.value);
@@ -260,7 +265,7 @@ async function runBatch(e) {
         <p class="hint note">${d.source === "simulator" ? "Simulated renders with seeded mistakes. This shows how the workflow behaves and says nothing about Clothsy." : "AI-generated try-ons by Clothsy."}</p>
         <div class="scroll"><table><thead><tr><th>Garment</th><th>Advice</th>${people.map(p => `<th>${esc(cfg.people.find(x => x.id === p).label)}</th>`).join("")}</tr></thead><tbody>
         ${d.rows.map(r => `<tr><th scope="row"><div class="gar"><img src="${uploaded.get(r.garment)?.url || `/img/garment/${r.garment}.jpg`}" alt="${uploaded.get(r.garment)?.ai ? AI : ""}">${uploaded.get(r.garment)?.ai ? AI : ""}${esc(r.name)}</div></th><td><span class="pill ${r.advice}">${ADV[r.advice]}</span></td>
-          ${people.map(p => { const c = r.cells[p]; return `<td>${c ? `<div class="cell" title="${esc(c.reasons.join(" "))}">${c.thumb ? `<img src="/api/batch/${id}/${c.thumb}.jpg" alt="${FROM[d.source]}">` : ""}<div>${CELL[c.status]}<small>${c.thumb ? FROM[d.source] : ""}</small><small>${c.status === "error" ? esc(c.reasons[0]) : [c.checks.map(k => CHK[k]).join(", "), c.attempts > 1 ? "2 tries" : ""].filter(Boolean).join(" · ")}</small></div></div>` : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+          ${people.map(p => { const c = r.cells[p]; return `<td>${c ? `<div class="cell" title="${esc(c.reasons.join(" "))}">${c.thumb ? `<img src="/api/batch/${id}/${c.thumb}.jpg" alt="${FROM[d.source]}">` : ""}<div>${CELL[c.status]}<small>${c.thumb ? FROM[d.source] : ""}</small><small>${c.status === "error" ? esc(c.reasons[0]) : [c.checks.map(k => CHK[k]).join(", "), c.attempts > 1 ? d.source === "simulator" ? "Simulated retry" : "Live retry" : ""].filter(Boolean).join(" · ")}</small></div></div>` : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
     } while (d.done < d.total);
     $("#csv").href = `/api/batch/${id}/export.csv`; $("#csv").hidden = false;
   } catch (x) { err.textContent = x.message; }
@@ -277,18 +282,22 @@ async function tests() {
     tested = true;
     $("#tests-lead").textContent = `${c.n + a.n} simulated renders on drawn people. No real photos were tested. The limits were set on ${d.calibration_n} other renders, with different drawn people and garment colours.`;
     const bar = f => `<div class="stack" role="img" aria-label="${f.changed} caught, ${f.unsure} unsure, ${f.matches} missed"><i class="c" style="width:${f.changed / f.n * 100}%"></i><i class="u" style="width:${f.unsure / f.n * 100}%"></i><i class="m" style="width:${f.matches / f.n * 100}%"></i></div>`;
-    const wrong = d.cases.filter(x => x.fault ? x.outcome === "matches" : x.outcome === "changed"), soft = d.cases.filter(x => x.outcome === "unsure"), good = cfg.faults.map(f => d.cases.find(x => x.fault === f.id && x.outcomes[f.check] === "changed")).filter(Boolean);
+    const wrong = d.cases.filter(x => x.fault ? x.outcome === "matches" : x.outcome === "changed"), soft = d.cases.filter(x => x.outcome === "unsure"), good = cfg.faults.map(f => d.cases.find(x => x.fault === f.id && x.outcomes[f.check] === "changed") || d.cases.find(x => x.fault === f.id && x.outcome === "changed")).filter(Boolean);
     const btn = x => `<button type="button" data-case="${x.id}">${x.fault ? esc(cfg.faults.find(f => f.id === x.fault).label) : "Faithful render"}<small>${esc(x.garment)}${x.fault ? `, strength ${Math.round(x.strength * 100)}%` : ""}</small></button>`;
-    out.innerHTML = `<div class="two">
-      <div class="score"><h3>Altered renders caught</h3><strong>${a.changed} of ${a.n}</strong><p>${pc(a.changed, a.n)}, 95% interval ${ci(a.caught_ci)}. ${a.unsure} more were marked unsure and ${a.matches} ${a.matches === 1 ? "was" : "were"} missed. In ${a.right_reason} cases the receipt named the change that was made.</p></div>
+    const saved = Object.values(d.saved_status), count = status => saved.filter(s => s === status).length;
+    out.innerHTML = `${saved.length ? `<div class="saved-summary"><strong>Saved Clothsy requests on drawn people</strong>
+      <p>${saved.length} separate requests · ${count("shown")} shown · ${count("caution")} unsure · ${count("held")} rejected</p>
+      <p>Replay each request on the first tab. These verdicts are separate from the simulator scores below.</p></div>` : ""}
+      <div class="two">
+      <div class="score"><h3>Altered renders caught</h3><strong>${a.changed} of ${a.n}</strong><p>${pc(a.changed, a.n)}, 95% interval ${ci(a.caught_ci)}. ${a.unsure} more were marked unsure and ${a.matches} ${a.matches === 1 ? "was" : "were"} missed. The intended check flagged ${a.right_reason} cases. Other catches include shifts in arm spacing when a warp also moved the arms.</p></div>
       <div class="score"><h3>Faithful renders wrongly rejected</h3><strong>${c.changed} of ${c.n}</strong><p>${pc(c.changed, c.n)}, 95% interval ${ci(c.false_alarm_ci)}. ${c.unsure} more were marked unsure and ${c.matches} passed.</p></div></div>
-      <h2>By kind of change</h2><p>Mild and strong split each group at the middle of its range.</p>
-      <div class="scroll"><table><thead><tr><th>Change made on purpose</th><th></th><th class="n">Caught</th><th class="n">Unsure</th><th class="n">Missed</th><th class="n">Mild caught</th><th class="n">Strong caught</th></tr></thead><tbody>
-      ${d.faults.map(f => `<tr><th scope="row">${esc(f.label)}</th><td>${bar(f)}</td><td class="n">${f.changed}/${f.n}</td><td class="n">${f.unsure}</td><td class="n">${f.matches}</td><td class="n">${f.mild.changed}/${f.mild.n}</td><td class="n">${f.strong.changed}/${f.strong.n}</td></tr>`).join("")}</tbody></table></div>
+      <h2>By kind of change</h2><p>“Caught” counts any change flag. “Intended” counts only the check targeted by the alteration. The tops cover the waist and hips, so those warps can only be caught through other visible changes. Mild and strong split each group at the middle of its range.</p>
+      <div class="scroll"><table><thead><tr><th>Change made on purpose</th><th></th><th class="n">Caught</th><th class="n">Intended</th><th class="n">Unsure</th><th class="n">Missed</th><th class="n">Mild caught</th><th class="n">Strong caught</th></tr></thead><tbody>
+      ${d.faults.map(f => `<tr><th scope="row">${esc(f.label)}</th><td>${bar(f)}</td><td class="n">${f.changed}/${f.n}</td><td class="n">${f.right_reason}</td><td class="n">${f.unsure}</td><td class="n">${f.matches}</td><td class="n">${f.mild.changed}/${f.mild.n}</td><td class="n">${f.strong.changed}/${f.strong.n}</td></tr>`).join("")}</tbody></table></div>
       <div class="key"><span><i style="background:#2c8a60"></i>Caught</span><span><i style="background:#e2b64f"></i>Unsure</span><span><i style="background:#c94a40"></i>Missed</span></div>
       <h2>Every mistake it made</h2><p>${wrong.length ? "Open a case to inspect its receipt." : "There were no misses or false alarms in this group."}</p><div class="cases">${wrong.map(btn).join("")}</div>
-      ${soft.length ? `<h2>Marked unsure</h2><p>These include loose clothing and outlines the checks could not isolate.</p><div class="cases">${soft.map(btn).join("")}</div>` : ""}
-      <h2>One it caught, of each kind</h2><p>Open an example to see the image and receipt.</p><div class="cases">${good.map(btn).join("")}</div>
+      ${soft.length ? `<h2>Marked unsure</h2><p>Open a receipt to see which measurements were inconclusive. Covered areas do not count as unsure.</p><div class="cases">${soft.map(btn).join("")}</div>` : ""}
+      <h2>Examples caught</h2><p>Open an example to see the image and receipt.</p><div class="cases">${good.map(btn).join("")}</div>
       ${replay ? `<details><summary>Browse all saved test receipts</summary><div class="cases">${d.cases.map(btn).join("")}</div></details>` : ""}
       <h2>What this does not show</h2><p>All of these people, garments and mistakes are drawn or simulated by code in this project. The rates say how the checks behave on those images. They are not a measurement of Clothsy, and no real photos were tested.</p>`;
     out.querySelectorAll("[data-case]").forEach(b => b.onclick = async () => {
@@ -302,13 +311,13 @@ function about() {
   const L = cfg.limits, row = (n, how, k, u) => `<tr><th scope="row">${n}</th><td>${how}</td><td class="n">${L[k][0]}${u}</td><td class="n">${L[k][1]}${u}</td></tr>`;
   $("#about").innerHTML = `<div class="intro"><h1>How it works</h1><p>Compare the original, product and render. Tested on drawn people only. No real photos were tested.</p></div>
   <div class="scroll"><table><thead><tr><th>Check</th><th>What is compared</th><th class="n">Matches up to</th><th class="n">Changed from</th></tr></thead><tbody>
-  ${row("Shoulders and limbs", "Width of your outline at elbow height, plus shoulder joints", "body", "%")}${row("Waist narrowing", "Central outline between shoulders and hips", "waist_narrow", "%")}${row("Hip narrowing", "Central outline at hip height", "hips_narrow", "%")}${row("Face shape", "Face, jaw and mouth width against face height", "face", "%")}
+  ${row("Shoulders and limbs", "Width of your outline at elbow height, plus shoulder joints", "body", "%")}${row("Arm spacing", "Distance between separate arm silhouettes at forearm or wrist height", "arms", "%")}${row("Waist narrowing", "Central outline between shoulders and hips", "waist_narrow", "%")}${row("Hip narrowing", "Central outline at hip height", "hips_narrow", "%")}${row("Face shape", "Face, jaw and mouth width against face height", "face", "%")}
   ${row("Skin tone", "Colour of cheeks and forehead (CIEDE2000)", "skin", " ΔE")}${row("Pose", "Angle of each arm segment", "pose", "°")}
   ${row("Garment colour", "Main fabric colour (CIEDE2000)", "colour", " ΔE")}${row("Pattern and print", "Best alignment with the product photo, and contrast kept", "pattern", "%")}
   ${row("Rest of your outfit", "Colour of the clothes on your legs, when they are in the photo (CIEDE2000)", "outfit", " ΔE")}</tbody></table></div>
   <p class="hint">Between the two limits the answer is “unsure”. Plain garments and fine pinstripes have their own limits.</p>
-  <h2>New live and simulated requests</h2><ul><li>It passes: you see it with its receipt.</li><li>It is unsure: you see it with a caution.</li><li>It changed something: it is retried once. The better attempt is shown, or held back if that changed something too.</li></ul>
-  <h2>Keeping the comparison fair</h2><ul><li>Light: the background should not change, so it shows how the lighting drifted. That drift is removed before colours are compared.</li><li>Only visible outlines are compared. We cannot measure the body under fabric. Mark loose clothing to get “unsure” for waist and hips. Extra width beyond the normal range also gets “unsure”.</li><li>If the background was replaced, skin and fabric colour are marked unsure.</li></ul>
+  <h2>New live and simulated requests</h2><ul><li>It passes: you see it with its receipt.</li><li>It is unsure: you see it with a caution.</li><li>A change triggers one more attempt. The simulator runs a simulated retry with the mistake switched off unless you choose “Every try”. Live mode requests a new Clothsy render. Saved requests replay individually. The better attempt is shown with its receipt or held back if it also failed.</li></ul>
+  <h2>Keeping the comparison fair</h2><ul><li>Light: the background should not change, so it shows how the lighting drifted. That drift is removed before colours are compared.</li><li>Waist and hip outlines need visible skin or matching trousers in both images. If a top covers either view, the receipt says “Not checked” and that area has no vote. Ambiguous outlines, loose clothing around a measurable band and extra width outside the normal range give “unsure”. A change in arm spacing says nothing about the waist or hips underneath a top.</li><li>If the background was replaced, skin and fabric colour are marked unsure.</li></ul>
   <h2>Limits</h2><ul><li>It does not predict size or physical fit.</li><li>Use front-facing views of tops with arms apart. Side views, body depth and covered anatomy are outside these checks.</li><li>The limits come from simulated renders. They should be set again on real Clothsy renders before anyone relies on them.</li></ul>
   <h2>Your photos</h2><ul><li>Local session images expire after ${cfg.session_minutes} minutes without use or when you press “Delete my images now”.</li><li>${esc(policy || "This replay does not accept uploads.")}</li><li>The database keeps measurements and garment names. It keeps no images.</li></ul>
   <h2>Clothsy connection</h2><p>${cfg.live ? "A Clothsy key is set on this server, so live renders are available." : "Live rendering is off."} ${cfg.saved.length ? `${cfg.saved.length} real results are saved for replay.` : "No real Clothsy results have been recorded yet."}</p>`;

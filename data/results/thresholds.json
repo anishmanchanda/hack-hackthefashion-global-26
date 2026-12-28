@@ -1,12 +1,16 @@
 {
  "limits": {
+  "arms": [
+   3.0,
+   3.75
+  ],
   "waist": [
-   8.76,
-   10.95
+   7.0,
+   8.75
   ],
   "hips": [
-   9.09,
-   11.36
+   7.0,
+   8.75
   ],
   "waist_narrow": [
    4.5,
@@ -60,6 +64,7 @@
  "from": "96 faithful simulated renders",
  "margin": 1.25,
  "floors": {
+  "arms": 3.0,
   "waist": 7.0,
   "hips": 7.0,
   "waist_narrow": 4.5,

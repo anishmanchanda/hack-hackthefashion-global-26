@@ -41,10 +41,11 @@
       <label class="check"><input type="checkbox" id="live-agree"> I agree to send these images to Clothsy for this use</label></div>
       <div id="sim">
         <label class="field">Simulator behaviour<select id="fault"></select></label>
-        <div id="when" class="seg" role="radiogroup" aria-label="When the mistake happens">
-          <label><input type="radio" name="when" value="first" checked><span>First try only</span></label>
+        <div id="when" class="seg" role="radiogroup" aria-label="When the simulated mistake happens">
+          <label><input type="radio" name="when" value="first" checked><span>First simulation only</span></label>
           <label><input type="radio" name="when" value="every"><span>Every try</span></label>
         </div>
+        <p class="hint">A simulated retry runs only if a change is detected.</p>
       </div>
       <button class="primary" id="go">Try it on</button>
       <p class="error" id="ask-error" role="alert"></p>

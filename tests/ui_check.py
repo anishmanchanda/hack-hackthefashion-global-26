@@ -54,17 +54,25 @@ try:
     assert b.js("document.querySelector('#result .caption').innerText.includes('Breton stripe')")
     assert b.js("document.querySelector('#result .mark.changed').textContent.includes('outfit')")
     assert b.js("!document.querySelector('#result .tabs')")
+    assert b.js("document.querySelector('#result .out.not_checked').textContent") == "Not checked"
+    assert b.js("document.querySelector('#result .receipt').textContent.includes('Covered by the top.')")
     step("the saved Clothsy failure opens with visible AI label and mark")
+    b.js("{const m=document.querySelector('#record');m.value='ben_breton_0';m.dispatchEvent(new Event('change',{bubbles:true}))}")
+    assert go() == "This render matches"
+    assert b.js("document.querySelectorAll('#result .out.not_checked').length === 2 && !document.querySelector('#result .tabs')")
+    step("a separate saved request passes with both covered bands disclosed")
     b.js("document.querySelector('#shoulders').click()")
     b.until("document.querySelectorAll('#result .tabs button').length === 2")
     assert b.js("document.querySelector('#result .over img').alt.includes('Simulated')")
     assert b.js("document.querySelector('#result .verdict h2').textContent") == "This render passed"
+    assert b.js("document.querySelector('#result .tabs').textContent.includes('Simulated retry')")
+    assert b.js("document.querySelector('#result .verdict').textContent.includes('switched off')")
     snap("1-try-on")
     step("simulated shoulder example: rejected, retried, passed")
 
     b.js("document.querySelector('[data-i=\"0\"]').click()")
     assert b.js("document.querySelectorAll('#result .mark.changed').length") >= 1
-    assert b.js("document.querySelector('#result .verdict h2').textContent") == "Rejected attempt"
+    assert b.js("document.querySelector('#result .verdict h2').textContent") == "Rejected simulated attempt"
     snap("2-rejected-attempt")
     b.js("{const s=document.querySelector('#result input[type=range]');s.value=70;s.dispatchEvent(new Event('input'))}")
     assert b.js("document.querySelector('.stage').style.getPropertyValue('--x')") == "70%"
@@ -73,6 +81,7 @@ try:
     pick("person", "ben"); pick("garment", "wave-print"); fault("lose_print", "every")
     assert go() == "Held back"
     assert b.js("!!document.querySelector('.veil') && !document.querySelector('#result .stage input[type=range]')")
+    assert b.js("document.querySelector('#result .verdict').textContent.includes('Simulated retry with the same deliberate change')")
     snap("3-held-back")
     b.js("document.querySelector('[data-open]').click()")
     assert not b.js("!!document.querySelector('.veil')")
@@ -119,6 +128,7 @@ try:
 
     b.js("location.hash='tests'")
     b.until("document.querySelectorAll('#tests-out tbody tr').length === 12")
+    assert b.js("document.querySelector('.saved-summary').textContent.includes('rejected')")
     snap("7-test-results")
     b.js("document.querySelector('#tests-out .cases:last-of-type button').click()")
     b.until("document.querySelector('#case-out .receipt')")

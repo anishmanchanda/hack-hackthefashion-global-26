@@ -136,3 +136,6 @@ dialog{border:0;border-radius:14px;padding:26px;max-width:min(94vw,440px);width:
 .pick small{display:block;font-size:.7rem;overflow-wrap:anywhere}
 @media(max-width:800px){.desk #result{grid-row:1}#case{padding:32px 14px}.examples button{flex:auto}.bar .field{width:100%}}
 .pic img{width:100%;max-height:215px;object-fit:contain}
+.out.not_checked{color:var(--mute);background:#eef1f0;white-space:nowrap}
+.saved-summary{margin:0 0 20px;padding:16px 20px;background:var(--card);border-left:4px solid var(--brand);border-radius:var(--r)}
+.saved-summary p:last-child{font-size:.93rem;color:var(--mute)}

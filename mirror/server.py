@@ -282,7 +282,7 @@ def tryon(ask: Ask, response: Response, mirror_session: Optional[str] = Cookie(N
     out = [{"url": f"/api/image/{sessions.put(s, a.image, kind='render', ai=ask.source in ('saved', 'live'))}.jpg", "receipt": a.receipt.to_dict()} for a in t.attempts]
     pic = lambda ref, kind: f"/api/image/{ref[7:]}.jpg" if ref.startswith("upload:") else f"/img/{kind}/{ref}.jpg"
     recording = next((e for e in saved_index() if e["id"] == ask.saved_id), None) if ask.source == "saved" else None
-    return {"recording": recording, "status": t.status, "chosen": t.chosen, "attempts": out, "retry_error": t.retry_error, "source": ask.source, "fault": ask.fault if ask.source == "simulator" else None,
+    return {"recording": recording, "status": t.status, "chosen": t.chosen, "attempts": out, "retry_error": t.retry_error, "source": ask.source, "every_time": ask.every_time if ask.source == "simulator" else None, "fault": ask.fault if ask.source == "simulator" else None,
             "photo": pic(ask.person, "person"), "product": pic(ask.garment, "garment"), "seconds": round(time.perf_counter() - t0, 2)}
 
 
@@ -350,7 +350,7 @@ def batch_cell(b: dict, gid: str, pid: str, ask: BatchAsk):
         t, *_ = do_tryon(a, owner, lambda n: batch_fault(gid, pid, ask.seed, ask.mistake_rate, n))
         _log(a, t)
         best = t.attempts[t.chosen]
-        flags = [d for d in best.receipt.decisions if d.outcome != "matches"]
+        flags = [d for d in best.receipt.decisions if d.outcome in ("changed", "unsure")]
         cell = {"receipt": best.receipt.to_dict(), "status": t.status, "attempts": len(t.attempts), "reasons": [d.reason for d in flags], "checks": [d.check for d in flags],
                 "values": {d.check: d.value for d in best.receipt.decisions}, "thumb": secrets.token_urlsafe(6)}
         im = best.image
@@ -428,12 +428,13 @@ def batch_csv(bid: str, mirror_session: Optional[str] = Cookie(None)):
         raise HTTPException(409, "The run has not finished yet.")
     f = io.StringIO()
     w = csv.writer(f)
-    names = ["body", "waist", "hips", "face", "skin", "pose", "colour", "pattern", "outfit"]
-    w.writerow(["garment_id", "garment", "advice", "person", "result", "attempts", *[f"{n}_measure" for n in names], "reasons", "render_source"])
+    names = ["body", "arms", "waist", "hips", "face", "skin", "pose", "colour", "pattern", "outfit"]
+    w.writerow(["garment_id", "garment", "advice", "person", "result", "attempts", *[f"{n}_measure" for n in names], "reasons", "render_source", "not_checked"])
     for g, cells, a in _rows(b):
         for p, c in cells.items():
             w.writerow([g, b["names"][g], a, b["names"][p], c["status"], c["attempts"], *[c["values"].get(n, "") for n in names], " ".join(c["reasons"]),
-                        "local simulator, not Clothsy" if b["ask"].source == "simulator" else "AI-generated try-on by Clothsy"])
+                        "local simulator, not Clothsy" if b["ask"].source == "simulator" else "AI-generated try-on by Clothsy",
+                        ", ".join(d["check"] for d in c.get("receipt", {}).get("decisions", []) if d["outcome"] == "not_checked")])
     return Response(f.getvalue(), media_type="text/csv", headers={"Content-Disposition": 'attachment; filename="honest-mirror-catalogue.csv"'})
 
 
@@ -454,7 +455,13 @@ def evaluation():
     f = THRESHOLDS.parent / "evaluation.json"
     if not f.exists():
         raise HTTPException(404, "Run scripts/evaluate.py first.")
-    return {**json.loads(f.read_text()), "limits": load_thresholds()}
+    # Keep the saved AI requests separate from synthetic cases with known answers.
+    saved = {}
+    for entry in saved_index():
+        ask = Ask(person=entry["person"], garment=entry["garment"], source="saved", saved_id=entry["id"])
+        t, *_ = do_tryon(ask, None)
+        saved[entry["id"]] = t.status
+    return {**json.loads(f.read_text()), "limits": load_thresholds(), "saved_status": saved}
 
 
 @lru_cache(maxsize=12)

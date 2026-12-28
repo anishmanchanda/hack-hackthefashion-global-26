@@ -12,9 +12,8 @@ from .simulator import FAULTS, NEEDS_PATTERN, NEEDS_PLAIN, render_sample
 
 N_CALIBRATION, N_CLEAN, N_PER_FAULT, N_PEOPLE = 96, 96, 24, 12
 # Separate figures, garment colours and noise for each group. `dev` was used while improving the checks.
-# Two earlier test groups (seeds 90001 and 260412) were each scored once, then retired because their
-# results led to changes. The published numbers come from the third group, scored after the last change.
-SALT = {"cal": 7001, "dev": 5501, "test": 777013}
+# Retired test seeds 90001, 260412 and 777013 informed development.
+SALT = {"cal": 7001, "dev": 5501, "test": 468079}
 SETS = list(FAULTS)
 
 
@@ -60,7 +59,7 @@ def ids(group: str) -> list[str]:
 
 
 # a change smaller than this is hard to see, whatever the noise allows
-FLOORS = {"waist": 7., "hips": 7., "waist_narrow": 4.5, "hips_narrow": 4.5, "skin": 2.0, "colour": 2.5, "body": 3.0, "body_torso": 3.0, "face": 3.0, "pose": 4.0, "outfit": 6.0, "pattern": 10.0, "pattern_plain": 3.0,
+FLOORS = {"arms": 3., "waist": 7., "hips": 7., "waist_narrow": 4.5, "hips_narrow": 4.5, "skin": 2.0, "colour": 2.5, "body": 3.0, "body_torso": 3.0, "face": 3.0, "pose": 4.0, "outfit": 6.0, "pattern": 10.0, "pattern_plain": 3.0,
           "pattern_fine": 30.0}     # thin repeats are few in the calibration group, so they get a wide floor
 MARGIN = 1.25
 
