@@ -1,10 +1,10 @@
 # Honest Mirror: submission answers
 
-Project name and team name: Honest Mirror. Solo entry: [[NAME]].
+Project name and team name: Honest Mirror. Solo entry: Anish Manchanda.
 
 ## Code repository URL
 
-[[REPO]]
+https://github.com/anishmanchanda/hack-hackthefashion-global-26
 
 ## Text description
 
@@ -35,7 +35,7 @@ Upload from `docs/`, with these captions. They show the app's page state rendere
 
 ## 1–3 minute public demo video
 
-[[VIDEO]]
+https://www.youtube.com/watch?v=o00Q--A3loA
 
 Source file: `media/demo.mp4`. Narration is a synthetic voice (Kokoro or macOS text to speech).
 
@@ -43,8 +43,8 @@ Source file: `media/demo.mp4`. Narration is a synthetic voice (Kokoro or macOS t
 
 Free, no account and no key.
 
-- Live demo: [[DEMO]]. A static replay of saved Clothsy results and simulator tests. It takes no uploads and makes no API calls.
-- Full app: clone [[REPO]] and run `./run.sh` (macOS or Linux, Python 3.10–3.13), then open http://localhost:8000. The simulator, uploads, render checker and catalogue work without a key. Live rendering needs your own `CLOTHSY_API_KEY` and costs one credit per render, two with a retry.
+- Live demo: https://anishmanchanda.github.io/hack-hackthefashion-global-26/. A static replay of saved Clothsy results and simulator tests. It takes no uploads and makes no API calls.
+- Full app: clone https://github.com/anishmanchanda/hack-hackthefashion-global-26 and run `./run.sh` (macOS or Linux, Python 3.10–3.13), then open http://localhost:8000. The simulator, uploads, render checker and catalogue work without a key. Live rendering needs your own `CLOTHSY_API_KEY` and costs one credit per render, two with a retry.
 
 Judging runs until 8 January 2027.
 
