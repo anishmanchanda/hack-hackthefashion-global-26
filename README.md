@@ -1,33 +1,49 @@
 # Honest Mirror
 
-Honest Mirror checks a virtual top against the original and product images. It compares visible shoulder and arm spans, face proportions, skin tone, pose, the rest of the outfit, fabric colour and print. It also measures the visible outline at waist and hip height. It cannot predict size or physical fit. Samples use drawn adults. No consented real-photo set was available for this build.
+A shopper asks a virtual try-on for a striped top. The result also removes the trousers. Honest Mirror compares a try-on with the original photo and the product photo before a shopper or retailer relies on it. It was built for HackTheFashion Global'26 and uses the Clothsy AI try-on API. Solo entry by [[NAME]]; the team name is Honest Mirror.
 
-**Saved Clothsy example.** When the request used the short product title, trousers disappeared in 4 of 5 renders. Both requests whose titles ended in “T-shirt (top only)” kept them. The live client uses the explicit wording. This small comparison cannot tell us whether the title caused the difference.
+- Code: [[REPO]]
+- Live demo (static replay, no key, no uploads): [[DEMO]]
+- Demo video: [media/demo.mp4](media/demo.mp4)
 
-[Watch the captioned demo](docs/demo.mp4) · [Submission description and screen captures](docs/SUBMISSION.md) · [Open the local replay](dist/index.html)
+## What it does
 
-The video and replay are local files. There is no public testing URL or video host in this checkout.
+- **Try on:** renders a top, checks the result, retries once if something changed, and holds the image back with the areas marked if both attempts fail.
+- **Check a render:** takes an original, a product photo and a result from any tool.
+- **Catalogue:** tries several tops on several people, advises offer, review or do not offer, and exports CSV.
+- **Retailer API:** the same checks over HTTP.
 
-## Run locally
+It checks visible shoulder and arm spans, the outline at waist and hip height, face proportions, skin tone, pose, the rest of the outfit, fabric colour and print. It does not predict size or physical fit.
 
-Use macOS or Linux, Python 3.10–3.13 with venv and pip, and a shell. For tests install curl and either Chrome/Chromium or Node.js 20+ with npm.
+## Run it
+
+macOS or Linux, Python 3.10–3.13 with venv and pip. Tests also need curl and either Chrome/Chromium or Node.js 20+ with npm.
 
 ```sh
 ./run.sh                   # http://localhost:8000
-PORT=13320 ./run.sh        # example alternate port
+PORT=13320 ./run.sh        # another port
 ./test.sh                  # installs test dependencies, exits non-zero on failure
 ```
 
-Run one server at a time. The first install needs package registry access. Dependencies and caches stay in this folder. Later runs work offline. No key is needed. If a sandbox blocks the virtual environment launcher, the scripts use the matching Python interpreter with the same local packages. Browser checks prefer headless Chromium. If unavailable, the same functional checks run using Happy DOM, without layout or screenshot coverage.
+The first install needs package registry access. Later runs work offline. No key is needed for saved results or the simulator. Run one server at a time.
 
-For a **free, keyless replay**, open `dist/index.html` directly, or serve the entire `dist/` folder with any static host. No backend, web fonts or external requests are needed. Rebuild from the repository with `./setup.sh` followed by `./scripts/python.sh scripts/build_static.py`. This freezes the saved index, receipts and test images at build time. Hosting and keeping a public URL available through 8 January 2027 are separate deployment steps.
+Without a server, open `dist/index.html` or serve `dist/` from any static host. Rebuild it with `./setup.sh` and `./scripts/python.sh scripts/build_static.py`. The replay covers Try on, Test results and How it works.
 
 ## What to click
 
-1. **Try on** opens on an AI-generated Clothsy result saved on 2026-12-23. Only the Breton stripe top was requested, but the trousers disappeared. Drag over the legs, then open **Show the measurements** to inspect **Rest of your outfit**. Keep the original when a result is held. Use the separate request link to replay the same sample and top with the explicit title.
-2. Click **Try another look** and pick another **Separate saved request** and press **Replay request**. The menu reads `data/saved/index.json`. Each recording has its own date, ID and exact title. Try `ben_breton_0` for a pass. Each recording replays on its own.
-3. **Simulated · Narrowed shoulders** shows a deliberate error followed by a **simulated retry** with the error switched off. Switch to the first attempt to see the marks. Choose **Every try** to exercise a persistent failure. To test central narrowing choose **Local simulator**, **Narrows the waist outline** or **Narrows the hip outline**, and the Breton top on Sample A.
-4. **Check a render** accepts three images or a simulated sample. **Catalogue** uses the sample tops or your uploaded product images and exports CSV. **Test results** includes the misses and uncertain cases.
+1. The first screen is a saved Clothsy result where the trousers disappeared. Open **Show the measurements**.
+2. Follow the link to the separate “T-shirt (top only)” request, which kept them.
+3. Press **Try another look**, then **Simulated · Narrowed shoulders**. The mistake is added on purpose, caught, and the retry runs with it switched off. Choose **Every try** to see a result held back.
+4. Open **Test results** for every miss, false alarm and unsure case, and **Catalogue** for a batch run.
+
+## How it works
+
+1. `mirror/clothsy.py` uploads the person and product images, starts a try-on titled “… T-shirt (top only)”, polls the job and downloads the result. It limits its own start rate and repeats a failed call with the same idempotency key.
+2. `mirror/framing.py` aligns the result with the original. `mirror/landmarks.py` runs MediaPipe models locally.
+3. `mirror/checks.py` measures each item and returns matches, changed or unsure against limits in `data/results/thresholds.json`.
+4. `mirror/pipeline.py` retries once on “changed” only, keeps the better attempt, and shows, cautions or holds it.
+
+The product uses no language model.
 
 ## Retailer API
 
@@ -65,50 +81,52 @@ Poll `GET /api/batch/{id}` with the same cookie until `done == total`. Each succ
 
 ## Clothsy and privacy
 
-The optional client in `mirror/clothsy.py` uploads the person and product images, starts a try-on, polls the job and downloads the result. A network repeat of the same start uses the same idempotency key. A changed live render triggers one new generation of the same request. **Live Clothsy costs one credit per render, two if retried.** Local checks, saved replays and simulations use no credits. The automated tests use a localhost stand-in for live requests.
+Live rendering needs `CLOTHSY_API_KEY` on the server (see `.env.example`), never in browser code. **One credit per render, two if retried.** Review the provider's terms and have the necessary rights and consent first. **Clothsy keeps the person photo, product image and result for 90 days and uses them to train its AI during that time. Deletion cannot undo what the AI learned.** Saved replays and simulations send nothing to Clothsy. AI-generated results carry a visible label and embedded XMP.
 
-Only enable live rendering after reviewing the provider's terms and obtaining the necessary rights and consent. Configure `CLOTHSY_API_KEY` on the server, never in browser code. See `.env.example` for limits. The batch source `live` sends images to Clothsy. **Clothsy keeps the person photo, product image and result for 90 days and uses them to train its AI during that time. Deletion cannot undo what the AI learned.** Simulator-only uploads are never sent to Clothsy. AI-generated Clothsy results have a visible label and embedded XMP. The recorder preserves downloaded bytes.
+Local session images expire after 30 minutes of inactivity or with **Delete my images now**. The SQLite log keeps measurements and sample IDs, no photos.
 
-Local session images expire after 30 minutes of inactivity or can be cleared with **Delete my images now**. The SQLite log keeps measurements and sample IDs, no photos. The offline demo uses an in-memory log if SQLite cannot open the file. Use a single server process.
+## Measured results
 
-## Measurements and limitations
+All images behind these numbers are synthetic: people and tops drawn by code, plus Clothsy outputs made from them. No real person appears.
 
-- For front-facing images, the checker tracks corners on the background, face and legs in both directions. It fits a single scale and translation, excluding the top and arms. A small or inconsistent set of matches, excessive movement or a very different aspect ratio gives **unsure**. It maps the marks back to the displayed render. A new background, a different pose or motion blur can prevent reliable comparison.
-- The person checks compare shoulder joints, the span across the elbows, facial proportions, arm angles and cheek and forehead colour. Arm spacing needs separate silhouettes at forearm or wrist height. The outfit check compares colour on the legs where visible. A loose top makes a large shoulder span difference inconclusive. A flag is evidence of an image difference, never proof of an anatomical change.
-- The waist and hip checks compare the median ratio of widths across corresponding rows, centred 63% and 98% of the way from shoulders to hips. Each band spans 15% of torso length. The algorithm takes the central connected silhouette and rejects rows touching an image edge or likely to include an arm. Fewer than 55% usable rows, uncertain landmarks or unreliable alignment give an unsure result. A narrower outline is an image difference. Cut, drape, pose and occlusion can explain it. A large difference on a loose top or large widening gives unsure. A loose garment can completely conceal an edit.
-- Background pixels estimate lighting drift per channel. Skin midtones that agree refine the gain for the garment. The product comparison accounts for clipped highlights and compares fabric colour using CIEDE2000 with reduced lightness weight. On bright printed tops it can also compare darker ink. Shading and clipping can still hide edits. Print checks compare aligned patterns, spacing and contrast.
-- Each match limit is the larger of a fixed floor and the largest faithful calibration measurement. The upper limit is 25% higher, with an unsure band in between. Waist and hip narrowing use only fitted calibration cases, with a floor of 6% and a change threshold of 7.5%. Widening has a separate baseline including loose clothing and can only give matches or unsure. See `data/results/thresholds.json` for the actual limits. The seed groups are defined in `mirror/evaluation.py`. There was no user study or retailer partnership.
+### Saved Clothsy results (7 real API responses, recorded 2026-12-23)
 
-### Saved Clothsy results
+- Trousers disappeared in 4 of 5 requests with the short product title and 0 of 2 titled “T-shirt (top only)”. Too few to say the title caused it.
+- The outfit check flagged all 4 missing cases and matched all 3 kept ones. The check was built after seeing the failure, so these are development examples, not an accuracy estimate. The kept/missing labels were set by an AI coding assistant looking at the images; no person independently verified them.
+- **False alarm:** brightening the passing `ana_breton_1` result by 8% gets it held for garment colour. `ben_breton_0` drops from matches to unsure.
+- **Widening shown as a match:** on the three passing results the waist outline measures about 13–24% wider than in the original and still reads “matches”, because widening only becomes “unsure” above about 32%.
 
-The seven saved Clothsy outputs are real API responses to synthetic inputs. An AI coding assistant visually inspected each original and saved image and annotated `trousers` in `data/saved/index.json`. “Kept” means both trouser legs are visible. “Missing” means they disappeared. No human independently verified these labels. The outfit check reads the images without consulting those labels. It flagged all four missing cases and matched all three kept cases. The feature was built after seeing the failure, so these are development examples. No independent Clothsy accuracy estimate is available.
-
-Open **Test results → Inspect 7 visual labels and outfit checks** to replay each row. `GET /api/evaluation` recomputes `saved_outfit` and `saved_status`. Each saved request stands alone. The API was not called during this fix round.
-
-### Recalibrate locally with an approved photo set
-
-No real-photo limits have been set. For a separate study, use only consenting adults and original, legally obtained Clothsy outputs. Have a reviewer label the images before scoring. Keep all repeats for the same subject in the same split. Include faithful calibration repeats, then both faithful and faulty test renders of different subjects. Keep the manifest and images private, outside the published checkout. Use anonymous subject codes.
-
-Run `./scripts/python.sh scripts/photo_study.py /path/to/private/manifest.json` after setup. The JSON is an array. Each entry must include the following fields.
-
-| Fields | Values |
-|---|---|
-| `photo`, `product`, `render` | Image paths relative to the manifest |
-| `subject`, `split`, `label` | Anonymous code, `cal` or `test`, and `faithful` or `fault` |
-| `adult`, `consent`, `clothsy`, `reviewed` | Each must be true and is a declaration by the operator |
-| `loose` | Boolean indicating loose clothing in either view |
-
-The script rejects duplicate renders and overlap between the subject groups. It computes fresh limits on the calibration group, then prints aggregate outcomes, misses and false alarms. No images are uploaded, printed or copied. The demo limits stay unchanged. Missing measurement categories use the stated floors. A small group cannot establish real-world reliability.
-
-### Reproduce the simulator results
+Reproduce all four from the project root after `./setup.sh`:
 
 ```sh
-./scripts/python.sh scripts/evaluate.py --saved  # recompute from measured values
-./scripts/python.sh scripts/evaluate.py          # regenerate and measure from seeds
-./scripts/python.sh scripts/build_static.py      # refresh offline replay
+./scripts/python.sh - <<'PY'
+import json, numpy as np
+from mirror import people, garments, images
+from mirror.checks import check
+for e in json.load(open("data/saved/index.json")):
+    person = people.draw_person(people.BY_ID[e["person"]])
+    product = garments.product_photo(garments.BY_ID[e["garment"]])
+    render = images.load(open("data/saved/" + e["file"], "rb").read(), max_side=1600)
+    for gain in (1.0, 1.08):
+        r = check(person, product, np.clip(render.astype(float) * gain, 0, 255).astype(np.uint8))
+        print(e["id"], gain, r.outcome, [d.check for d in r.decisions if d.outcome == "changed"], [(d.check, d.value, d.data.get('signed')) for d in r.decisions if d.check in ("waist","hips")])
+PY
 ```
 
-The simulator used 96 calibration renders (seed 1937281) and 528 separate scored renders (seed 8519374). The first run highlighted that loose tops inflated the narrowing baseline. I restricted that baseline to fitted calibration examples after looking at this split. Treat these as development results. Repeated drawings and garments make the Wilson intervals descriptive only. The rates do not estimate performance on real people or on Clothsy.
+### Simulator (synthetic edits with known answers)
+
+96 calibration renders (seed 1937281) set the limits; 528 separate renders (seed 8519374) were scored. Each match limit is the larger of a fixed floor and the largest faithful calibration measurement; “changed” starts 25% higher, with unsure between. Waist and hip limits have their own rules, described under How the measurements work.
+
+- Altered renders: 305 of 336 flagged, 24 unsure, 7 missed.
+- Faithful renders: 1 of 192 wrongly rejected, 38 unsure, 153 passed.
+
+The outline calibration rule was revised after looking at the scored split, so treat these as development results. They say nothing about real people or about Clothsy.
+
+```sh
+./scripts/python.sh scripts/evaluate.py --saved  # recompute from stored measurements
+./scripts/python.sh scripts/evaluate.py          # regenerate and measure from seeds
+./scripts/python.sh scripts/build_static.py      # refresh the offline replay
+```
 
 | Faithful images | Total | Wrongly rejected | Unsure | Passed |
 |---|---:|---:|---:|---:|
@@ -141,4 +159,56 @@ Camera cases apply 1%, 1.5%, 2%, 3%, 4% and 5% changes, with cropping on every e
 
 “Caught” includes any change flag. The intended check column counts only the targeted difference. Narrowing edits use a local horizontal warp with peak compression sampled between 14% and 30%. The standalone regression tests also exercise a flat 25% warp at both heights with the arms left alone. Seven edits passed, all in loose clothing cases. Three were at waist height and four at hip height. **Test results** includes every miss, false alarm and unsure result. The JSON in `data/results/` contains measurements, limits, seeds and decisions.
 
-See [REUSED.md](REUSED.md) for prior work and [THIRD_PARTY.md](THIRD_PARTY.md) for licences and AI assistance.
+### Tests
+
+`./test.sh` passed 55 check tests, 22 app tests and the page click-through. The click-through ran in Happy DOM, which checks behaviour but not layout. Live-client tests use a localhost stand-in, not Clothsy.
+
+## How the measurements work
+
+- For front-facing images, the checker tracks corners on the background, face and legs in both directions. It fits a single scale and translation, excluding the top and arms. A small or inconsistent set of matches, excessive movement or a very different aspect ratio gives **unsure**. It maps the marks back to the displayed render. A new background, a different pose or motion blur can prevent reliable comparison.
+- The person checks compare shoulder joints, the span across the elbows, facial proportions, arm angles and cheek and forehead colour. Arm spacing needs separate silhouettes at forearm or wrist height. The outfit check compares colour on the legs where visible. A loose top makes a large shoulder span difference inconclusive. A flag is evidence of an image difference, never proof of an anatomical change.
+- The waist and hip checks compare the median ratio of widths across corresponding rows, centred 63% and 98% of the way from shoulders to hips. Each band spans 15% of torso length. The algorithm takes the central connected silhouette and rejects rows touching an image edge or likely to include an arm. Fewer than 55% usable rows, uncertain landmarks or unreliable alignment give an unsure result. A narrower outline is an image difference. Cut, drape, pose and occlusion can explain it. A large difference on a loose top or large widening gives unsure. A loose garment can completely conceal an edit.
+- Background pixels estimate lighting drift per channel. Skin midtones that agree refine the gain for the garment. The product comparison accounts for clipped highlights and compares fabric colour using CIEDE2000 with reduced lightness weight. On bright printed tops it can also compare darker ink. Shading and clipping can still hide edits. Print checks compare aligned patterns, spacing and contrast.
+- Each match limit is the larger of a fixed floor and the largest faithful calibration measurement. The upper limit is 25% higher, with an unsure band in between. Waist and hip narrowing use only fitted calibration cases, with a floor of 6% and a change threshold of 7.5%. Widening has a separate baseline including loose clothing and can only give matches or unsure. See `data/results/thresholds.json` for the actual limits. The seed groups are defined in `mirror/evaluation.py`. There was no user study or retailer partnership.
+
+### Recalibrate locally with an approved photo set
+
+No real-photo limits have been set. For a separate study, use only consenting adults and original, legally obtained Clothsy outputs. Have a reviewer label the images before scoring. Keep all repeats for the same subject in the same split. Include faithful calibration repeats, then both faithful and faulty test renders of different subjects. Keep the manifest and images private, outside the published checkout. Use anonymous subject codes.
+
+Run `./scripts/python.sh scripts/photo_study.py /path/to/private/manifest.json` after setup. The JSON is an array. Each entry must include the following fields.
+
+| Fields | Values |
+|---|---|
+| `photo`, `product`, `render` | Image paths relative to the manifest |
+| `subject`, `split`, `label` | Anonymous code, `cal` or `test`, and `faithful` or `fault` |
+| `adult`, `consent`, `clothsy`, `reviewed` | Each must be true and is a declaration by the operator |
+| `loose` | Boolean indicating loose clothing in either view |
+
+The script rejects duplicate renders and overlap between the subject groups. It computes fresh limits on the calibration group, then prints aggregate outcomes, misses and false alarms. No images are uploaded, printed or copied. The demo limits stay unchanged. Missing measurement categories use the stated floors. A small group cannot establish real-world reliability.
+
+## Limits
+
+- No real-photo validation: the limits come from drawn images and need resetting on real ones.
+- No user study and no retailer partner.
+- Seven saved Clothsy renders are a very small sample.
+- The colour false alarm and the widening behaviour above are open.
+- In the catalogue table, a flagged waist or hip outline has no short label and shows as an empty item between commas.
+- Front-facing tops with arms apart only. Side views, body depth and covered anatomy are outside the checks.
+- A loose garment can hide an edit. All 7 simulator misses are loose-clothing cases.
+- It does not predict size or physical fit.
+- One server process; it is not set up for production load.
+
+## What was reused
+
+- The `Decision` dataclass in `mirror/checks.py` (the guard interface) is adapted from Paper Trail, a project built for Automate India 2026.
+- An early local version adapted the rate limiter and retry logic (about 30 lines) from another project, op-5. That code was removed before publication and rewritten from Clothsy's error and rate-limit documentation.
+- Everything else is new for this event.
+- Libraries, MediaPipe models and licences: [THIRD_PARTY.md](THIRD_PARTY.md). See also [REUSED.md](REUSED.md). The UI uses system fonts.
+
+## AI use
+
+This project was built with Claude agents and OpenAI Codex, directed by the entrant. Software agents wrote most of the code and helped draft the documentation, slides and video script. The video narration is a synthetic voice. The supplied rules do not spell out an AI-disclosure duty; it is declared anyway.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Honest Mirror</title><style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;color:#17241f;background:#fff}
+section{width:1280px;height:720px;overflow:hidden;padding:56px 72px;page-break-after:always;break-after:page;background:#eaf0ee;position:relative}
+h1{font:400 64px/1.15 Georgia,serif;margin-bottom:28px}
+h2{font:400 44px/1.2 Georgia,serif;margin-bottom:30px}
+p,li{font-size:25px;line-height:1.45;margin-bottom:16px}
+ul,ol{padding-left:30px}
+.cols{display:flex;gap:48px}
+.cols>div{flex:1;min-width:0}
+img{display:block;border-radius:10px;border:1px solid #cdd8d4}
+.shot{height:550px;width:auto}
+table{border-collapse:collapse;width:100%;background:#fff}
+td,th{font-size:22px;text-align:left;padding:13px 16px;border-bottom:1px solid #d5dfdb}
+.small{font-size:20px;color:#53655e}
+.big{font-size:54px;font-family:Georgia,serif;display:block;line-height:1.3}
+</style></head><body>
+<section><h1 style="margin-top:130px">Honest Mirror</h1><p style="font-size:34px;max-width:900px">Checks what a virtual try-on changed before a shopper or retailer relies on it.</p><p>[[NAME]] · solo entry · HackTheFashion Global'26</p><p class="small">Built on the Clothsy AI try-on API. All people and garments shown are drawn by code.</p></section>
+<section><h2>Problem</h2><div class="cols"><div style="flex:0 0 420px"><p>A try-on model draws a new image. It can change things nobody asked for.</p><p>Here a striped top was requested. The trousers disappeared.</p><p class="small">Saved Clothsy result, 2026-12-23, AI-generated.</p></div><div><img src="docs/saved.png" alt="" style="width:668px"></div></div></section>
+<section><h2>Solution</h2><ol><li>Render with Clothsy.</li><li>Compare the result with the original photo and the product photo.</li><li>Report each item as matches, changed or unsure.</li><li>On a change, render once more.</li><li>If that fails too, hold the image and mark the areas.</li></ol><p style="margin-top:30px">For shoppers: a plain verdict, with measurements one click away.</p><p>For retailers: check a render from any tool, run a catalogue, export CSV, or call the API.</p></section>
+<section><h2>Demo: the retry</h2><div class="cols"><div style="flex:0 0 420px"><p>Simulated: the shoulders are narrowed on purpose.</p><p>The check catches it. The retry runs with the mistake switched off.</p><p class="small">The simulator stands in for Clothsy. This shows the workflow, not Clothsy behaviour.</p></div><div><img src="docs/retry.png" alt="" style="width:668px"></div></div></section>
+<section><h2>How it works</h2><table><tr><th>Step</th><th>What happens</th></tr><tr><td>Render</td><td>Upload both images, start with consent and a “top only” title, poll, download</td></tr><tr><td>Align</td><td>Estimate zoom and shift from background, face and legs</td></tr><tr><td>Measure</td><td>MediaPipe landmarks on this server; outlines, face, skin, pose, outfit, colour, print</td></tr><tr><td>Judge</td><td>Compare with limits set on calibration renders</td></tr><tr><td>Act</td><td>Show, caution, retry once, or hold</td></tr></table><p style="margin-top:30px">Python and FastAPI. No language model in the product.</p></section>
+<section><h2>Evidence: saved Clothsy results</h2><div class="cols"><div><p><span class="big">4 of 5</span>short-title requests lost the trousers</p></div><div><p><span class="big">0 of 2</span>“T-shirt (top only)” requests lost them</p></div></div><p style="margin-top:36px">Too few to say the title caused the difference.</p><p>The outfit check flagged the 4 missing and matched the 3 kept.</p><p class="small">These seven images prompted the check, so they are development examples. An AI assistant labelled them; no person independently verified the labels.</p></section>
+<section><h2>Evidence: simulator</h2><table><tr><th></th><th>Total</th><th>Flagged</th><th>Unsure</th><th>Passed</th></tr><tr><td>Deliberately altered</td><td>336</td><td>305</td><td>24</td><td>7 (missed)</td></tr><tr><td>Faithful</td><td>192</td><td>1 (false alarm)</td><td>38</td><td>153</td></tr></table><p style="margin-top:34px">96 separate calibration renders set the limits. All 7 misses involve loose clothing.</p><p>The outline rule was revised after looking at the scored set.</p><p class="small">Reproduce: ./scripts/python.sh scripts/evaluate.py. These rates do not describe real people or Clothsy.</p></section>
+<section><h2>Limits</h2><ul><li>No real-photo validation. No user study or retailer partner.</li><li>Brightening one passing Clothsy result by 8% gets it wrongly held for colour.</li><li>A waist 13–24% wider on three passing results still reads “matches”.</li><li>Front-facing tops with arms apart. A loose garment can hide an edit.</li><li>Does not predict size or physical fit.</li><li>Clothsy keeps images for 90 days and trains on them; deletion cannot undo training.</li></ul></section>
+<section><h2>What's next</h2><ul><li>Measure catches, misses and false alarms on real renders of consenting adults, using the included study script.</li><li>Reset the limits on those renders.</li><li>Fix the colour false alarm and the treatment of widening.</li><li>Audit product-title wording across a larger catalogue.</li></ul><p style="margin-top:40px">Code: [[REPO]]</p><p>Demo: [[DEMO]]</p></section>
+</body></html>
