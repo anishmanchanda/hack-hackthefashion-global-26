@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Honest Mirror · Saved replay</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head>
+<body><div class="banner"><strong>Replay of saved results</strong> · Open the full app with <code>./run.sh</code>. No key or server needed here.</div>
+<header class="top"><a class="brand" href="#try">Honest Mirror</a>
+<nav aria-label="Main"><a href="#try">Saved Clothsy results</a><a href="#tests">Test results</a><a href="#about">How it works</a></nav></header>
+<main><section id="try" class="page"><div class="intro"><h1>What did the try-on change?</h1>
+<p>Real Clothsy requests on drawn people. No real photos were tested. Select a separate request to see its title, image and receipt.</p></div>
+<div class="examples"><select id="record" aria-label="Separate saved requests"></select></div><div id="result" class="result"></div></section>
+<section id="tests" class="page" hidden><div class="intro"><h1>Saved simulator tests</h1><p id="tests-lead"></p></div><div id="tests-out"></div></section>
+<section id="about" class="page prose" hidden></section></main>
+<dialog id="case"><button class="close" aria-label="Close">×</button><div id="case-out" class="result"></div></dialog>
+<script src="results.js"></script><script src="app.js"></script></body></html>

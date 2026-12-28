@@ -73,8 +73,9 @@ async def guard(request: Request, call_next):
     return r
 
 
-def _jpeg(img, cache=False):
-    return Response(images.jpeg(img), media_type="image/jpeg", headers={"Cache-Control": "public, max-age=3600" if cache else "no-store"})
+def _jpeg(img, cache=False, ai=False):
+    raw = images.jpeg(img)
+    return Response(images.labelled(raw) if ai else raw, media_type="image/jpeg", headers={"Cache-Control": "public, max-age=3600" if cache else "no-store"})
 
 
 def _session(sid: str | None, response: Response):
@@ -85,10 +86,10 @@ def _session(sid: str | None, response: Response):
     return s
 
 
-async def _read(f: UploadFile, **kw) -> np.ndarray:
+async def _read(f: UploadFile, **kw) -> tuple[np.ndarray, bool]:
     data = await f.read(images.MAX_UPLOAD + 1)
     try:
-        return images.load(data, **kw)
+        return images.load(data, **kw), b"trainedalgorithmicmedia" in data.lower()
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
 
@@ -114,7 +115,7 @@ def config():
         "people": [{"id": p.id, "label": p.label, "loose": p.loose} for p in P.PEOPLE],
         "garments": [{"id": g.id, "name": g.name, "loose": g.loose, "plain": g.pattern == "plain"} for g in G.GARMENTS],
         "faults": [{"id": k, "label": v[0], "check": v[1], "needs": "pattern" if k in NEEDS_PATTERN else "plain" if k in NEEDS_PLAIN else None} for k, v in FAULTS.items()],
-        "saved": [{k: e[k] for k in ("id", "person", "garment", "recorded")} for e in saved_index()],
+        "saved": [{k: e[k] for k in ("id", "person", "garment", "recorded", "title")} for e in saved_index()],
         "session_minutes": int(sessions.ttl // 60),
     }
 
@@ -140,7 +141,7 @@ async def upload(response: Response, file: UploadFile = File(...), kind: Literal
                  adult: bool = Form(False), mirror_session: Optional[str] = Cookie(None)):
     if kind == "person" and not (consent and adult):
         raise HTTPException(422, "Confirm that the person in the photo is 18 or over and has agreed to this use.")
-    img = await _read(file)
+    img, ai = await _read(file)
 
     def look():
         with work:
@@ -154,8 +155,8 @@ async def upload(response: Response, file: UploadFile = File(...), kind: Literal
     if why := await run_in_threadpool(look):
         raise HTTPException(422, why)
     s = _session(mirror_session, response)
-    k = sessions.put(s, img, kind=kind)
-    return {"id": f"upload:{k}", "url": f"/api/image/{k}.jpg"}
+    k = sessions.put(s, img, kind=kind, ai=ai)
+    return {"id": f"upload:{k}", "ai": ai, "url": f"/api/image/{k}.jpg"}
 
 
 @app.get("/api/image/{key}.jpg")
@@ -163,11 +164,15 @@ def session_image(key: str, mirror_session: Optional[str] = Cookie(None)):
     s = sessions.get(mirror_session)
     if s is None or key not in s.images:
         raise HTTPException(404, "That image is gone. Images are deleted when a session ends.")
-    return _jpeg(s.images[key])
+    return _jpeg(s.images[key], ai=s.meta[key].get("ai", False))
 
 
 @app.delete("/api/session")
 def end_session(response: Response, mirror_session: Optional[str] = Cookie(None)):
+    for key, b in list(batches.items()):
+        if b.get("owner") and b["owner"] == mirror_session:
+            b["stop"] = True
+            batches.pop(key, None)
     n = sessions.end(mirror_session)
     forget()
     response.delete_cookie(COOKIE)
@@ -180,6 +185,7 @@ class Ask(BaseModel):
     person: str = Field(max_length=60)
     garment: str = Field(max_length=60)
     source: Literal["simulator", "live", "saved"] = "simulator"
+    saved_id: Optional[str] = None
     fault: Optional[str] = None
     every_time: bool = False
     loose: bool = False
@@ -244,14 +250,17 @@ def do_tryon(ask: Ask, s, fault_for=None) -> tuple[pipeline.TryOn, np.ndarray, n
     elif ask.source == "live":
         make = lambda n: live_render(photo, product, top_title(garment.name if garment else ""))
     else:
-        found = [e for e in saved_index() if e["person"] == ask.person and e["garment"] == ask.garment]
-        if not found:
-            raise HTTPException(404, "There is no saved Clothsy result for this pair.")
-
-        def make(n):
-            if n >= len(found):                                 # never pass one render off as two attempts
-                raise ClothsyError("only one render was saved for this pair")
-            return images.load((SAVED / Path(found[n]["file"]).name).read_bytes(), max_side=1600)
+        # Each recording is a separate request. A title change is never a retry.
+        entry = next((e for e in saved_index() if e["person"] == ask.person and e["garment"] == ask.garment
+                      and (ask.saved_id is None or e["id"] == ask.saved_id)), None)
+        if entry is None:
+            raise HTTPException(404, "There is no saved Clothsy result for this request.")
+        with work:
+            img = images.load((SAVED / Path(entry["file"]).name).read_bytes(), max_side=1600)
+            rec = check(photo, product, img, loose)
+        status = {"matches": "shown", "unsure": "caution", "changed": "held"}[rec.outcome]
+        ask.saved_id = entry["id"]
+        return pipeline.TryOn(status, 0, [pipeline.Attempt(img, rec)]), photo, product
     with work:
         try:
             return pipeline.run(photo, product, make, loose), photo, product
@@ -270,19 +279,34 @@ def tryon(ask: Ask, response: Response, mirror_session: Optional[str] = Cookie(N
     t0 = time.perf_counter()
     t, *_ = do_tryon(ask, s)
     _log(ask, t)
-    out = [{"url": f"/api/image/{sessions.put(s, a.image, kind='render')}.jpg", "receipt": a.receipt.to_dict()} for a in t.attempts]
+    out = [{"url": f"/api/image/{sessions.put(s, a.image, kind='render', ai=ask.source in ('saved', 'live'))}.jpg", "receipt": a.receipt.to_dict()} for a in t.attempts]
     pic = lambda ref, kind: f"/api/image/{ref[7:]}.jpg" if ref.startswith("upload:") else f"/img/{kind}/{ref}.jpg"
-    return {"status": t.status, "chosen": t.chosen, "attempts": out, "retry_error": t.retry_error, "source": ask.source, "fault": ask.fault if ask.source == "simulator" else None,
+    recording = next((e for e in saved_index() if e["id"] == ask.saved_id), None) if ask.source == "saved" else None
+    return {"recording": recording, "status": t.status, "chosen": t.chosen, "attempts": out, "retry_error": t.retry_error, "source": ask.source, "fault": ask.fault if ask.source == "simulator" else None,
             "photo": pic(ask.person, "person"), "product": pic(ask.garment, "garment"), "seconds": round(time.perf_counter() - t0, 2)}
 
 
 @app.post("/api/check")
-async def check_any(response: Response, photo: UploadFile = File(...), product: UploadFile = File(...), result: UploadFile = File(...),
+async def check_any(response: Response, photo: Optional[UploadFile] = File(None), person: Optional[str] = Form(None), product: UploadFile = File(...), result: UploadFile = File(...),
                     consent: bool = Form(False), adult: bool = Form(False), loose: bool = Form(False), mirror_session: Optional[str] = Cookie(None)):
     """Check a render made anywhere. Nothing leaves this server."""
     if not (consent and adult):
         raise HTTPException(422, "Confirm that the person in the photo is 18 or over and has agreed to this use.")
-    a, b, c = await _read(photo), await _read(product), await _read(result)
+    if (photo is None) == (person is None):
+        raise HTTPException(422, "Supply either a person reference or a photo.")
+    if photo is not None:
+        original = await _read(photo)
+    elif person in P.BY_ID:
+        original = (P.draw_person(P.BY_ID[person]), False)
+        loose = loose or P.BY_ID[person].loose
+    else:
+        s = sessions.get(mirror_session)
+        key = person.removeprefix("upload:")
+        if not person.startswith("upload:") or not s or s.meta.get(key, {}).get("kind") != "person":
+            raise HTTPException(404, "Unknown person reference.")
+        original = (s.images[key], s.meta[key].get("ai", False))
+    inputs = [original, await _read(product), await _read(result)]
+    a, b, c = (x for x, ai in inputs)
 
     def go():
         with work:
@@ -290,9 +314,9 @@ async def check_any(response: Response, photo: UploadFile = File(...), product: 
     from starlette.concurrency import run_in_threadpool
     rec = await run_in_threadpool(go)
     s = _session(mirror_session, response)
-    urls = [f"/api/image/{sessions.put(s, x, kind='check')}.jpg" for x in (a, b, c)]
+    urls = [f"/api/image/{sessions.put(s, x, kind='check', ai=ai)}.jpg" for x, ai in inputs]
     status = {"matches": "shown", "unsure": "caution", "changed": "held"}[rec.outcome]
-    return {"status": status, "chosen": 0, "attempts": [{"url": urls[2], "receipt": rec.to_dict()}], "retry_error": "", "source": "yours", "fault": None, "photo": urls[0], "product": urls[1]}
+    return {"status": status, "chosen": 0, "attempts": [{"url": urls[2], "receipt": rec.to_dict()}], "retry_error": "", "source": "yours", "ai": [ai for _, ai in inputs], "fault": None, "photo": urls[0], "product": urls[1]}
 
 
 # ---------- catalogue ----------
@@ -301,7 +325,8 @@ class BatchAsk(BaseModel):
     people: list[str] = Field(min_length=1, max_length=6)
     garments: list[str] = Field(min_length=1, max_length=12)
     source: Literal["simulator", "live"] = "simulator"
-    mistake_rate: float = Field(.3, ge=0, le=1)
+    loose: bool = False
+    mistake_rate: float = Field(0, ge=0, le=1)
     seed: int = Field(1, ge=0, le=1_000_000)
 
 
@@ -310,6 +335,8 @@ def batch_fault(gid: str, pid: str, seed: int, rate: float, attempt: int) -> str
     rng = np.random.default_rng(zlib.crc32(f"{gid}|{pid}|{seed}|{attempt}".encode()))
     if rng.random() >= rate:
         return None
+    if gid not in G.BY_ID:
+        return str(rng.choice([f for f in FAULTS if f not in NEEDS_PATTERN | NEEDS_PLAIN]))
     plain = G.BY_ID[gid].pattern == "plain"
     return str(rng.choice([f for f in FAULTS if not (f in NEEDS_PATTERN and plain) and not (f in NEEDS_PLAIN and not plain)]))
 
@@ -317,16 +344,18 @@ def batch_fault(gid: str, pid: str, seed: int, rate: float, attempt: int) -> str
 def batch_cell(b: dict, gid: str, pid: str, ask: BatchAsk):
     if b.get("stop"):
         return
-    a = Ask(person=pid, garment=gid, source=ask.source, seed=zlib.crc32(f"{gid}{pid}{ask.seed}".encode()) % 1_000_000)
+    a = Ask(person=pid, garment=gid, source=ask.source, loose=ask.loose, seed=zlib.crc32(f"{gid}{pid}{ask.seed}".encode()) % 1_000_000)
     try:
-        t, *_ = do_tryon(a, None, lambda n: batch_fault(gid, pid, ask.seed, ask.mistake_rate, n))
+        owner = sessions.get(b.get("owner"))
+        t, *_ = do_tryon(a, owner, lambda n: batch_fault(gid, pid, ask.seed, ask.mistake_rate, n))
         _log(a, t)
         best = t.attempts[t.chosen]
         flags = [d for d in best.receipt.decisions if d.outcome != "matches"]
-        cell = {"status": t.status, "attempts": len(t.attempts), "reasons": [d.reason for d in flags], "checks": [d.check for d in flags],
+        cell = {"receipt": best.receipt.to_dict(), "status": t.status, "attempts": len(t.attempts), "reasons": [d.reason for d in flags], "checks": [d.check for d in flags],
                 "values": {d.check: d.value for d in best.receipt.decisions}, "thumb": secrets.token_urlsafe(6)}
         im = best.image
-        b["thumbs"][cell["thumb"]] = cv2.resize(im, (240, int(240 * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_AREA)
+        thumbs = owner.thumbnails if owner else b["thumbs"]
+        thumbs[cell["thumb"]] = cv2.resize(im, (240, int(240 * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_AREA)
     except Exception as e:
         cell = {"status": "error", "attempts": 0, "reasons": [getattr(e, "detail", None) or "The render could not be made."], "checks": [], "values": {}, "thumb": None}
     b["cells"][f"{gid}|{pid}"] = cell
@@ -340,10 +369,20 @@ def advice(cells: list[dict], expected: int) -> str:
 
 
 @app.post("/api/batch")
-def start_batch(ask: BatchAsk):
+def start_batch(ask: BatchAsk, mirror_session: Optional[str] = Cookie(None)):
     ask.people, ask.garments = list(dict.fromkeys(ask.people)), list(dict.fromkeys(ask.garments))
-    if any(p not in P.BY_ID for p in ask.people) or any(g not in G.BY_ID for g in ask.garments):
-        raise HTTPException(404, "Unknown sample.")
+    s = sessions.get(mirror_session)
+    private = False
+    names = {}
+    for kind, refs, samples in (("person", ask.people, P.BY_ID), ("garment", ask.garments, G.BY_ID)):
+        for i, ref in enumerate(refs, 1):
+            if ref in samples:
+                names[ref] = samples[ref].label if kind == "person" else samples[ref].name
+            elif ref.startswith("upload:") and s and s.meta.get(ref[7:], {}).get("kind") == kind:
+                names[ref] = f"Uploaded {kind} {i}"
+                private = True
+            else:
+                raise HTTPException(404, "Unknown sample or expired upload.")
     if ask.source == "live" and not clothsy.configured:
         raise HTTPException(409, "Clothsy is not connected on this server. Use the simulator.")
     if sum(not _done(b) for b in batches.values()) >= 3:
@@ -351,7 +390,7 @@ def start_batch(ask: BatchAsk):
     while len(batches) >= 20:
         batches.pop(next(iter(batches)))
     bid = secrets.token_urlsafe(9)
-    b = batches[bid] = {"ask": ask, "cells": {}, "thumbs": {}, "total": len(ask.people) * len(ask.garments)}
+    b = batches[bid] = {"ask": ask, "owner": s.id if private else None, "names": names, "cells": {}, "thumbs": {}, "total": len(ask.people) * len(ask.garments)}
     for g in ask.garments:
         for p in ask.people:
             pool.submit(batch_cell, b, g, p, ask)
@@ -362,8 +401,9 @@ def _done(b):
     return len(b["cells"]) >= b["total"]
 
 
-def _batch(bid):
-    if bid not in batches:
+def _batch(bid, sid):
+    owner = batches.get(bid, {}).get("owner")
+    if bid not in batches or (owner and (owner != sid or not sessions.get(sid))):
         raise HTTPException(404, "That run is gone. Start it again.")
     return batches[bid]
 
@@ -376,33 +416,35 @@ def _rows(b):
 
 
 @app.get("/api/batch/{bid}")
-def batch(bid: str):
-    b = _batch(bid)
-    return {"done": len(b["cells"]), "total": b["total"], "source": b["ask"].source, "rows": [{"garment": g, "name": G.BY_ID[g].name, "cells": c, "advice": a} for g, c, a in _rows(b)]}
+def batch(bid: str, mirror_session: Optional[str] = Cookie(None)):
+    b = _batch(bid, mirror_session)
+    return {"done": len(b["cells"]), "total": b["total"], "source": b["ask"].source, "rows": [{"garment": g, "name": b["names"][g], "cells": c, "advice": a} for g, c, a in _rows(b)]}
 
 
 @app.get("/api/batch/{bid}/export.csv")
-def batch_csv(bid: str):
-    b = _batch(bid)
+def batch_csv(bid: str, mirror_session: Optional[str] = Cookie(None)):
+    b = _batch(bid, mirror_session)
     if not _done(b):
         raise HTTPException(409, "The run has not finished yet.")
     f = io.StringIO()
     w = csv.writer(f)
-    names = ["body", "face", "skin", "pose", "colour", "pattern", "outfit"]
+    names = ["body", "waist", "hips", "face", "skin", "pose", "colour", "pattern", "outfit"]
     w.writerow(["garment_id", "garment", "advice", "person", "result", "attempts", *[f"{n}_measure" for n in names], "reasons", "render_source"])
     for g, cells, a in _rows(b):
         for p, c in cells.items():
-            w.writerow([g, G.BY_ID[g].name, a, P.BY_ID[p].label, c["status"], c["attempts"], *[c["values"].get(n, "") for n in names], " ".join(c["reasons"]),
-                        "local simulator, not Clothsy" if b["ask"].source == "simulator" else "Clothsy"])
+            w.writerow([g, b["names"][g], a, b["names"][p], c["status"], c["attempts"], *[c["values"].get(n, "") for n in names], " ".join(c["reasons"]),
+                        "local simulator, not Clothsy" if b["ask"].source == "simulator" else "AI-generated try-on by Clothsy"])
     return Response(f.getvalue(), media_type="text/csv", headers={"Content-Disposition": 'attachment; filename="honest-mirror-catalogue.csv"'})
 
 
 @app.get("/api/batch/{bid}/{thumb}.jpg")
-def batch_thumb(bid: str, thumb: str):
-    im = _batch(bid)["thumbs"].get(thumb)
+def batch_thumb(bid: str, thumb: str, mirror_session: Optional[str] = Cookie(None)):
+    b = _batch(bid, mirror_session)
+    thumbs = sessions.get(mirror_session).thumbnails if b["owner"] else b["thumbs"]
+    im = thumbs.get(thumb)
     if im is None:
         raise HTTPException(404)
-    return _jpeg(im, True)
+    return _jpeg(im, cache=not b["owner"], ai=b["ask"].source == "live")
 
 
 # ---------- test results ----------

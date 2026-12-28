@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
 _tmp = tempfile.mkdtemp(prefix="mirror-test-")
 os.environ["MIRROR_DB"] = _tmp + "/runs.db"
 os.environ["MIRROR_SAVED_DIR"] = _tmp + "/saved"

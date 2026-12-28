@@ -21,6 +21,8 @@ THRESHOLDS = ROOT / "data" / "results" / "thresholds.json"
 Outcome = Literal["matches", "changed", "unsure"]
 CHECKS = {
     "body": ("you", "Shoulders and limbs"),
+    "waist": ("you", "Waist outline"),
+    "hips": ("you", "Hip outline"),
     "face": ("you", "Face shape"),
     "skin": ("you", "Skin tone"),
     "pose": ("you", "Pose"),
@@ -160,8 +162,46 @@ def _box(pts, shape, pad=.03):
     return [round(float(v), 4) for v in (*lo, *(hi - lo))]
 
 
+def outline(lp, lr, light, part):
+    """Use only the central connected span. Outermost pixels often measure the forearms."""
+    need = ("l_sh", "r_sh", "l_hip", "r_hip")
+    unknown = {"value": None, "why": f"Cannot isolate the {part} outline in the same view."}
+    if not light["ok"] or any(l.person is None or not l.ok(*need) for l in (lp, lr)):
+        return unknown
+    sh, hp = [(lp.pose["l_" + k] + lp.pose["r_" + k]) / 2 for k in ("sh", "hip")]
+    length = hp[1] - sh[1]
+    cx, cy = sh + (.64 if part == "waist" else 1.) * (hp - sh)
+    y0, y1 = int(cy - .055 * length), int(cy + .055 * length)
+    if length < 50 or y0 < 0 or y1 >= len(lp.person):
+        return unknown
+
+    def edges(l):
+        points = []
+        x = int(cx)
+        for row in l.person[y0:y1]:
+            bg = np.flatnonzero(row < .5)
+            i = np.searchsorted(bg, x)
+            if not 0 < i < len(bg):
+                continue
+            left, right = bg[i-1]+1, bg[i]-1
+            # Reject arms merged with the torso or a missing centre.
+            if (.17 * length < min(x-left, right-x) and max(x-left, right-x) < .49 * length
+                    and abs(left + right - 2*x) < .105 * length):
+                points.append((left, right))
+        if len(points) < .6 * (y1-y0):
+            return None
+        return np.median(points, axis=0)
+
+    a, b = edges(lp), edges(lr)
+    if a is None or b is None:
+        return unknown
+    signed = float(100 * ((b[1]-b[0]) / (a[1]-a[0]) - 1))
+    return {"value": abs(signed), "signed": signed, "unit": "%",
+            "mark": _box([[b[0], y0], [b[1], y1]], lr.person.shape, .012)}
+
+
 def check_you(photo, render, lp: Landmarks, lr: Landmarks, light: dict) -> dict[str, dict]:
-    m: dict[str, dict] = {}
+    m = {part: outline(lp, lr, light, part) for part in ("waist", "hips")}
     need = ("l_sh", "r_sh", "l_hip", "r_hip", "l_el", "r_el", "l_wr", "r_wr")
     if lp.ok(*need) and lr.ok(*need):
         J = lr.pose
@@ -433,6 +473,9 @@ def _say(check: str, m: dict, outcome: str) -> str:
         if m["ruler"] == "torso":
             return f"Shoulders are {v:.1f}% {d} for the same torso length."
         return f"Shoulders and arms span {v:.1f}% {'less' if m['signed'] < 0 else 'more'} width than in your photo."
+    if check in ("waist", "hips"):
+        direction = "narrower" if m["signed"] < 0 else "wider"
+        return f"The visible outline at the {check} is {v:.1f}% {direction}."
     if check == "face":
         return f"Face is {v:.1f}% {'narrower' if m['signed'] < 0 else 'wider'} for its height."
     if check == "skin":
@@ -460,14 +503,22 @@ def judge(metrics: dict, light: dict, limits: dict, loose: bool = False) -> Rece
         v = m.pop("value")
         if m.pop("skip", False):
             continue
+        if loose and name in ("waist", "hips"):
+            ds.append(Decision("unsure", name, reason="Loose clothing hides the body outline here.", mark=m.get("mark")))
+            continue
         if v is None:
             ds.append(Decision("unsure", name, reason=m["why"]))
             continue
         key = f"pattern_{m['kind']}" if m.get("kind") in ("plain", "fine") else "body_torso" if m.get("ruler") == "torso" else name
+        if name in ("waist", "hips") and m["signed"] < 0:
+            key += "_narrow"
         lo, hi = limits[key]
         out: Outcome = "matches" if v <= lo else "changed" if v >= hi else "unsure"
         reason = _say(name, {**m, "value": v}, out)
-        if name == "body" and out == "changed" and loose:
+        if name in ("waist", "hips") and m["signed"] > 0 and out != "matches":
+            out = "unsure"
+            reason += " A wider top could explain this."
+        elif name == "body" and out == "changed" and loose:
             out = "unsure"
             reason += " Loose clothing can cause this, so it is not counted as a changed body."
         elif out == "unsure":

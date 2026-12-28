@@ -6,4 +6,4 @@ cd "$(dirname "$0")"
 if [ -f .env ]; then set -a; . ./.env; set +a; fi
 PORT="${PORT:-8000}"
 echo "Honest Mirror: http://localhost:$PORT"
-exec .venv/bin/python -m uvicorn mirror.server:app --host "${HOST:-127.0.0.1}" --port "$PORT" --log-level warning
+exec ./scripts/python.sh -m uvicorn mirror.server:app --host "${HOST:-127.0.0.1}" --port "$PORT" --log-level warning

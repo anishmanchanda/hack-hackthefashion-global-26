@@ -23,6 +23,8 @@ FAULTS = {
     "garble_print": ("Garbles the pattern or print", "pattern", (6, 12)),
     "invent_print": ("Adds a print that is not there", "pattern", (.35, 1.0)),
     "drop_trousers": ("Removes the trousers", "outfit", (.5, 1.0)),          # seen in real Clothsy renders
+    "slim_waist": ("Narrows the waist", "waist", (.12, .21)),
+    "narrow_hips": ("Narrows the hips", "hips", (.12, .22)),
 }
 NEEDS_PLAIN = {"invent_print"}
 NEEDS_PATTERN = {"lose_print", "garble_print"}
@@ -145,6 +147,13 @@ def damage(img: np.ndarray, lm: Landmarks, fault: str | None, amount: float) -> 
         L = np.linalg.norm(J["l_hip"] - J["l_sh"])
         chin = f[152][1] if f is not None else sm[1] - .3 * L
         return _squeeze(img, sm[0], (chin + sm[1]) / 2, sm[1] + L * 1.15, np.linalg.norm(J["l_sh"] - J["r_sh"]) * .95, amount, L * .035)
+    if fault in ("slim_waist", "narrow_hips"):
+        sm = (J["l_sh"] + J["r_sh"]) / 2
+        hm = (J["l_hip"] + J["r_hip"]) / 2
+        length = hm[1] - sm[1]
+        y = hm[1] if fault == "narrow_hips" else sm[1] + .64 * length
+        return _squeeze(img, hm[0], y - .14 * length, y + .14 * length,
+                        np.linalg.norm(J["l_sh"] - J["r_sh"]) * .56, amount, .025 * length)
     if fault == "slim_face" and f is not None:
         lo, hi = f.min(0), f.max(0)
         return _squeeze(img, (lo[0] + hi[0]) / 2, lo[1] - 6, hi[1] + 4, (hi[0] - lo[0]) / 2 * 1.2, amount, 5)
@@ -217,7 +226,7 @@ def render(photo: np.ndarray, cloth: np.ndarray, body: Body, seed: int, fault: s
         lo, hi = FAULTS[fault][2]
         amount = lo + (hi - lo) * .75
     out = dress(photo.astype(np.float32), body, make_cloth(cloth, fault, amount or 0, rng), rng)
-    if fault and FAULTS[fault][1] in ("body", "face", "skin", "pose", "outfit"):
+    if fault and FAULTS[fault][1] in ("body", "waist", "hips", "face", "skin", "pose", "outfit"):
         out = damage(out, detect(photo), fault, amount)
     return natural_variation(out, rng, level)
 

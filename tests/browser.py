@@ -1,14 +1,13 @@
 """Drives a real Chromium page over the DevTools protocol, with no browser driver to download.
 
-Uses an installed Chrome or Chromium. If none starts, it installs Qt WebEngine (also Chromium) from PyPI
-into .cache/ui-browser.
+Uses an installed Chrome or Chromium, with a DOM-only fallback on restricted machines.
 """
 import base64
 import itertools
 import json
 import os
 import shutil
-import socket
+from ports import free_port
 import subprocess
 import sys
 import tempfile
@@ -19,21 +18,6 @@ from pathlib import Path
 from websockets.sync.client import connect
 
 ROOT = Path(__file__).resolve().parent.parent
-QT = r'''
-import os, sys
-os.environ.update(QTWEBENGINE_DISABLE_SANDBOX="1", QT_QPA_PLATFORM="offscreen", QTWEBENGINE_CHROMIUM_FLAGS="--single-process --no-zygote --in-process-gpu --disable-gpu --no-sandbox --enable-features=NetworkServiceInProcess2 --remote-debugging-port=" + sys.argv[1])
-from PySide6.QtCore import QUrl
-from PySide6.QtWebEngineWidgets import QWebEngineView
-from PySide6.QtWidgets import QApplication
-a = QApplication(sys.argv); v = QWebEngineView(); v.resize(1360, 900); v.setUrl(QUrl("about:blank")); v.show(); a.exec()
-'''
-
-
-def free_port() -> int:
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
-
 
 def wait_http(url, proc, seconds):
     end = time.time() + seconds
@@ -60,25 +44,13 @@ class Browser:
         names = [os.environ.get("BROWSER_BIN"), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium",
                  "google-chrome", "chromium", "chromium-browser"]
         for b in filter(None, (shutil.which(n) for n in names if n)):
-            port = free_port()
-            p = subprocess.Popen([b, "--headless=new", f"--remote-debugging-port={port}", f"--user-data-dir={self.tmp}/profile", "--no-first-run", "--remote-allow-origins=*",
+            port = free_port(8)
+            p = subprocess.Popen([b, "--headless=new", f"--remote-debugging-port={port}", f"--user-data-dir={self.tmp}/profile", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--no-first-run", "--remote-allow-origins=*",
                                   *(["--no-sandbox"] if sys.platform == "linux" else []), "about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             if wait_http(f"http://127.0.0.1:{port}/json/version", p, 12):
                 return p, port, Path(b).name
             p.terminate()
-        venv = ROOT / ".cache" / "ui-browser"
-        py = venv / "bin" / "python"
-        if not (venv / "ok").exists():
-            print("No Chrome could be started. Installing Qt WebEngine from PyPI (large, once only)...", flush=True)
-            subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
-            subprocess.run([str(py), "-m", "pip", "install", "-q", "PySide6-Essentials==6.11.*", "PySide6-Addons==6.11.*"], check=True)
-            (venv / "ok").touch()
-        port, script = free_port(), Path(self.tmp) / "qt.py"
-        script.write_text(QT)
-        p = subprocess.Popen([str(py), str(script), str(port)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        if not wait_http(f"http://127.0.0.1:{port}/json/version", p, 40):
-            raise SystemExit("No browser could be started, so the page was not tested.")
-        return p, port, "Qt WebEngine"
+        raise OSError("Chromium unavailable")
 
     def call(self, method, **params):
         i = next(self.n)
@@ -127,3 +99,33 @@ class Browser:
         except subprocess.TimeoutExpired:
             self.proc.kill()
         shutil.rmtree(self.tmp, ignore_errors=True)
+
+class DOM(Browser):
+    name = "Happy DOM (functional checks only, no layout engine)"
+
+    def __init__(self):
+        cache = ROOT / ".cache"
+        if not (cache / "dom/node_modules/happy-dom/lib/index.js").exists():
+            subprocess.run(["npm", "install", "--prefix", str(cache / "dom"), "--cache", str(cache / "npm"),
+                            "--ignore-scripts", "--no-audit", "--no-fund", "--no-save", "happy-dom@20.0.11"], check=True)
+        self.proc = subprocess.Popen(["node", "--preserve-symlinks", "--preserve-symlinks-main", "tests/dom.mjs"],
+                                     cwd=ROOT, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        self.errors = []
+
+    def js(self, code, url=None):
+        print(json.dumps(dict(code=code, url=url)), file=self.proc.stdin, flush=True)
+        data = json.loads(self.proc.stdout.readline())
+        self.errors = data["errors"]
+        if "error" in data:
+            raise RuntimeError(data["error"])
+        return data.get("value")
+
+    def goto(self, url):
+        self.js(None, url)
+
+    def size(self, w, h, mobile=False):
+        pass
+
+    def close(self):
+        self.proc.terminate()
+        self.proc.wait(10)

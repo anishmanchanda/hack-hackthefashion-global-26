@@ -23,6 +23,7 @@ class Session:
     seen: float
     images: dict[str, np.ndarray] = field(default_factory=dict)
     meta: dict[str, dict] = field(default_factory=dict)
+    thumbnails: dict[str, np.ndarray] = field(default_factory=dict)
 
 
 class Sessions:
@@ -73,7 +74,14 @@ class Runs:
         path = path or Path(os.environ.get("MIRROR_DB") or ROOT / "var" / "runs.db")
         path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
-        self.db = sqlite3.connect(path, check_same_thread=False)
+        try:
+            self.db = sqlite3.connect(path, check_same_thread=False)
+        except sqlite3.OperationalError:
+            # Restricted local demos can lack SQLite's parent-directory access.
+            # Never allow a live credit budget to reset on restart.
+            if os.environ.get("CLOTHSY_API_KEY"):
+                raise
+            self.db = sqlite3.connect(":memory:", check_same_thread=False)
         self.db.execute("CREATE TABLE IF NOT EXISTS runs (id INTEGER PRIMARY KEY, day TEXT, source TEXT, garment TEXT, status TEXT, attempts INTEGER, measures TEXT)")
         self.db.execute("CREATE TABLE IF NOT EXISTS live_calls (day TEXT PRIMARY KEY, n INTEGER)")
         self.db.commit()

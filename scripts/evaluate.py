@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Set thresholds on the calibration group, then score the separate test group.
 
-  python scripts/evaluate.py             render and measure all 432 cases again (a few minutes)
+  python scripts/evaluate.py             render and measure all cases again (a few minutes)
   python scripts/evaluate.py --saved     recompute limits and rates from the saved measurements
 """
 import argparse

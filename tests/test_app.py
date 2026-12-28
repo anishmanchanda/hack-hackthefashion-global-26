@@ -103,6 +103,7 @@ def test_retry_then_show_or_hold():
 def test_simulator_flow(web):
     r = web.post("/api/tryon", json={"person": "ben", "garment": "picnic", "fault": "slim_face"}).json()
     assert r["status"] == "shown" and [a["receipt"]["outcome"] for a in r["attempts"]] == ["changed", "matches"]
+    assert images.AI_LABEL not in web.get(r["attempts"][0]["url"]).content
     assert web.get(r["attempts"][0]["url"]).headers["content-type"] == "image/jpeg"
     assert TestClient(server.app).get(r["attempts"][0]["url"]).status_code == 404        # another visitor cannot open it
     assert web.delete("/api/session").json() == {"deleted": 2}
@@ -118,6 +119,8 @@ def test_live_flow_and_daily_cap(web, monkeypatch, tmp_path):
         monkeypatch.setattr(server, "LIVE_CAP", 2)
         r = web.post("/api/tryon", json=body).json()
         assert r["status"] == "shown" and len(r["attempts"]) == 2 and f.calls == 2
+        for a in r["attempts"]:
+            assert web.get(a["url"]).content.count(images.AI_LABEL) == 1
         assert f.bodies[0]["title"] == "Sunrise print T-shirt (top only)"
         r = web.post("/api/tryon", json=body)
         assert r.status_code == 502 and "limit" in r.json()["detail"] and f.calls == 2
@@ -132,14 +135,19 @@ def test_recorded_results_replay(web, monkeypatch, capsys):
     assert web.post("/api/tryon", json=body).json()["status"] == "shown" and len(web.get("/api/config").json()["saved"]) == 2
 
 
-def test_real_clothsy_render_without_trousers_is_caught():
-    saved = json.loads((REAL / "index.json").read_text())
-    pair = [e for e in saved if (e["person"], e["garment"]) == ("ana", "breton")]
-    make = lambda n: images.load((REAL / pair[n]["file"]).read_bytes(), max_side=1600)
-    t = pipeline.run(draw_person(P["ana"]), product_photo(G["breton"]), make)
-    first, second = (a.receipt for a in t.attempts)
-    assert [d.check for d in first.decisions if d.outcome == "changed"] == ["outfit"]
-    assert (second.outcome, t.status, t.chosen) == ("matches", "shown", 1)
+def test_real_clothsy_render_without_trousers_is_caught(web, monkeypatch):
+    monkeypatch.setattr(server, "SAVED", REAL)
+    index = json.loads((REAL / "index.json").read_text())
+    assert len(web.get("/api/config").json()["saved"]) == len(index)
+    for e in index:
+        r = web.post("/api/tryon", json={"person": e["person"], "garment": e["garment"], "source": "saved", "saved_id": e["id"]}).json()
+        assert r["recording"]["title"] == e["title"] and r["recording"]["recorded"] == e["recorded"]
+        assert len(r["attempts"]) == 1 and not r["retry_error"]
+        a = r["attempts"][0]
+        assert web.get(a["url"]).content.count(images.AI_LABEL) == 1
+        if e["id"] == "ana_breton_0":
+            assert r["status"] == "held"
+            assert any(d["check"] == "outfit" and d["outcome"] == "changed" and d["mark"] for d in a["receipt"]["decisions"])
 
 
 def test_one_saved_render_is_not_shown_as_two_attempts(web, monkeypatch):
@@ -155,9 +163,14 @@ def test_upload_rules(web, pics):
     assert ok.status_code == 200
     assert up(pics["product"], kind="person", consent="true", adult="true").status_code == 422   # nobody in it
     assert up(b"not an image", kind="garment").status_code == 422
+    payload = {"person": ok.json()["id"], "adult": True, "consent": True}
+    files = {"product": pics["product"], "result": images.labelled(pics["bad"])}
+    receipt = web.post("/api/check", data=payload, files=files).json()
+    assert receipt["status"] == "held" and receipt["ai"][2]
+    assert TestClient(server.app).post("/api/check", data=payload, files=files).status_code == 404
     shirt = up(pics["product"], kind="garment")
     r = web.post("/api/tryon", json={"person": ok.json()["id"], "garment": shirt.json()["id"]})
-    assert r.status_code == 200 and len(r.json()["attempts"][0]["receipt"]["decisions"]) == 7
+    assert r.status_code == 200 and len(r.json()["attempts"][0]["receipt"]["decisions"]) == 9
     assert TestClient(server.app).post("/api/tryon", json={"person": ok.json()["id"], "garment": "breton"}).status_code == 404
 
 
@@ -166,6 +179,9 @@ def test_check_any_render(web, pics):
     yes = {"consent": "true", "adult": "true"}
     assert go(pics["good"]).status_code == 422
     assert go(pics["good"], **yes).json()["status"] == "shown"
+    labelled = go(images.labelled(pics["good"]), **yes).json()
+    assert labelled["ai"] == [False, False, True]
+    assert web.get(labelled["attempts"][0]["url"]).content.count(images.AI_LABEL) == 1
     bad = go(pics["bad"], **yes).json()
     assert bad["status"] == "held" and [d["check"] for d in bad["attempts"][0]["receipt"]["decisions"] if d["outcome"] == "changed"] == ["skin"]
 
@@ -223,3 +239,94 @@ def test_exif_rotation_and_metadata():
     b = io.BytesIO(); im.save(b, "JPEG", exif=ex)
     out = images.load(b.getvalue())
     assert out.shape[:2] == (400, 200) and b"secret" not in images.jpeg(out)
+
+
+def test_live_thumbnail_has_ai_label(web, monkeypatch, tmp_path):
+    with Fake() as fake:
+        monkeypatch.setattr(server, "clothsy", client_for(fake))
+        monkeypatch.setattr(server, "runs", Runs(tmp_path / "batch.db"))
+        data = web.post("/api/batch", json={"source": "live", "people": ["ana"], "garments": ["sun-print"]}).json()
+        url = "/api/batch/" + data["id"]
+        deadline = time.monotonic() + 30
+        while not (result := web.get(url).json())["done"]:
+            assert time.monotonic() < deadline
+            time.sleep(.1)
+        key = result["rows"][0]["cells"]["ana"]["thumb"]
+        assert web.get(f"{url}/{key}.jpg").content.count(images.AI_LABEL) == 1
+
+
+def test_retailer_documented_curl():
+    import os
+    import re
+    import subprocess
+    from ports import free_port
+    from browser import wait_http
+    root = REAL.parents[1]
+    port = free_port(5)
+    env = {**os.environ, "PORT": str(port), "HOST": "127.0.0.1"}
+    base = f"http://localhost:{port}"
+    proc = subprocess.Popen(["./run.sh"], env=env)
+    try:
+        assert wait_http(base + "/api/health", proc, 40)
+        examples = (root / "README.md").read_text().split("## Retailer API")[1].split("## Clothsy")[0]
+        check, batch = re.findall(r"```sh\n(.*?)```", examples, re.S)
+        def run(sh):
+            return subprocess.check_output(["bash", "-eu", "-c", sh], env=env, text=True, timeout=45)
+        r = json.loads(run(check))
+        assert r["status"] == "held"
+        assert any(d["check"] == "outfit" and d["outcome"] == "changed" for d in r["attempts"][0]["receipt"]["decisions"])
+        payload, jar = run(batch + '\nprintf "\\n%s" "$jar"\n').rsplit("\n", 1)
+        bid = json.loads(payload)["id"]
+        url = base + "/api/batch/" + bid
+        def get(suffix=""):
+            return subprocess.check_output(["curl", "-fsS", "-b", jar, url + suffix])
+        deadline = time.monotonic() + 45
+        while (d := json.loads(get()))["done"] != 2:
+            assert time.monotonic() < deadline
+            time.sleep(.2)
+        for row in d["rows"]:
+            cell = row["cells"]["ana"]
+            assert cell["receipt"]["decisions"]
+            assert images.AI_LABEL not in get("/" + cell["thumb"] + ".jpg")
+        assert len(get("/export.csv").splitlines()) == 3
+        with httpx.Client(trust_env=False) as outsider:
+            assert outsider.get(url).status_code == 404
+        subprocess.run(["curl", "-fsS", "-b", jar, "-X", "DELETE", base + "/api/session"], check=True)
+        assert subprocess.check_output(["curl", "-s", "-b", jar, "-o", "/dev/null", "-w", "%{http_code}", url]) == b"404"
+        Path(jar).unlink()
+    finally:
+        proc.terminate()
+        proc.wait(10)
+
+
+def test_all_static_links_images_and_receipts():
+    import re
+    dist = REAL.parents[1] / "dist"
+    html = (dist / "index.html").read_text()
+    def local(link):
+        assert not link.startswith(("/", "http:", "https:")) and ".." not in Path(link).parts
+        assert (dist / link).is_file(), link
+        return dist / link
+    for link in re.findall(r'(?:src|href)="([^"]+)"', html):
+        if link.startswith("#"):
+            assert f'id="{link[1:]}"' in html
+        else:
+            local(link)
+    for link in re.findall(r'url\(([^)]+)\)', local("style.css").read_text()):
+        local(link.strip("'\x22"))
+    for name in ("app.js", "style.css", "icon.svg"):
+        assert local(name).read_bytes() == (REAL.parents[1] / "web" / name).read_bytes()
+    data = json.loads(local("results.js").read_text().removeprefix("window.MIRROR_REPLAY=").strip().removesuffix(";"))
+    assert data["saved"][0]["recording"]["id"] == "ana_breton_0"
+    assert {r["recording"]["id"] for r in data["saved"]} == {e["id"] for e in json.loads((REAL / "index.json").read_text())}
+    scores = json.loads((REAL.parent / "results/evaluation.json").read_text())
+    assert set(data["cases"]) == {c["id"] for c in scores["cases"]}
+    for c in scores["cases"]:
+        assert data["cases"][c["id"]]["attempts"][0]["receipt"]["outcome"] == c["outcome"]
+    for r in [*data["saved"], *data["cases"].values()]:
+        a, = r["attempts"]
+        for path in (r["photo"], r["product"], a["url"]):
+            with Image.open(local(path)) as img:
+                img.verify()
+        assert (images.AI_LABEL in local(a["url"]).read_bytes()) == (r["source"] == "saved")
+        assert a["receipt"]["decisions"] and all(d["reason"] for d in a["receipt"]["decisions"])

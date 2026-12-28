@@ -20,7 +20,7 @@ class ClothsyError(RuntimeError):
 
 
 def top_title(name: str = "") -> str:
-    """Titled only "Breton stripe", Clothsy treated a top as a dress and took the trousers off. Saying what it is fixed that."""
+    """Specify the garment type. Two repeats with longer titles do not establish causation."""
     return f"{name} T-shirt (top only)" if name else "Top only"
 
 
@@ -63,7 +63,7 @@ class ClothsyClient:
         self.poll_every = float(e.get("CLOTHSY_POLL_EVERY_S", "2.5"))
         self.backoff = float(e.get("CLOTHSY_BACKOFF_S", "1"))
         self.starts = StartBudget(int(e.get("CLOTHSY_RPM", "10")))         # Clothsy allows 12 new try-ons a minute
-        self.http = httpx.Client(timeout=httpx.Timeout(30, connect=10), transport=transport)
+        self.http = httpx.Client(timeout=httpx.Timeout(30, connect=10), transport=transport, trust_env=bool(self.key and not self.url.startswith("http://127.0.0.1:")))
 
     @property
     def configured(self) -> bool:

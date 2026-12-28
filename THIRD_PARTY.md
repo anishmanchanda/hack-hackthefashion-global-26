@@ -13,11 +13,11 @@ Licences are as stated by each project. Check them again before submitting.
 | Uvicorn, Starlette, HTTPX | Server and HTTP client | BSD 3-Clause |
 | python-multipart | Uploads | Apache 2.0 |
 | pytest, websockets | Tests only | MIT, BSD 3-Clause |
-| PySide6 Qt WebEngine | Tests only, when no Chrome starts | LGPL 3 |
+| Happy DOM | Functional tests when Chromium is unavailable | MIT |
 
 The Clothsy try-on API has its own terms, which have not been reviewed here.
 
-No fonts, photos or stock images are used. All people and garments are drawn by code.
+All sample people and products are drawn by code. No real photos were tested. Saved AI-generated try-ons are Clothsy output. The UI uses system fonts.
 
 # AI use
 

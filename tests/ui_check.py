@@ -4,11 +4,11 @@ import subprocess
 import sys
 import tempfile
 
-from browser import ROOT, Browser, free_port, wait_http
+from browser import ROOT, Browser, DOM, free_port, wait_http
 
 shots = sys.argv[sys.argv.index("--shots") + 1] if "--shots" in sys.argv else None
 port = free_port()
-env = {**{k: v for k, v in os.environ.items() if not k.startswith("CLOTHSY_")}, "MIRROR_DB": tempfile.mkdtemp() + "/r.db", "MIRROR_REQUESTS_PER_MINUTE": "0", "MIRROR_SAVED_DIR": tempfile.mkdtemp()}
+env = {**{k: v for k, v in os.environ.items() if not k.startswith("CLOTHSY_")}, "MIRROR_DB": tempfile.mkdtemp() + "/r.db", "MIRROR_REQUESTS_PER_MINUTE": "0", "MIRROR_SAVED_DIR": str(ROOT / "data/saved")}
 srv = subprocess.Popen([sys.executable, "-m", "uvicorn", "mirror.server:app", "--port", str(port), "--log-level", "warning"], cwd=ROOT, env=env)
 b = None
 
@@ -39,15 +39,28 @@ def go():
 
 try:
     assert wait_http(f"http://127.0.0.1:{port}/api/health", srv, 60), "server did not start"
-    b = Browser()
+    try:
+        b = Browser()
+    except OSError:
+        if shots:
+            raise
+        b = DOM()
     print("browser:", b.name)
     b.size(1360, 900)
     b.goto(f"http://127.0.0.1:{port}/")
     b.until("document.querySelector('#result .receipt')", 60)
-    assert b.js("document.querySelectorAll('#result .tabs button').length") == 2
+    assert "trousers disappeared" in b.js("document.querySelector('#result .verdict').textContent")
+    assert b.js("document.querySelector('#result .over img').alt.includes('AI-generated try-on')")
+    assert b.js("document.querySelector('#result .caption').innerText.includes('Breton stripe')")
+    assert b.js("document.querySelector('#result .mark.changed').textContent.includes('outfit')")
+    assert b.js("!document.querySelector('#result .tabs')")
+    step("the saved Clothsy failure opens with visible AI label and mark")
+    b.js("document.querySelector('#shoulders').click()")
+    b.until("document.querySelectorAll('#result .tabs button').length === 2")
+    assert b.js("document.querySelector('#result .over img').alt.includes('Simulated')")
     assert b.js("document.querySelector('#result .verdict h2').textContent") == "This render passed"
     snap("1-try-on")
-    step("the page opens on a finished result: rejected, retried, passed")
+    step("simulated shoulder example: rejected, retried, passed")
 
     b.js("document.querySelector('[data-i=\"0\"]').click()")
     assert b.js("document.querySelectorAll('#result .mark.changed').length") >= 1
@@ -73,6 +86,7 @@ try:
 
     b.js("document.querySelector('[data-upload=person]').click()")
     assert b.js("document.querySelector('#up').open")
+    assert b.js("document.querySelector('#up .policy').innerText.includes('90 days')")
     b.js("""(async()=>{const t=new DataTransfer();t.items.add(new File([await (await fetch('/img/person/eva.jpg')).blob()],'me.jpg',{type:'image/jpeg'}));document.querySelector('#up-file').files=t.files;document.querySelector('#up-go').click()})()""")
     b.until("document.querySelector('#up-error').textContent.includes('Both confirmations')")
     b.js("document.querySelector('#up-agree').click();document.querySelector('#up-adult').click();document.querySelector('#up-go').click()")
@@ -98,12 +112,13 @@ try:
     b.js("document.querySelector('#batch-form .primary').click()")
     b.until("document.querySelector('#batch-out').innerText.includes('garments can be offered')", 90)
     assert b.js("document.querySelectorAll('#batch-out tbody tr').length") == 12
+    assert b.js("document.querySelector('#batch-out .cell img').alt.includes('Simulated')")
     assert b.js("fetch(document.querySelector('#csv').href).then(r=>r.text()).then(t=>t.trim().split('\\n').length)") == 37
     b.js("scrollTo(0,0)"); snap("6-catalogue")
     step("the catalogue run finishes and exports")
 
     b.js("location.hash='tests'")
-    b.until("document.querySelectorAll('#tests-out tbody tr').length === 10")
+    b.until("document.querySelectorAll('#tests-out tbody tr').length === 12")
     snap("7-test-results")
     b.js("document.querySelector('#tests-out .cases:last-of-type button').click()")
     b.until("document.querySelector('#case-out .receipt')")
@@ -112,13 +127,21 @@ try:
     step("test results open and a case can be rebuilt")
 
     b.js("location.hash='about'"); snap("9-how-it-works")
-    b.size(390, 844, True)
-    for p in ("try", "own", "catalogue", "tests", "about"):
-        b.js(f"location.hash='{p}'")
-        b.until(f"!document.querySelector('#{p}').hidden")
-        assert b.js("document.documentElement.scrollWidth") <= 390, f"{p} scrolls sideways on a phone"
-    b.js("location.hash='try'"); snap("10-phone", True)
-    step("no page scrolls sideways at phone width")
+    if not isinstance(b, DOM):
+        b.size(390, 844, True)
+        for p in ("try", "own", "catalogue", "tests", "about"):
+            b.js(f"location.hash='{p}'")
+            b.until(f"!document.querySelector('#{p}').hidden")
+            assert b.js("document.documentElement.scrollWidth") <= 390, f"{p} scrolls sideways on a phone"
+        b.js("location.hash='try'"); snap("10-phone", True)
+        step("no page scrolls sideways at phone width")
+    b.goto((ROOT / "dist/index.html").as_uri())
+    b.until("document.querySelector('#result .mark.changed')")
+    b.js("location.hash='tests'")
+    b.until("document.querySelector('#tests-out details button')")
+    b.js("document.querySelector('#tests-out .cases button').click()")
+    b.until("document.querySelector('#case-out .receipt')")
+    step("static replay opens with no server requests and shows saved test receipts")
     assert not b.errors, b.errors
     step("no script errors")
 finally:

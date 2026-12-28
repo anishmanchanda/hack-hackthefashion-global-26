@@ -5,6 +5,7 @@ from email.parser import BytesParser
 from email.policy import HTTP
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+from ports import ports
 from mirror import images
 from mirror.garments import BY_ID as G
 from mirror.people import BY_ID as P
@@ -61,7 +62,14 @@ class Fake:
                 outer.download_auth.append(self.headers.get("Authorization"))
                 self.send(200, outer.img, "image/jpeg")
 
-        self.srv = ThreadingHTTPServer(("127.0.0.1", 0), H)
+        for port in ports(3):
+            try:
+                self.srv = ThreadingHTTPServer(("127.0.0.1", port), H)
+                break
+            except OSError:
+                continue
+        else:
+            raise RuntimeError("No available port for fake Clothsy")
         self.url = f"http://127.0.0.1:{self.srv.server_port}"
         threading.Thread(target=self.srv.serve_forever, daemon=True).start()
 

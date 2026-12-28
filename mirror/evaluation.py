@@ -60,7 +60,7 @@ def ids(group: str) -> list[str]:
 
 
 # a change smaller than this is hard to see, whatever the noise allows
-FLOORS = {"skin": 2.0, "colour": 2.5, "body": 3.0, "body_torso": 3.0, "face": 3.0, "pose": 4.0, "outfit": 6.0, "pattern": 10.0, "pattern_plain": 3.0,
+FLOORS = {"waist": 7., "hips": 7., "waist_narrow": 4.5, "hips_narrow": 4.5, "skin": 2.0, "colour": 2.5, "body": 3.0, "body_torso": 3.0, "face": 3.0, "pose": 4.0, "outfit": 6.0, "pattern": 10.0, "pattern_plain": 3.0,
           "pattern_fine": 30.0}     # thin repeats are few in the calibration group, so they get a wide floor
 MARGIN = 1.25
 
@@ -68,6 +68,11 @@ MARGIN = 1.25
 def thresholds(rows: list[dict]) -> dict[str, list[float]]:
     """Match limit = largest value among faithful calibration renders (or the floor); changed = 25% above it."""
     def value(r, k):
+        if k.split("_")[0] in ("waist", "hips"):
+            m = r["metrics"][k.split("_")[0]]
+            if r["loose"] or m["value"] is None or (m["signed"] < 0) != k.endswith("_narrow"):
+                return None
+            return m["value"]
         if k == "body_torso":
             return abs(r["metrics"]["body"].get("by_torso", 0))
         m = r["metrics"][k.split("_")[0]]

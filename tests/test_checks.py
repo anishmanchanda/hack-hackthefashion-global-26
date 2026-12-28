@@ -86,7 +86,7 @@ def test_product_mask():
 
 def test_judge_boundaries():
     lim = {k: [2., 3.] for k in ev.FLOORS}
-    base = {"value": 0., "unit": "", "signed": 1., "part": "left forearm", "kind": "patterned", "similarity": .9, "contrast_kept": 1., "ruler": "photo"}
+    base = {"value": 0., "unit": "", "signed": -1., "part": "left forearm", "kind": "patterned", "similarity": .9, "contrast_kept": 1., "ruler": "photo"}
     for v, want in ((2., "matches"), (2.01, "unsure"), (3., "changed")):
         for name in CHECKS:
             rec = judge({k: {**base, "value": v if k == name else 0.} for k in CHECKS}, {"ok": True}, lim)
@@ -122,3 +122,22 @@ def test_groups_do_not_share_people():
     for bad in ("test/clean/9999", "x/clean/1", "cal/slim_face/1", "test/nope/1", "test/clean"):
         with pytest.raises(KeyError):
             ev.case(bad)
+
+
+@pytest.mark.parametrize("fault,part,amount", [("slim_waist", "waist", .15), ("narrow_hips", "hips", .18)])
+def test_local_narrowing(fault, part, amount):
+    p, g = P["ana"], G["breton"]
+    inputs = draw_person(p), product_photo(g), render_sample(p, g, 17901, fault, amount)
+    d = outcome(check(*inputs), part)
+    assert d.outcome == "changed" and d.data["signed"] < 0 and d.mark
+    assert outcome(check(*inputs, loose=True), part).outcome == "unsure"
+    measurements = json.loads((THRESHOLDS.parent / "measurements.json").read_text())
+    assert all(r["id"].startswith("cal/") for r in measurements["calibration"])
+    cases = [r for r in measurements["test"] if r["fault"] == fault]
+    assert len(cases) == ev.N_PER_FAULT
+    for r in cases:
+        d = outcome(judge(r["metrics"], r["light"], load_thresholds(), r["loose"]), part)
+        if r["loose"]:
+            assert d.outcome == "unsure"
+        if d.outcome == "changed":
+            assert d.mark and d.data["signed"] < 0

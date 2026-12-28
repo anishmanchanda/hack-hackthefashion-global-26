@@ -2,23 +2,23 @@
  "clean": {
   "n": 96,
   "changed": 0,
-  "unsure": 5,
-  "matches": 91,
+  "unsure": 34,
+  "matches": 62,
   "false_alarm_ci": [
    0,
    0.0385
   ]
  },
  "altered": {
-  "n": 240,
-  "changed": 222,
-  "unsure": 17,
+  "n": 288,
+  "changed": 261,
+  "unsure": 26,
   "matches": 1,
   "caught_ci": [
-   0.8846,
-   0.952
+   0.867,
+   0.9348
   ],
-  "right_reason": 218
+  "right_reason": 248
  },
  "faults": [
   {
@@ -26,20 +26,20 @@
    "label": "Narrows the shoulders",
    "check": "body",
    "n": 24,
-   "changed": 17,
-   "unsure": 7,
+   "changed": 20,
+   "unsure": 4,
    "matches": 0,
    "right_reason": 14,
    "mild": {
     "n": 13,
-    "changed": 9,
-    "unsure": 4,
+    "changed": 10,
+    "unsure": 3,
     "matches": 0
    },
    "strong": {
     "n": 11,
-    "changed": 8,
-    "unsure": 3,
+    "changed": 10,
+    "unsure": 1,
     "matches": 0
    }
   },
@@ -240,6 +240,50 @@
     "unsure": 0,
     "matches": 0
    }
+  },
+  {
+   "fault": "slim_waist",
+   "label": "Narrows the waist",
+   "check": "waist",
+   "n": 24,
+   "changed": 19,
+   "unsure": 5,
+   "matches": 0,
+   "right_reason": 14,
+   "mild": {
+    "n": 11,
+    "changed": 10,
+    "unsure": 1,
+    "matches": 0
+   },
+   "strong": {
+    "n": 13,
+    "changed": 9,
+    "unsure": 4,
+    "matches": 0
+   }
+  },
+  {
+   "fault": "narrow_hips",
+   "label": "Narrows the hips",
+   "check": "hips",
+   "n": 24,
+   "changed": 17,
+   "unsure": 7,
+   "matches": 0,
+   "right_reason": 16,
+   "mild": {
+    "n": 8,
+    "changed": 5,
+    "unsure": 3,
+    "matches": 0
+   },
+   "strong": {
+    "n": 16,
+    "changed": 12,
+    "unsure": 4,
+    "matches": 0
+   }
   }
  ],
  "calibration_n": 96,
@@ -252,6 +296,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -268,6 +314,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -281,9 +329,11 @@
    "fault": null,
    "strength": null,
    "garment": "Lilac loose tee",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -300,6 +350,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -316,6 +368,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -329,9 +383,11 @@
    "fault": null,
    "strength": null,
    "garment": "Forest plain tee",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -348,6 +404,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -361,9 +419,11 @@
    "fault": null,
    "strength": null,
    "garment": "Sky stripe, loose",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -380,6 +440,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -396,6 +458,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -412,6 +476,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -425,9 +491,11 @@
    "fault": null,
    "strength": null,
    "garment": "Wave print",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -444,6 +512,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -460,6 +530,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -473,9 +545,11 @@
    "fault": null,
    "strength": null,
    "garment": "Sky stripe, loose",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -492,6 +566,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -508,6 +584,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -521,9 +599,11 @@
    "fault": null,
    "strength": null,
    "garment": "Breton stripe",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -540,6 +620,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -556,6 +638,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -572,6 +656,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -585,9 +671,11 @@
    "fault": null,
    "strength": null,
    "garment": "Lilac loose tee",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -604,6 +692,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -617,9 +707,11 @@
    "fault": null,
    "strength": null,
    "garment": "MIRROR slogan",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -636,6 +728,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -652,6 +746,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -668,6 +764,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -684,6 +782,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -697,9 +797,11 @@
    "fault": null,
    "strength": null,
    "garment": "Lilac loose tee",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -713,9 +815,11 @@
    "fault": null,
    "strength": null,
    "garment": "Sunrise print",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -732,6 +836,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -748,6 +854,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -764,6 +872,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -777,9 +887,11 @@
    "fault": null,
    "strength": null,
    "garment": "Sky stripe, loose",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -796,6 +908,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -809,9 +923,11 @@
    "fault": null,
    "strength": null,
    "garment": "Fine pinstripe",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -828,6 +944,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -844,6 +962,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -860,6 +980,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -876,6 +998,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -889,9 +1013,11 @@
    "fault": null,
    "strength": null,
    "garment": "Sky stripe, loose",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -905,9 +1031,11 @@
    "fault": null,
    "strength": null,
    "garment": "Leaf print",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -924,6 +1052,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -940,6 +1070,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -956,6 +1088,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -972,6 +1106,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -988,6 +1124,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1001,9 +1139,11 @@
    "fault": null,
    "strength": null,
    "garment": "Lilac loose tee",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1020,6 +1160,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1036,6 +1178,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1052,6 +1196,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1068,6 +1214,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1084,6 +1232,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1097,9 +1247,11 @@
    "fault": null,
    "strength": null,
    "garment": "Picnic check",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1113,9 +1265,11 @@
    "fault": null,
    "strength": null,
    "garment": "Lilac loose tee",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1132,6 +1286,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1148,6 +1304,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1164,6 +1322,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1180,6 +1340,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1193,9 +1355,11 @@
    "fault": null,
    "strength": null,
    "garment": "Sky stripe, loose",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1212,6 +1376,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1225,9 +1391,11 @@
    "fault": null,
    "strength": null,
    "garment": "Lilac loose tee",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1244,6 +1412,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1260,6 +1430,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1276,6 +1448,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1289,9 +1463,11 @@
    "fault": null,
    "strength": null,
    "garment": "Polka dot",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1305,9 +1481,11 @@
    "fault": null,
    "strength": null,
    "garment": "Sky stripe, loose",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1324,6 +1502,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1340,6 +1520,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1353,9 +1535,11 @@
    "fault": null,
    "strength": null,
    "garment": "Breton stripe",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1372,6 +1556,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1385,9 +1571,11 @@
    "fault": null,
    "strength": null,
    "garment": "Tomato plain tee",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1404,6 +1592,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1417,9 +1607,11 @@
    "fault": null,
    "strength": null,
    "garment": "Sky stripe, loose",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1436,6 +1628,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1452,6 +1646,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1468,6 +1664,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1484,6 +1682,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "unsure",
     "skin": "matches",
     "pose": "matches",
@@ -1500,6 +1700,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1516,6 +1718,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1529,9 +1733,11 @@
    "fault": null,
    "strength": null,
    "garment": "Lilac loose tee",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1548,6 +1754,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "unsure",
     "skin": "matches",
     "pose": "matches",
@@ -1564,6 +1772,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1577,9 +1787,11 @@
    "fault": null,
    "strength": null,
    "garment": "Forest plain tee",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1596,6 +1808,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1612,6 +1826,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1628,6 +1844,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1641,9 +1859,11 @@
    "fault": null,
    "strength": null,
    "garment": "Lilac loose tee",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1660,6 +1880,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1676,6 +1898,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1692,6 +1916,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1708,6 +1934,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1721,9 +1949,11 @@
    "fault": null,
    "strength": null,
    "garment": "Sky stripe, loose",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1740,6 +1970,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1756,6 +1988,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1769,9 +2003,11 @@
    "fault": null,
    "strength": null,
    "garment": "Breton stripe",
-   "outcome": "matches",
+   "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1788,6 +2024,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "changed",
+    "waist": "matches",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1804,6 +2042,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "changed",
+    "waist": "unsure",
+    "hips": "changed",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1820,6 +2060,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "unsure",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -1836,6 +2078,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "changed",
+    "waist": "changed",
+    "hips": "changed",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -1852,6 +2096,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "unsure",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -1868,6 +2114,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "changed",
+    "waist": "matches",
+    "hips": "changed",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -1881,9 +2129,11 @@
    "fault": "narrow_shoulders",
    "strength": 0.152,
    "garment": "Wave print",
-   "outcome": "unsure",
+   "outcome": "changed",
    "outcomes": {
     "body": "unsure",
+    "waist": "matches",
+    "hips": "changed",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -1900,6 +2150,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "changed",
+    "waist": "changed",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -1913,9 +2165,11 @@
    "fault": "narrow_shoulders",
    "strength": 0.851,
    "garment": "Picnic check",
-   "outcome": "unsure",
+   "outcome": "changed",
    "outcomes": {
     "body": "unsure",
+    "waist": "changed",
+    "hips": "changed",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -1932,6 +2186,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "unsure",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -1948,6 +2204,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "unsure",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -1964,6 +2222,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "changed",
+    "waist": "changed",
+    "hips": "changed",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -1980,6 +2240,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "changed",
+    "waist": "changed",
+    "hips": "changed",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -1996,6 +2258,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "changed",
+    "waist": "changed",
+    "hips": "changed",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -2012,6 +2276,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "changed",
+    "waist": "changed",
+    "hips": "changed",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -2028,6 +2294,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "changed",
+    "waist": "changed",
+    "hips": "changed",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -2044,6 +2312,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "unsure",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -2060,6 +2330,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "changed",
+    "waist": "changed",
+    "hips": "changed",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -2076,6 +2348,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "changed",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -2092,6 +2366,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "changed",
+    "waist": "matches",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -2105,9 +2381,11 @@
    "fault": "narrow_shoulders",
    "strength": 0.728,
    "garment": "Polka dot",
-   "outcome": "unsure",
+   "outcome": "changed",
    "outcomes": {
     "body": "unsure",
+    "waist": "changed",
+    "hips": "changed",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -2124,6 +2402,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "unsure",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -2140,6 +2420,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "unsure",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -2156,6 +2438,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "changed",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -2172,6 +2456,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2188,6 +2474,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2204,6 +2492,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2220,6 +2510,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2236,6 +2528,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2252,6 +2546,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2268,6 +2564,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2284,6 +2582,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2300,6 +2600,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2316,6 +2618,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2332,6 +2636,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2348,6 +2654,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2364,6 +2672,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2380,6 +2690,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2396,6 +2708,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2412,6 +2726,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2428,6 +2744,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2444,6 +2762,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2460,6 +2780,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2476,6 +2798,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2492,6 +2816,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2508,6 +2834,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2524,6 +2852,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2540,6 +2870,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "changed",
     "skin": "matches",
     "pose": "matches",
@@ -2556,6 +2888,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2572,6 +2906,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2588,6 +2924,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2604,6 +2942,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2620,6 +2960,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2636,6 +2978,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2652,6 +2996,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "unsure",
     "skin": "changed",
     "pose": "matches",
@@ -2668,6 +3014,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2684,6 +3032,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2700,6 +3050,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2716,6 +3068,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2732,6 +3086,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2748,6 +3104,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2764,6 +3122,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "unsure",
     "pose": "matches",
@@ -2780,6 +3140,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2796,6 +3158,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2812,6 +3176,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2828,6 +3194,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2844,6 +3212,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2860,6 +3230,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2876,6 +3248,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2892,6 +3266,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2908,6 +3284,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2924,6 +3302,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2940,6 +3320,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2956,6 +3338,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2972,6 +3356,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -2988,6 +3374,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3004,6 +3392,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3020,6 +3410,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3036,6 +3428,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3052,6 +3446,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3068,6 +3464,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3084,6 +3482,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3100,6 +3500,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "changed",
     "skin": "changed",
     "pose": "matches",
@@ -3116,6 +3518,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3132,6 +3536,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3148,6 +3554,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3164,6 +3572,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3180,6 +3590,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3196,6 +3608,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3212,6 +3626,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3228,6 +3644,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3244,6 +3662,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3260,6 +3680,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3276,6 +3698,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "unsure",
     "skin": "changed",
     "pose": "matches",
@@ -3292,6 +3716,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3308,6 +3734,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "changed",
     "pose": "matches",
@@ -3324,6 +3752,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -3340,6 +3770,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -3356,6 +3788,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -3372,6 +3806,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -3388,6 +3824,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -3404,6 +3842,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -3420,6 +3860,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -3436,6 +3878,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -3452,6 +3896,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -3468,6 +3914,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -3484,6 +3932,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -3500,6 +3950,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -3516,6 +3968,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -3532,6 +3986,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -3548,6 +4004,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -3564,6 +4022,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -3580,6 +4040,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -3596,6 +4058,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -3612,6 +4076,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -3628,6 +4094,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -3644,6 +4112,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -3660,6 +4130,8 @@
    "outcome": "unsure",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "unsure",
@@ -3676,6 +4148,8 @@
    "outcome": "matches",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3692,6 +4166,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -3708,6 +4184,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3724,6 +4202,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3740,6 +4220,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3756,6 +4238,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3772,6 +4256,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3788,6 +4274,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3804,6 +4292,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3820,6 +4310,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3836,6 +4328,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3852,6 +4346,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3868,6 +4364,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3884,6 +4382,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3900,6 +4400,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3916,6 +4418,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3932,6 +4436,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3948,6 +4454,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3964,6 +4472,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3980,6 +4490,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -3996,6 +4508,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4012,6 +4526,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4028,6 +4544,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4044,6 +4562,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4060,6 +4580,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4076,6 +4598,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4092,6 +4616,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4108,6 +4634,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4124,6 +4652,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4140,6 +4670,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4156,6 +4688,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4172,6 +4706,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4188,6 +4724,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4204,6 +4742,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4220,6 +4760,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4236,6 +4778,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4252,6 +4796,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4268,6 +4814,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4284,6 +4832,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4300,6 +4850,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4316,6 +4868,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4332,6 +4886,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4348,6 +4904,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4364,6 +4922,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4380,6 +4940,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4396,6 +4958,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4412,6 +4976,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4428,6 +4994,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4444,6 +5012,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4460,6 +5030,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4476,6 +5048,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4492,6 +5066,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4508,6 +5084,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4524,6 +5102,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4540,6 +5120,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4556,6 +5138,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4572,6 +5156,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4588,6 +5174,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4604,6 +5192,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4620,6 +5210,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4636,6 +5228,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4652,6 +5246,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -4668,6 +5264,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4684,6 +5282,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4700,6 +5300,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4716,6 +5318,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4732,6 +5336,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4748,6 +5354,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4764,6 +5372,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4780,6 +5390,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4796,6 +5408,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4812,6 +5426,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4828,6 +5444,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "changed",
@@ -4844,6 +5462,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4860,6 +5480,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4876,6 +5498,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4892,6 +5516,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4908,6 +5534,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4924,6 +5552,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4940,6 +5570,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4956,6 +5588,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4972,6 +5606,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -4988,6 +5624,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5004,6 +5642,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5020,6 +5660,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5036,6 +5678,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5052,6 +5696,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5068,6 +5714,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5084,6 +5732,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5100,6 +5750,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5116,6 +5768,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5132,6 +5786,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5148,6 +5804,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5164,6 +5822,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5180,6 +5840,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5196,6 +5858,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5212,6 +5876,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5228,6 +5894,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5244,6 +5912,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5260,6 +5930,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5276,6 +5948,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5292,6 +5966,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5308,6 +5984,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5324,6 +6002,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5340,6 +6020,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5356,6 +6038,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5372,6 +6056,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5388,6 +6074,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5404,6 +6092,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5420,6 +6110,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5436,6 +6128,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5452,6 +6146,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5468,6 +6164,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5484,6 +6182,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5500,6 +6200,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5516,6 +6218,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5532,6 +6236,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5548,6 +6254,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5564,6 +6272,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5580,6 +6290,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5596,6 +6308,8 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
@@ -5612,12 +6326,878 @@
    "outcome": "changed",
    "outcomes": {
     "body": "matches",
+    "waist": "matches",
+    "hips": "matches",
     "face": "matches",
     "skin": "matches",
     "pose": "matches",
     "colour": "matches",
     "pattern": "matches",
     "outfit": "changed"
+   }
+  },
+  {
+   "id": "test/slim_waist/0",
+   "fault": "slim_waist",
+   "strength": 0.729,
+   "garment": "Sky stripe, loose",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "unsure",
+    "waist": "unsure",
+    "hips": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/1",
+   "fault": "slim_waist",
+   "strength": 0.46,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "changed",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/2",
+   "fault": "slim_waist",
+   "strength": 0.548,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "changed",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/3",
+   "fault": "slim_waist",
+   "strength": 0.75,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "changed",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/4",
+   "fault": "slim_waist",
+   "strength": 0.767,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "changed",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/5",
+   "fault": "slim_waist",
+   "strength": 0.991,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "changed",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/6",
+   "fault": "slim_waist",
+   "strength": 0.769,
+   "garment": "Picnic check",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "unsure",
+    "waist": "unsure",
+    "hips": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "unsure",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/7",
+   "fault": "slim_waist",
+   "strength": 0.283,
+   "garment": "Lilac loose tee",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "unsure",
+    "waist": "unsure",
+    "hips": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/8",
+   "fault": "slim_waist",
+   "strength": 0.312,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "changed",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/9",
+   "fault": "slim_waist",
+   "strength": 0.175,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "changed",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/10",
+   "fault": "slim_waist",
+   "strength": 0.269,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "changed",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/11",
+   "fault": "slim_waist",
+   "strength": 0.11,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "changed",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/12",
+   "fault": "slim_waist",
+   "strength": 0.509,
+   "garment": "Tomato plain tee",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "unsure",
+    "waist": "unsure",
+    "hips": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/13",
+   "fault": "slim_waist",
+   "strength": 0.42,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "changed",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/14",
+   "fault": "slim_waist",
+   "strength": 0.523,
+   "garment": "Lilac loose tee",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "unsure",
+    "waist": "unsure",
+    "hips": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/15",
+   "fault": "slim_waist",
+   "strength": 0.762,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "changed",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/16",
+   "fault": "slim_waist",
+   "strength": 0.004,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "unsure",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/17",
+   "fault": "slim_waist",
+   "strength": 0.349,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "changed",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/18",
+   "fault": "slim_waist",
+   "strength": 0.489,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "unsure",
+    "waist": "unsure",
+    "hips": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "changed",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/19",
+   "fault": "slim_waist",
+   "strength": 0.867,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "unsure",
+    "waist": "unsure",
+    "hips": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/20",
+   "fault": "slim_waist",
+   "strength": 0.975,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "changed",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/21",
+   "fault": "slim_waist",
+   "strength": 0.609,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "changed",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/22",
+   "fault": "slim_waist",
+   "strength": 0.089,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "matches",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/slim_waist/23",
+   "fault": "slim_waist",
+   "strength": 0.603,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "changed",
+    "waist": "unsure",
+    "hips": "matches",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/0",
+   "fault": "narrow_hips",
+   "strength": 0.862,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "matches",
+    "hips": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/1",
+   "fault": "narrow_hips",
+   "strength": 0.019,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "unsure",
+    "hips": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/2",
+   "fault": "narrow_hips",
+   "strength": 0.075,
+   "garment": "Lilac loose tee",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/3",
+   "fault": "narrow_hips",
+   "strength": 0.838,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "matches",
+    "hips": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/4",
+   "fault": "narrow_hips",
+   "strength": 0.706,
+   "garment": "MIRROR slogan",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "matches",
+    "hips": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/5",
+   "fault": "narrow_hips",
+   "strength": 0.191,
+   "garment": "Forest plain tee",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/6",
+   "fault": "narrow_hips",
+   "strength": 0.616,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "unsure",
+    "hips": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/7",
+   "fault": "narrow_hips",
+   "strength": 0.281,
+   "garment": "Sky stripe, loose",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/8",
+   "fault": "narrow_hips",
+   "strength": 0.094,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "matches",
+    "hips": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/9",
+   "fault": "narrow_hips",
+   "strength": 0.088,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "matches",
+    "hips": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "unsure",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/10",
+   "fault": "narrow_hips",
+   "strength": 0.95,
+   "garment": "Breton stripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "matches",
+    "hips": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/11",
+   "fault": "narrow_hips",
+   "strength": 0.977,
+   "garment": "Wave print",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/12",
+   "fault": "narrow_hips",
+   "strength": 0.93,
+   "garment": "Forest plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "matches",
+    "hips": "changed",
+    "face": "unsure",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/13",
+   "fault": "narrow_hips",
+   "strength": 0.723,
+   "garment": "Polka dot",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "matches",
+    "hips": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/14",
+   "fault": "narrow_hips",
+   "strength": 0.769,
+   "garment": "Sky stripe, loose",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "changed",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/15",
+   "fault": "narrow_hips",
+   "strength": 0.896,
+   "garment": "Leaf print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "matches",
+    "hips": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "unsure",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/16",
+   "fault": "narrow_hips",
+   "strength": 0.03,
+   "garment": "Fine pinstripe",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "matches",
+    "hips": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/17",
+   "fault": "narrow_hips",
+   "strength": 0.823,
+   "garment": "Breton stripe",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/18",
+   "fault": "narrow_hips",
+   "strength": 0.368,
+   "garment": "Wave print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "matches",
+    "hips": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/19",
+   "fault": "narrow_hips",
+   "strength": 0.516,
+   "garment": "Tomato plain tee",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "matches",
+    "hips": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/20",
+   "fault": "narrow_hips",
+   "strength": 0.664,
+   "garment": "Picnic check",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "matches",
+    "hips": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/21",
+   "fault": "narrow_hips",
+   "strength": 0.508,
+   "garment": "Lilac loose tee",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/22",
+   "fault": "narrow_hips",
+   "strength": 0.697,
+   "garment": "Sunrise print",
+   "outcome": "changed",
+   "outcomes": {
+    "body": "matches",
+    "waist": "matches",
+    "hips": "changed",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
+   }
+  },
+  {
+   "id": "test/narrow_hips/23",
+   "fault": "narrow_hips",
+   "strength": 0.581,
+   "garment": "MIRROR slogan",
+   "outcome": "unsure",
+   "outcomes": {
+    "body": "matches",
+    "waist": "unsure",
+    "hips": "unsure",
+    "face": "matches",
+    "skin": "matches",
+    "pose": "matches",
+    "colour": "matches",
+    "pattern": "matches",
+    "outfit": "matches"
    }
   }
  ]

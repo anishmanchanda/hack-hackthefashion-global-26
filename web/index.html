@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Honest Mirror</title>
-<meta name="description" content="A virtual try-on that checks whether the render changed you or the clothes.">
+<meta name="description" content="Try-on checks tested on drawn people only. No real photos were tested.">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -21,17 +21,24 @@
 <section id="try" class="page">
   <div class="intro">
     <h1>Did the try-on change you, or the clothes?</h1>
-    <p>Every render is measured against your photo and the product photo before you see it.</p>
+    <p>Compare a try-on with the original and the product image. Tested on drawn people only. No real photos were tested.</p>
+  </div>
+  <div class="examples" aria-label="Examples">
+    <button type="button" id="caught">Saved Clothsy · Missing trousers</button>
+    <button type="button" id="shoulders">Simulated · Narrowed shoulders</button>
   </div>
   <div class="desk">
     <form id="ask" class="panel">
+      <label class="field">Render with<select id="source"></select></label>
+      <p class="hint" id="source-note"></p>
+      <label class="field" id="record-field" hidden>Separate saved requests<select id="record"></select></label>
       <fieldset><legend>Person</legend><div id="people" class="thumbs tall"></div>
         <p class="hint">Sample people are drawn by code. <button type="button" class="link" data-upload="person">Use your own photo</button></p></fieldset>
       <fieldset><legend>Garment</legend><div id="garments" class="thumbs"></div>
         <p class="hint">Sample garments are drawn by code. <button type="button" class="link" data-upload="garment">Use a product photo</button></p></fieldset>
       <label class="check"><input type="checkbox" id="loose"> The clothes are loose or oversized</label>
-      <label class="field">Render with<select id="source"></select></label>
-      <p class="hint" id="source-note"></p>
+      <div id="live-consent" hidden><p class="hint policy"></p>
+      <label class="check"><input type="checkbox" id="live-agree"> I agree to send these images to Clothsy for this use</label></div>
       <div id="sim">
         <label class="field">Simulator behaviour<select id="fault"></select></label>
         <div id="when" class="seg" role="radiogroup" aria-label="When the mistake happens">
@@ -48,31 +55,34 @@
 
 <section id="own" class="page" hidden>
   <div class="intro"><h1>Check a render you already have</h1>
-    <p>Add the original photo, the product photo and the try-on result from any tool. The files stay on this server and are deleted with your session.</p></div>
+    <p>Add the original photo, the product photo and the try-on result from any tool. These files stay on this server. Tested on drawn people only. No real photos were tested.</p></div>
   <form id="own-form" class="panel wide">
     <div class="three">
       <label class="drop">Original photo<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required><span class="pic">Choose a photo</span></label>
       <label class="drop">Product photo<input type="file" name="product" accept="image/jpeg,image/png,image/webp" required><span class="pic">Choose a photo</span></label>
-      <label class="drop">Try-on result<input type="file" name="result" accept="image/jpeg,image/png,image/webp" required><span class="pic">Choose an image</span></label>
+      <label class="drop"><span id="result-label">Try-on result</span><input type="file" name="result" accept="image/jpeg,image/png,image/webp" required><span class="pic">Choose an image</span></label>
     </div>
     <label class="check"><input type="checkbox" name="consent" value="true" required> The person shown has agreed to this use</label>
     <label class="check"><input type="checkbox" name="adult" value="true" required> The person shown is 18 or over</label>
     <label class="check"><input type="checkbox" name="loose" value="true"> The clothes are loose or oversized</label>
     <div class="row"><button class="primary">Check it</button><button type="button" id="own-sample">Fill with a sample set</button></div>
-    <p class="hint">The sample is a drawn person whose skin was lightened on purpose.</p>
+    <p class="hint">The simulated sample shows a drawn person whose skin was lightened on purpose.</p>
     <p class="error" role="alert"></p>
   </form>
   <div id="own-result" class="result" aria-live="polite"></div>
 </section>
 
 <section id="catalogue" class="page" hidden>
-  <div class="intro"><h1>Which garments are safe to offer for try-on?</h1>
-    <p>Render each garment on several people. It is offered only if every render passes.</p></div>
+  <div class="intro"><h1>Which garments passed the checks?</h1>
+    <p>Try each top on drawn people. No real photos were tested. Live Clothsy uses one credit per render, two with a retry.</p></div>
   <form id="batch-form" class="panel bar">
     <fieldset class="inline"><legend>People</legend><div id="batch-people" class="chips"></div></fieldset>
     <label class="field">Render with<select id="batch-source"></select></label>
     <label class="field" id="rate-field">Simulated mistake rate<select id="rate"><option value="0">None</option><option value="0.15">15%</option><option value="0.3" selected>30%</option><option value="0.6">60%</option></select></label>
-    <button class="primary">Run 12 garments</button>
+    <label class="field">Your product photos (optional)<input type="file" multiple accept="image/jpeg,image/png,image/webp" id="products"></label>
+    <label class="check"><input type="checkbox" id="batch-loose"> Loose tops</label>
+    <div id="batch-consent" hidden><p class="hint policy"></p><label class="check"><input type="checkbox" id="batch-agree"> I agree to send the images to Clothsy</label></div>
+    <button class="primary">Run catalogue</button>
     <a class="button" id="csv" hidden download>Export CSV</a>
   </form>
   <p class="error" id="batch-error" role="alert"></p>
@@ -88,12 +98,13 @@
 <section id="about" class="page prose" hidden></section>
 </main>
 
-<footer><p id="privacy-line">Photos are kept in memory and deleted when your session ends.</p><button type="button" class="link" id="wipe">Delete my images now</button></footer>
+<footer><p id="privacy-line">Delete local session images here. This cannot erase what Clothsy has learned.</p><button type="button" class="link" id="wipe">Delete my images now</button></footer>
 
 <dialog id="up"><form method="dialog" id="up-form">
   <h2 id="up-title">Use your own photo</h2>
   <p id="up-text"></p>
   <label class="field">Image file<input type="file" id="up-file" accept="image/jpeg,image/png,image/webp"></label>
+  <p class="hint policy">Clothsy keeps the person photo, product image and result for 90 days and uses them to train its AI during that time. Deletion cannot undo what it has learned. Simulator-only uploads are never sent to Clothsy.</p>
   <div id="up-consent"><label class="check"><input type="checkbox" id="up-agree"> The person shown has agreed to this use</label>
   <label class="check"><input type="checkbox" id="up-adult"> The person shown is 18 or over</label></div>
   <p class="error" role="alert" id="up-error"></p>
