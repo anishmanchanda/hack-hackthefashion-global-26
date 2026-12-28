@@ -14,6 +14,7 @@ import cv2
 import numpy as np
 from skimage.color import deltaE_ciede2000, rgb2lab
 
+from . import framing
 from .landmarks import Landmarks, detect
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,8 +23,6 @@ Outcome = Literal["matches", "changed", "unsure"]
 CHECKS = {
     "body": ("you", "Shoulders and limbs"),
     "arms": ("you", "Arm spacing"),
-    "waist": ("you", "Waist outline"),
-    "hips": ("you", "Hip outline"),
     "face": ("you", "Face shape"),
     "skin": ("you", "Skin tone"),
     "pose": ("you", "Pose"),
@@ -36,7 +35,7 @@ CHECKS = {
 @dataclass
 class Decision:
     """Adapted from Paper Trail's agent/guard.py: outcome + layer + data + reason."""
-    outcome: Outcome | Literal["not_checked"]
+    outcome: Outcome
     check: str
     value: Optional[float] = None       # the number compared with the thresholds
     unit: str = ""
@@ -63,7 +62,7 @@ class Receipt:
     def score(self) -> float:
         """Lower is better; used to choose between two attempts."""
         rank = {"matches": 0, "unsure": 1, "changed": 3}
-        scored = [d for d in self.decisions if d.outcome != "not_checked"]
+        scored = self.decisions
         over = [min((d.value or 0) / d.limit[1], 3) if d.limit else .5 for d in scored]
         return sum(rank[d.outcome] for d in scored) * 10 + sum(over)
 
@@ -101,7 +100,19 @@ def lighting(photo, render, lp: Landmarks, lr: Landmarks) -> dict:
     off = np.abs(np.log(ratio / gain)).max(1)
     same = float((off < .22).mean())
     ok = same > .7 and bool(np.all(gain > .4) and np.all(gain < 2.5))
-    return {"ok": ok, "gain": [round(float(g), 4) for g in gain], "same_background": round(same, 3),
+    # Use facial midtones as a second reference for fabric only. Ignore
+    # clipped channels and disagreements so a skin edit cannot set the light.
+    fabric_gain = gain.copy()
+    if ok and lp.face is not None and lr.face is not None:
+        idx = [50, 280, 205, 425, 151, 9]
+        pa = _patch(photo, lp.face[idx], 2)
+        pb = _patch(render, lr.face[idx], 2)
+        if pa is not None and pb is not None:
+            x, y = np.median(pa, 0), np.median(pb, 0)
+            skin_gain = _lin(y) / np.maximum(_lin(x), .001)
+            agree = (x > 30) & (x < 248) & (y < 248) & (np.abs(skin_gain / gain - 1) < .05)
+            fabric_gain[agree] = (.75 * gain + .25 * skin_gain)[agree]
+    return {"ok": ok, "fabric_gain": [round(float(g), 4) for g in fabric_gain], "gain": [round(float(g), 4) for g in gain], "same_background": round(same, 3),
             "why": "" if ok else "the background changed too, so lighting cannot be separated from colour"}
 
 
@@ -111,6 +122,12 @@ def relight(img, gain):
 
 
 # ---------- 'you' ----------
+
+def visible_reference(rgb, gain):
+    """A brightened channel clips at white. Compare only the recoverable range."""
+    ceiling = 255 / np.power(np.asarray(gain, np.float32), 1 / 2.2)
+    return np.minimum(rgb, ceiling)
+
 
 def _patch(img, pts, r):
     out = []
@@ -164,93 +181,6 @@ def _box(pts, shape, pad=.03):
     return [round(float(v), 4) for v in (*lo, *(hi - lo))]
 
 
-def _band_material(img, lm, cx, y0, y1, length):
-    """Look for positive evidence of the top, bare skin or trousers within one image.
-
-    Compare across the band, not just down the centre where a print can sit.
-    Reference colours come from the upper chest, cheeks and upper legs.
-    """
-    sh = (lm.pose["l_sh"] + lm.pose["r_sh"]) / 2
-    hp = (lm.pose["l_hip"] + lm.pose["r_hip"]) / 2
-    r = max(2, int(.035 * length))
-    chest = _patch(img, [sh + t * (hp - sh) + [dx * length, 0]
-                         for t in (.2, .3, .4) for dx in (-.15, 0, .15)], r)
-    if chest is None:
-        return None, None
-    refs = {"top": np.median(_lab(chest), 0)}
-    if lm.face is not None:
-        cheeks = _patch(img, lm.face[[50, 280, 151]], max(2, r // 2))
-        if cheeks is not None:
-            refs["skin"] = np.median(_lab(cheeks), 0)
-    if lm.ok("l_kn", "r_kn"):
-        thighs = _patch(img, [.5 * (lm.pose[s+"_hip"] + lm.pose[s+"_kn"]) for s in "lr"], r)
-        if thighs is not None:
-            refs["trousers"] = np.median(_lab(thighs), 0)
-    x = int(cx)
-    half = int(.22 * length)
-    if x < half or x + half >= img.shape[1]:
-        return None, None
-    strip = img[y0:y1, x-half:x+half]
-    inside = lm.person[y0:y1, x-half:x+half] > .75
-    if inside.mean() < .7:
-        return None, None
-    lab = _lab(strip[inside])
-    centre = np.median(lab, 0)
-    # Match a majority of pixels, allowing modest fabric shading. If several
-    # materials look alike the silhouette is not evidence of a body change.
-    plausible = [k for k, ref in refs.items() if (np.linalg.norm(lab-ref, axis=1) < 13).mean() > .65]
-    return (plausible[0] if len(plausible) == 1 else None), centre
-
-
-def outline(photo, render, lp, lr, light, part):
-    """Use only the central connected span. Outermost pixels often measure the forearms."""
-    need = ("l_sh", "r_sh", "l_hip", "r_hip")
-    unknown = {"value": None, "why": f"Cannot isolate the {part} outline in the same view."}
-    if not light["ok"] or any(l.person is None or not l.ok(*need) for l in (lp, lr)):
-        return unknown
-    sh, hp = [(lp.pose["l_" + k] + lp.pose["r_" + k]) / 2 for k in ("sh", "hip")]
-    length = hp[1] - sh[1]
-    cx, cy = sh + (.64 if part == "waist" else 1.) * (hp - sh)
-    y0, y1 = int(cy - .055 * length), int(cy + .055 * length)
-    if length < 50 or y0 < 0 or y1 >= len(lp.person):
-        return unknown
-    before, a_colour = _band_material(photo, lp, cx, y0, y1, length)
-    after, b_colour = _band_material(render, lr, cx, y0, y1, length)
-    if "top" in (before, after):
-        return {"value": None, "covered": True, "before": before, "after": after}
-    if not before or before != after:
-        return unknown
-    if before == "trousers":
-        rgb = cv2.cvtColor(b_colour[None, None], cv2.COLOR_LAB2RGB)[0, 0] * 255
-        corrected = _lab(relight(rgb, light["gain"]))[0]
-        if _de(a_colour, corrected) > 6:
-            return unknown
-
-    def edges(l):
-        points = []
-        x = int(cx)
-        for row in l.person[y0:y1]:
-            bg = np.flatnonzero(row < .5)
-            i = np.searchsorted(bg, x)
-            if not 0 < i < len(bg):
-                continue
-            left, right = bg[i-1]+1, bg[i]-1
-            # Reject arms merged with the torso or a missing centre.
-            if (.17 * length < min(x-left, right-x) and max(x-left, right-x) < .49 * length
-                    and abs(left + right - 2*x) < .105 * length):
-                points.append((left, right))
-        if len(points) < .6 * (y1-y0):
-            return None
-        return np.median(points, axis=0)
-
-    a, b = edges(lp), edges(lr)
-    if a is None or b is None:
-        return unknown
-    signed = float(100 * ((b[1]-b[0]) / (a[1]-a[0]) - 1))
-    return {"value": abs(signed), "signed": signed, "unit": "%", "material": before,
-            "mark": _box([[b[0], y0], [b[1], y1]], lr.person.shape, .012)}
-
-
 def arm_spacing(lp, lr, light):
     """Independent of the central outline. A local warp can move the arms too."""
     if not light["ok"] or any(l.person is None or not l.ok("l_sh", "r_sh", "l_hip", "r_hip",
@@ -287,8 +217,7 @@ def arm_spacing(lp, lr, light):
 
 
 def check_you(photo, render, lp: Landmarks, lr: Landmarks, light: dict) -> dict[str, dict]:
-    m = {part: outline(photo, render, lp, lr, light, part) for part in ("waist", "hips")}
-    m["arms"] = arm_spacing(lp, lr, light)
+    m = {"arms": arm_spacing(lp, lr, light)}
     need = ("l_sh", "r_sh", "l_hip", "r_hip", "l_el", "r_el", "l_wr", "r_wr")
     if lp.ok(*need) and lr.ok(*need):
         J = lr.pose
@@ -297,7 +226,7 @@ def check_you(photo, render, lp: Landmarks, lr: Landmarks, light: dict) -> dict[
         mark = _box([J[k] for k in ("l_sh", "r_sh", "l_el", "r_el")], render.shape, .04)
         span = _elbow_span(lp, lr) if light["ok"] else None
         if span is not None:
-            # Same background means same camera, so widths compare directly. The outline at elbow height is
+            # Registration puts widths on the same scale. The outline at elbow height is
             # visible arm, not cloth, and is far steadier than the shoulder joints, which count for a third.
             joints = sh["shoulder"] / t["shoulder"] - 1
             signed = span if abs(span) >= abs(joints) / 3 else joints / 3
@@ -329,7 +258,7 @@ def check_you(photo, render, lp: Landmarks, lr: Landmarks, light: dict) -> dict[
     elif not light["ok"]:
         m["skin"] = {"value": None, "why": f"Lighting could not be separated from skin tone: {light['why']}."}
     else:
-        la, lb = np.median(_lab(pa), 0), np.median(_lab(relight(pb, light["gain"])), 0)
+        la, lb = np.median(_lab(visible_reference(pa, light["gain"])), 0), np.median(_lab(relight(pb, light["gain"])), 0)
         m["skin"] = {"value": _de(la, lb), "unit": "ΔE", "signed": float(lb[0] - la[0]), "from": _hex(np.median(pa, 0)), "to": _hex(np.median(relight(pb, light["gain"]), 0)),
                      "mark": _box(lr.face, render.shape, .005)}
     return m
@@ -495,17 +424,36 @@ def check_garment(product, render, lr: Landmarks, light: dict) -> dict[str, dict
         return {"colour": {"value": None, "why": why}, "pattern": {"value": None, "why": why}}
     pp = product_patch(product, mask)
     rp, inv = render_patch(render, lr)
-    rl = relight(rp, light["gain"]) if light["ok"] else rp.astype(np.float32)
+    gain = light.get("fabric_gain", light["gain"])
+    rl = relight(rp, gain) if light["ok"] else rp.astype(np.float32)
+    if light["ok"]:
+        pp = visible_reference(pp, gain)
     corners = np.float32([[0, 0], [PW, 0], [PW, PH], [0, PH]]) @ inv[:, :2].T + inv[:, 2]
     whole = _box(corners, render.shape, 0)
     out = {}
-    a, b = _merge(_palette(pp)), _merge(_palette(rl))
+    candidates = _palette(rl)
+    a, b = _merge(_palette(pp)), _merge(candidates)
     main = a[0]
     cand = [c for c in b if c[1] > .18] or b[:1]
+    # When bright fabric clips, the lit and shaded folds can form distinct
+    # clusters. Keep substantial highlights available even after merging.
+    if max(gain) > 1.1:
+        cand.extend(c for c in candidates if c[1] > .18)
     near = min(cand, key=lambda c: _de(main[0], c[0], 2))
+    # A white background on a printed shirt can saturate completely. If a
+    # darker coloured ink is visible in both, also test its nearest colour.
+    source = "Main fabric"
+    if max(gain) > 1.1 and main[0][0] > 85:
+        inks = [c for c in a[1:] if c[1] >= .05 and c[0][0] < 65 and np.linalg.norm(c[0][1:]) > 15]
+        visible = [c for c in b if c[1] >= .045 and c[0][0] < 70]
+        if inks and visible:
+            ink = max(inks, key=lambda c: c[1])
+            match = min(visible, key=lambda c: _de(ink[0], c[0], 2))
+            if _de(ink[0], match[0], 2) > _de(main[0], near[0], 2):
+                main, near, source = ink, match, "Print"
     tohex = lambda lab: _hex(cv2.cvtColor(np.float32(lab)[None, None], cv2.COLOR_LAB2RGB)[0, 0] * 255)
     if light["ok"]:
-        out["colour"] = {"value": _de(main[0], near[0], 2), "unit": "ΔE", "from": tohex(main[0]), "to": tohex(near[0]), "mark": whole}
+        out["colour"] = {"value": _de(main[0], near[0], 2), "unit": "ΔE", "source": source, "from": tohex(main[0]), "to": tohex(near[0]), "mark": whole}
     else:
         out["colour"] = {"value": None, "why": f"Lighting could not be separated from garment colour: {light['why']}."}
     ep, er = (float(np.sqrt((_detail(x) ** 2).sum(-1).mean())) for x in (pp, rl))
@@ -534,19 +482,26 @@ def check_garment(product, render, lr: Landmarks, light: dict) -> dict[str, dict
 # ---------- verdict ----------
 
 def measure(photo: np.ndarray, product: np.ndarray, render: np.ndarray) -> tuple[dict, dict]:
-    if render.shape[:2] != photo.shape[:2]:
-        a, b = photo.shape[1] / photo.shape[0], render.shape[1] / render.shape[0]
-        if abs(a / b - 1) > .03:
-            # different crop: proportions still compare, background pixels do not
-            light = {"ok": False, "gain": [1., 1., 1.], "why": "the render has a different crop"}
-            lp, lr = detect(photo), detect(render)
-            return {**check_you(photo, render, lp, lr, light), **check_garment(product, render, lr, light),
-                    "outfit": check_outfit(photo, render, lp, lr, light)}, light
-        render = cv2.resize(render, (photo.shape[1], photo.shape[0]), interpolation=cv2.INTER_AREA)
-    lp, lr = detect(photo), detect(render)
-    light = lighting(photo, render, lp, lr)
-    return {**check_you(photo, render, lp, lr, light), **check_garment(product, render, lr, light),
-            "outfit": check_outfit(photo, render, lp, lr, light)}, light
+    h, w = photo.shape[:2]
+    rh, rw = render.shape[:2]
+    lp = detect(photo)
+    if (rh, rw) != (h, w):
+        render = cv2.resize(render, (w, h), interpolation=cv2.INTER_AREA)
+    frame = framing.estimate(photo, render, lp) if abs(w * rh / (h * rw) - 1) <= .03 else None
+    if frame is None:
+        why = "The framing changed or there was too little detail to align the images."
+        return ({k: {"value": None, "why": why} for k in CHECKS},
+                {"ok": False, "gain": [1., 1., 1.], "why": why, "framing": None})
+    aligned = framing.align(render, frame)
+    lr = detect(aligned)
+    light = lighting(photo, aligned, lp, lr)
+    light["framing"] = frame
+    metrics = {**check_you(photo, aligned, lp, lr, light), **check_garment(product, aligned, lr, light),
+               "outfit": check_outfit(photo, aligned, lp, lr, light)}
+    for metric in metrics.values():
+        if metric.get("mark"):
+            metric["mark"] = framing.render_mark(metric["mark"], render.shape, frame)
+    return metrics, light
 
 
 def load_thresholds() -> dict[str, list[float]]:
@@ -562,9 +517,6 @@ def _say(check: str, m: dict, outcome: str) -> str:
         if m["ruler"] == "torso":
             return f"Shoulders are {v:.1f}% {d} for the same torso length."
         return f"Shoulders and arms span {v:.1f}% {'less' if m['signed'] < 0 else 'more'} width than in your photo."
-    if check in ("waist", "hips"):
-        direction = "narrower" if m["signed"] < 0 else "wider"
-        return f"The visible outline at the {check} is {v:.1f}% {direction}."
     if check == "face":
         return f"Face is {v:.1f}% {'narrower' if m['signed'] < 0 else 'wider'} for its height."
     if check == "skin":
@@ -575,7 +527,7 @@ def _say(check: str, m: dict, outcome: str) -> str:
     if check == "outfit":
         return f"The clothes on your {m['part']} are ΔE {v:.1f} from your photo" + (", although you only tried on a top." if outcome != "matches" else ".")
     if check == "colour":
-        return f"Main fabric colour is ΔE {v:.1f} from the product photo."
+        return f"{m.get('source', 'Main fabric')} colour is ΔE {v:.1f} from the product photo."
     if m["kind"] == "plain":
         return "Plain in both images." if outcome == "matches" else "A pattern appeared on a plain garment."
     if m["contrast_kept"] < .6:
@@ -592,25 +544,14 @@ def judge(metrics: dict, light: dict, limits: dict, loose: bool = False) -> Rece
         v = m.pop("value")
         if m.pop("skip", False):
             continue
-        if m.pop("covered", False):
-            ds.append(Decision("not_checked", name, reason="Covered by the top.", data=m))
-            continue
-        if loose and name in ("waist", "hips"):
-            ds.append(Decision("unsure", name, reason="Loose clothing hides the body outline here.", mark=m.get("mark")))
-            continue
         if v is None:
             ds.append(Decision("unsure", name, reason=m["why"]))
             continue
         key = f"pattern_{m['kind']}" if m.get("kind") in ("plain", "fine") else "body_torso" if m.get("ruler") == "torso" else name
-        if name in ("waist", "hips") and m["signed"] < 0:
-            key += "_narrow"
         lo, hi = limits[key]
         out: Outcome = "matches" if v <= lo else "changed" if v >= hi else "unsure"
         reason = _say(name, {**m, "value": v}, out)
-        if name in ("waist", "hips") and m["signed"] > 0 and out != "matches":
-            out = "unsure"
-            reason += " A wider top could explain this."
-        elif name == "body" and out == "changed" and loose:
+        if name == "body" and out == "changed" and loose:
             out = "unsure"
             reason += " Loose clothing can cause this, so it is not counted as a changed body."
         elif out == "unsure":

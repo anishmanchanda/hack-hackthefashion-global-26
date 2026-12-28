@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Honest Mirror</title>
-<meta name="description" content="Try-on checks tested on drawn people only. No real photos were tested.">
+<meta name="description" content="Compare shoulders, skin tone, pose, outfit, garment colour and print in a virtual try-on.">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -19,23 +19,25 @@
 <main id="main" tabindex="-1">
 
 <section id="try" class="page">
-  <div class="intro">
-    <h1>Did the try-on change you, or the clothes?</h1>
-    <p>Compare a try-on with the original and the product image. Tested on drawn people only. No real photos were tested.</p>
-  </div>
+  <h1 class="sr">Try-on comparison</h1>
+  <div id="result" class="result" aria-live="polite"></div>
+  <p class="scope">Drawn samples only. No one consented to real-photo testing. Waist, hips and physical fit are not checked.</p>
+  <dialog id="chooser" aria-labelledby="choose-title">
+    <button type="button" class="close" aria-label="Close">×</button>
+    <h2 id="choose-title">Choose a try-on</h2>
   <div class="examples" aria-label="Examples">
     <button type="button" id="caught">Saved Clothsy · Missing trousers</button>
     <button type="button" id="shoulders">Simulated · Narrowed shoulders</button>
   </div>
-  <div class="desk">
+
     <form id="ask" class="panel">
       <label class="field">Render with<select id="source"></select></label>
       <p class="hint" id="source-note"></p>
       <label class="field" id="record-field" hidden>Separate saved requests<select id="record"></select></label>
       <fieldset><legend>Person</legend><div id="people" class="thumbs tall"></div>
-        <p class="hint">Sample people are drawn by code. <button type="button" class="link" data-upload="person">Use your own photo</button></p></fieldset>
+        <p class="hint"><button type="button" class="link" data-upload="person">Use your own photo</button></p></fieldset>
       <fieldset><legend>Garment</legend><div id="garments" class="thumbs"></div>
-        <p class="hint">Sample garments are drawn by code. <button type="button" class="link" data-upload="garment">Use a product photo</button></p></fieldset>
+        <p class="hint"><button type="button" class="link" data-upload="garment">Use a product photo</button></p></fieldset>
       <label class="check"><input type="checkbox" id="loose"> The clothes are loose or oversized</label>
       <div id="live-consent" hidden><p class="hint policy"></p>
       <label class="check"><input type="checkbox" id="live-agree"> I agree to send these images to Clothsy for this use</label></div>
@@ -50,13 +52,12 @@
       <button class="primary" id="go">Try it on</button>
       <p class="error" id="ask-error" role="alert"></p>
     </form>
-    <div id="result" class="result" aria-live="polite"></div>
-  </div>
+  </dialog>
 </section>
 
 <section id="own" class="page" hidden>
   <div class="intro"><h1>Check a render you already have</h1>
-    <p>Add the original photo, the product photo and the try-on result from any tool. These files stay on this server. Tested on drawn people only. No real photos were tested.</p></div>
+    <p>Add the original photo, the product photo and the try-on result from any tool. These files stay on this server.</p></div>
   <form id="own-form" class="panel wide">
     <div class="three">
       <label class="drop">Original photo<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required><span class="pic">Choose a photo</span></label>
@@ -75,7 +76,7 @@
 
 <section id="catalogue" class="page" hidden>
   <div class="intro"><h1>Which garments passed the checks?</h1>
-    <p>Try each top on drawn people. No real photos were tested. Live Clothsy uses one credit per render, two with a retry.</p></div>
+    <p>Try each top on drawn people. Live Clothsy uses one credit per render, two with a retry.</p></div>
   <form id="batch-form" class="panel bar">
     <fieldset class="inline"><legend>People</legend><div id="batch-people" class="chips"></div></fieldset>
     <label class="field">Render with<select id="batch-source"></select></label>

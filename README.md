@@ -1,6 +1,6 @@
 # Honest Mirror
 
-What else changed when you tried on a shirt? Honest Mirror compares a try-on with the original image and the product image, marks the differences and issues a receipt. **All people tested were drawn by code. No consented adult photos were available.** These checks cannot predict size, physical fit or anatomy under clothes.
+Honest Mirror checks a virtual top against the original and product images. It compares visible shoulder and arm spans, face proportions, skin tone, pose, the rest of the outfit, fabric colour and print. **Waist and hips are not checked.** It cannot predict size or physical fit. Only drawn adults were tested because no real photos were available with consent.
 
 ## Run locally
 
@@ -18,8 +18,8 @@ For a **free, keyless replay**, open `dist/index.html` directly, or serve the en
 
 ## What to click
 
-1. **Try on** opens on an AI-generated Clothsy result saved on 2026-12-23. Only the Breton stripe top was requested, but the trousers disappeared. Drag over the legs and inspect **Rest of your outfit**.
-2. Pick another **Separate saved request** and press **Replay request**. The menu reads `data/saved/index.json`. Each recording has its own date, ID and exact title. Try `ben_breton_0` for a pass. No two saved entries share a person, garment and exact title, so there is no recorded Clothsy retry.
+1. **Try on** opens on an AI-generated Clothsy result saved on 2026-12-23. Only the Breton stripe top was requested, but the trousers disappeared. Drag over the legs, then open **Show the measurements** to inspect **Rest of your outfit**.
+2. Click **Try another look** and pick another **Separate saved request** and press **Replay request**. The menu reads `data/saved/index.json`. Each recording has its own date, ID and exact title. Try `ben_breton_0` for a pass. Each recording replays on its own.
 3. **Simulated · Narrowed shoulders** shows a deliberate error followed by a **simulated retry** with the error switched off. Switch to the first attempt to see the marks. Choose **Every try** to exercise a persistent failure.
 4. **Check a render** accepts three images or a simulated sample. **Catalogue** uses the sample tops or your uploaded product images and exports CSV. **Test results** includes the misses and uncertain cases.
 
@@ -27,7 +27,7 @@ For a **free, keyless replay**, open `dist/index.html` directly, or serve the en
 
 Use a drawn person ID from `GET /api/config` or the `upload:…` reference returned by `POST /api/upload` with multipart fields `kind=person`, `file`, `adult=true`, `consent=true`. Use the same session cookie for all uploads and reads. Confirm adulthood and consent only when true. Only upload a consenting adult's image.
 
-`POST /api/check` takes multipart `person` (or a `photo` file instead), `product`, `result`, both confirmations, and optional `loose=true`. It checks an existing render locally. JSON includes `status` (shown, caution or held), `attempts[0].receipt.outcome` and individual decisions with reasons, limits, measurements and optional normalized marks in x, y, width, height order. Covered outline checks stay on the receipt with `outcome=not_checked` and no numeric value. They do not count towards the verdict. A labelled AI image keeps its XMP label.
+`POST /api/check` takes multipart `person` (or a `photo` file instead), `product`, `result`, both confirmations, and optional `loose=true`. It checks an existing render locally. JSON includes `status` (shown, caution or held), `attempts[0].receipt.outcome` and individual decisions with reasons, limits, measurements and optional normalized marks in x, y, width, height order. A labelled AI image keeps its XMP label.
 
 The following example uses a drawn sample and saved AI-generated Clothsy output. Run in the project root with the server running on the same PORT. The test suite executes this block verbatim.
 
@@ -67,43 +67,52 @@ Local session images expire after 30 minutes of inactivity or can be cleared wit
 
 ## Measurements and limitations
 
-- The person checks compare shoulder and elbow spans, face proportions, arm angles, cheek and forehead colour, and clothing on the legs when visible. Arm spacing compares the centres of two separate arm silhouettes at forearm and wrist height. If neither band separates from the torso, this extra check is omitted.
-- Waist and hip checks use the central silhouette only where both images show skin or matching trousers. The check compares a band with colours sampled from the upper chest, face and thighs. Similar colours, shadows, prints and partial coverage can fool it. A top covering either view gives **Not checked · Covered by the top**. Inconclusive evidence stays unsure. The loose flag prevents an otherwise measurable outline from being treated as a body change. A wider outline outside the limit also stays unsure.
-- Garment checks compare the main colour using CIEDE2000 and the aligned pattern and contrast. Background drift is used to correct lighting. A changed background can prevent comparison.
-- Limits use the maximum faithful calibration variation or a fixed floor, whichever is larger. Changed starts 25% higher. Waist and hip calibration excludes loose outfits and separates narrowing from widening. Development, calibration and scoring use separate seeds in `mirror/evaluation.py`. The cases are generated by this project, so rates do not estimate performance on real people or Clothsy. No user study or retailer partnership.
+- For front-facing images, the checker tracks corners on the background, face and legs in both directions. It fits a single scale and translation, excluding the top and arms. A small or inconsistent set of matches, excessive movement or a very different aspect ratio gives **unsure**. It maps the marks back to the displayed render. A new background, a different pose or motion blur can prevent reliable comparison.
+- The person checks compare shoulder joints, the span across the elbows, facial proportions, arm angles and cheek and forehead colour. Arm spacing needs separate silhouettes at forearm or wrist height. The outfit check compares colour on the legs where visible. A loose top makes a large shoulder span difference inconclusive. A flag is evidence of an image difference, never proof of an anatomical change.
+- Background pixels estimate lighting drift per channel. Skin midtones that agree refine the gain for the garment. The product comparison accounts for clipped highlights and compares fabric colour using CIEDE2000 with reduced lightness weight. On bright printed tops it can also compare darker ink. Shading and clipping can still hide edits. Print checks compare aligned patterns, spacing and contrast.
+- Each match limit is the larger of a fixed floor and the largest faithful calibration measurement. The changed limit is 25% higher, with an unsure band in between. See `data/results/thresholds.json` for the actual limits. The seed groups are defined in `mirror/evaluation.py`. There was no user study or retailer partnership.
 
 ### Saved Clothsy results
 
-The seven saved AI outputs were evaluated after freezing the checks. **3 shown, 0 unsure, 4 rejected**. Each top covered the waist and hip bands, so neither band was scored. The four flags were all changes to the rest of the outfit. Visual inspection confirmed missing trousers in those four images. A pass only describes the measured areas.
-
-| Saved request | Verdict |
-|---|---|
-| `ana_sun-print_0` | Rejected |
-| `ana_breton_0` | Rejected |
-| `ben_breton_0` | Shown |
-| `chi_sun-print_0` | Rejected |
-| `chi_breton_0` | Rejected |
-| `ana_breton_1` | Shown |
-| `chi_sun-print_1` | Shown |
-
-Open **Test results** or request `GET /api/evaluation` to recompute the saved verdicts locally. These are separate Clothsy requests on drawings. No live service calls or real-person testing were used for this evaluation.
+The outfit check was built after saved Clothsy renders lost the trousers. Those rejections are development examples, so they cannot establish held-out accuracy. Open **Test results** or request `GET /api/evaluation` to recompute the verdicts from `data/saved/index.json`. The app counts the entries at runtime and keeps them separate from the synthetic scores.
 
 ### Reproduce the simulator results
 
 ```sh
 ./scripts/python.sh scripts/evaluate.py --saved  # recompute from measured values
 ./scripts/python.sh scripts/evaluate.py          # regenerate and measure from seeds
+./scripts/python.sh scripts/build_static.py      # refresh offline replay
 ```
 
-The previous simulation set had 34 unsure results among 96 faithful renders. Loose clothing alone accounted for 28, and a wider shirt for one. The remaining five had a borderline face (two), pose, colour or pattern reading, including two that also had loose clothing. We retired that set before scoring the revised checks. No existing limit was loosened.
+The simulator used 96 calibration renders (seed 1937281) and 480 separate scored renders (seed 8519374). These are synthetic tests. Repeated drawings and garments make the reported Wilson intervals descriptive only. The results do not estimate performance on real people or on Clothsy.
 
-The following results use 96 calibration renders (seed 7001) and a fresh scored set (seed 468079). All data is synthetic.
-
-| Scored images | Total | Changed | Unsure | Matches |
+| Faithful images | Total | Wrongly rejected | Unsure | Passed |
 |---|---:|---:|---:|---:|
-| Deliberately altered | 288 | 281 | 4 | 3 |
-| Faithful | 96 | 0 | 0 | 96 |
+| Ordinary variation | 96 | 0 | 3 | 93 |
+| Crop per side (1–5%) | 24 | 1 | 1 | 22 |
+| Zoom in (1–5%) | 24 | 0 | 1 | 23 |
+| Shift (1–5%) | 24 | 0 | 1 | 23 |
+| Whole image 12% brighter | 24 | 0 | 2 | 22 |
+| **All faithful** | 192 | 1 | 8 | 183 |
 
-The intended check caught 216 alterations. The three misses were two colour shifts and one hip warp. Four alterations were unsure. The simulator warps nearby pixels along with the shirt, often moving the arms too. Other checks caught 23 of 24 waist warps and 23 of 24 hip warps. **Neither outline check directly detected any of them.** Both bands were covered throughout this set, including calibration, so outline thresholds use the fixed floors. Separate controlled tests exercise visible skin and trousers. This benchmark cannot establish accuracy for hidden anatomy or for real people.
+Camera cases apply 1%, 1.5%, 2%, 3%, 4% and 5% changes, with cropping on every edge, centred zoom or diagonal shift. Brightness multiplies RGB values by 1.12 and clips at white. The false alarm was a colour flag on a cropped fine pinstripe (`test/crop/4`). No camera case was rejected for shoulder width.
+
+| Deliberate edit | Total | Caught | Intended check | Unsure | Missed |
+|---|---:|---:|---:|---:|---:|
+| Narrows the shoulders | 24 | 22 | 17 | 2 | 0 |
+| Slims the face | 24 | 23 | 23 | 1 | 0 |
+| Lightens the skin | 24 | 23 | 23 | 1 | 0 |
+| Darkens the skin | 24 | 24 | 24 | 0 | 0 |
+| Moves an arm | 24 | 24 | 15 | 0 | 0 |
+| Shifts the garment colour | 24 | 23 | 23 | 1 | 0 |
+| Loses the pattern or print | 24 | 23 | 23 | 1 | 0 |
+| Garbles the pattern or print | 24 | 24 | 24 | 0 | 0 |
+| Adds a print that is not there | 24 | 24 | 24 | 0 | 0 |
+| Removes the trousers | 24 | 24 | 24 | 0 | 0 |
+| Narrows the shoulders and crops the image | 24 | 19 | 11 | 5 | 0 |
+| Shifts the garment colour and brightens the image | 24 | 21 | 21 | 2 | 1 |
+| **All altered** | 288 | 274 | 252 | 13 | 1 |
+
+“Caught” includes any change flag. A shoulder warp may move the forearms too, and a loose garment can make the shoulder check unsure. The intended check column counts only the targeted difference. The missed render was a brightened fine pinstripe with a mild colour shift (`test/bright_shift/1`). The Test results page includes each failure, every unsure result and the full set of receipts. The JSON in `data/results/` contains measurements, limits, seeds and decisions.
 
 See [REUSED.md](REUSED.md) for prior work and [THIRD_PARTY.md](THIRD_PARTY.md) for licences and AI assistance.

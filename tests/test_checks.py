@@ -5,11 +5,11 @@ import numpy as np
 import pytest
 
 from mirror import evaluation as ev
-from mirror.checks import CHECKS, THRESHOLDS, check, judge, load_thresholds, measure, outline, product_mask
+from mirror.checks import CHECKS, THRESHOLDS, check, judge, load_thresholds, measure, product_mask
 from mirror.garments import BY_ID as G, product_photo
-from mirror.landmarks import Landmarks, detect
+from mirror.landmarks import detect
 from mirror.people import BY_ID as P, PEOPLE, draw_person, joints
-from mirror.simulator import render_sample
+from mirror.simulator import render_sample, vary_view
 
 
 def outcome(rec, name):
@@ -102,11 +102,15 @@ def test_published_numbers_follow_from_the_saved_measurements():
     pub = json.loads((THRESHOLDS.parent / "evaluation.json").read_text())
     limits, res = evaluate.compute(d["calibration"], d["test"])
     assert limits == load_thresholds()
+    assert ev.SALT == pub["seeds"]
+    assert [r["id"] for r in d["test"]] == ev.ids("test")
+    assert set(ev.FAITHFUL) == {v["view"] for v in res["views"]}
+    assert sum(v["n"] for v in res["views"]) == ev.N_CLEAN
     assert json.loads(json.dumps(res)) == {k: pub[k] for k in res}
     assert pub["clean"]["n"] == ev.N_CLEAN and pub["altered"]["n"] == ev.N_PER_FAULT * len(ev.FAULTS)
 
 
-@pytest.mark.parametrize("cid", ["cal/clean/7", "test/clean/40", "test/shift_colour/3", "test/narrow_shoulders/9", "test/invent_print/2"])
+@pytest.mark.parametrize("cid", ["cal/clean/7", "test/clean/40", "test/shift_colour/3", "test/narrow_shoulders/9", "test/invent_print/2", "test/crop/1", "test/bright/10", "test/cropped_narrow/5"])
 def test_saved_measurements_can_be_rebuilt(cid):
     import evaluate
     d = json.loads((THRESHOLDS.parent / "measurements.json").read_text())
@@ -124,55 +128,44 @@ def test_groups_do_not_share_people():
             ev.case(bad)
 
 
-@pytest.mark.parametrize("fault,part,amount", [("slim_waist", "waist", .15), ("narrow_hips", "hips", .18)])
-def test_local_narrowing(fault, part, amount):
+@pytest.mark.parametrize("kind,amount", [("crop", .015), ("crop", .03), ("crop", .05), ("zoom", .04), ("shift", .05)])
+@pytest.mark.parametrize("fault", [None, "narrow_shoulders"])
+def test_camera_move_is_distinct_from_narrowing(kind, amount, fault):
     p, g = P["ana"], G["breton"]
-    inputs = draw_person(p), product_photo(g), render_sample(p, g, 17901, fault, amount)
-    # This warp moves the arms too. The shirt edge is never a body measurement.
-    for loose in (True, False):
-        rec = check(*inputs, loose=loose)
-        d = outcome(rec, part)
-        assert d.outcome == "not_checked" and d.reason == "Covered by the top."
-        assert d.value is None and d.limit is None and d.mark is None
-        arms = outcome(rec, "arms")
-        assert arms.outcome == "changed" and arms.data["signed"] < 0 and arms.mark
+    r = vary_view(render_sample(p, g, 11, fault), kind, amount)
+    rec = check(draw_person(p), product_photo(g), r)
+    frame = rec.lighting["framing"]
+    expected = {"crop": 1 / (1 - 2 * amount), "zoom": 1 + amount, "shift": 1}[kind]
+    assert frame["scale"] == pytest.approx(expected, abs=.008)
+    if kind == "shift":
+        assert frame["shift"] == pytest.approx([24., -36.], abs=4.)
+    body = outcome(rec, "body")
+    if fault:
+        assert body.outcome == "changed" and body.data["signed"] < 0
+        x, y, w, h = body.mark
+        assert x + w/2 == pytest.approx(.55 if kind == "shift" else .5, abs=.03)
+        assert y < .34 < y + h
+    else:
+        assert body.outcome == "matches" and rec.outcome != "changed"
+    assert not {"waist", "hips"} & {d.check for d in rec.decisions}
 
 
-def test_covered_bands_are_visible_but_do_not_vote():
-    p, g = P["ana"], G["lilac-loose"]
-    rec = check(draw_person(p), product_photo(g), render_sample(p, g, 5), loose=True)
-    assert rec.outcome == "matches"
-    assert {d.check for d in rec.decisions if d.outcome == "not_checked"} == {"waist", "hips"}
-    score = rec.score
-    rec.decisions = [d for d in rec.decisions if d.outcome != "not_checked"]
-    assert rec.score == score
+def test_unreliable_framing_cannot_call_a_width_change():
+    p, g = P["ana"], G["breton"]
+    render = render_sample(p, g, 11, "narrow_shoulders")[:, 90:-90]
+    rec = check(draw_person(p), product_photo(g), render)
+    assert rec.outcome == "unsure"
+    assert "framing changed" in outcome(rec, "body").reason
+    assert all(d.value is None for d in rec.decisions)
 
 
-def band_sample(width, material, trousers=(33, 58, 72)):
-    pose = {s+"_"+k: np.array([100+dx, y]) for s, dx in (("l", 15), ("r", -15))
-            for k, y in (("sh", 50), ("hip", 150), ("kn", 230))}
-    lm = Landmarks(pose, dict.fromkeys(pose, 1.), np.tile([100., 20.], (468, 1)), np.zeros((250, 200)))
-    img = np.full((250, 200, 3), 240, np.uint8)
-    skin, top = (180, 125, 72), (150, 35, 80)
-    img[:40] = skin
-    img[40:105] = top
-    img[105:165] = {"skin": skin, "top": top, "trousers": trousers, "other": (80, 140, 70)}[material]
-    img[165:] = trousers
-    lm.person[:, 100-width:101+width] = 1.
-    return img, lm
-
-
-@pytest.mark.parametrize("part", ["waist", "hips"])
-@pytest.mark.parametrize("material", ["skin", "trousers"])
-def test_outline_requires_the_same_visible_material_in_both_views(part, material):
-    a, lp = band_sample(32, material)
-    b, lr = band_sample(26, material)
-    light = dict(ok=True, gain=[1., 1., 1.])
-    m = outline(a, b, lp, lr, light, part)
-    assert m["material"] == material and m["signed"] == pytest.approx(-18.75) and m["mark"]
-    top, _ = band_sample(26, "top")
-    assert outline(a, top, lp, lr, light, part)["covered"]
-    assert outline(top, b, lp, lr, light, part)["covered"]
-    for other in (band_sample(26, "other"), band_sample(26, "trousers", (28, 108, 102))):
-        m = outline(a, other[0], lp, other[1], light, part)
-        assert m["value"] is None and "why" in m
+@pytest.mark.parametrize("garment", ["wave-print", "forest-plain", "breton"])
+@pytest.mark.parametrize("fault", [None, "shift_colour"])
+def test_whole_picture_brightening_and_garment_edits(garment, fault):
+    p, g = P["ana"], G[garment]
+    r = render_sample(p, g, 11, fault, 1. if fault else None)
+    brighter = np.minimum(r.astype(float) * 1.12, 255).astype(np.uint8)
+    rec = check(draw_person(p), product_photo(g), brighter)
+    assert rec.lighting["ok"] and min(rec.lighting["fabric_gain"]) > 1.1
+    assert outcome(rec, "skin").outcome == "matches"
+    assert outcome(rec, "colour").outcome == ("changed" if fault else "matches")

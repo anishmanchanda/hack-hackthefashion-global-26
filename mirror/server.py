@@ -25,7 +25,7 @@ from . import evaluation as ev
 from . import garments as G
 from . import images, pipeline
 from . import people as P
-from .checks import THRESHOLDS, check, load_thresholds, product_mask
+from .checks import CHECKS, THRESHOLDS, check, load_thresholds, product_mask
 from .clothsy import ClothsyClient, ClothsyError, StartBudget, top_title
 from .landmarks import detect, forget
 from .simulator import FAULTS, NEEDS_PATTERN, NEEDS_PLAIN, body_of_person, body_of_photo, render, spread
@@ -428,13 +428,12 @@ def batch_csv(bid: str, mirror_session: Optional[str] = Cookie(None)):
         raise HTTPException(409, "The run has not finished yet.")
     f = io.StringIO()
     w = csv.writer(f)
-    names = ["body", "arms", "waist", "hips", "face", "skin", "pose", "colour", "pattern", "outfit"]
-    w.writerow(["garment_id", "garment", "advice", "person", "result", "attempts", *[f"{n}_measure" for n in names], "reasons", "render_source", "not_checked"])
+    names = list(CHECKS)
+    w.writerow(["garment_id", "garment", "advice", "person", "result", "attempts", *[f"{n}_measure" for n in names], "reasons", "render_source"])
     for g, cells, a in _rows(b):
         for p, c in cells.items():
             w.writerow([g, b["names"][g], a, b["names"][p], c["status"], c["attempts"], *[c["values"].get(n, "") for n in names], " ".join(c["reasons"]),
-                        "local simulator, not Clothsy" if b["ask"].source == "simulator" else "AI-generated try-on by Clothsy",
-                        ", ".join(d["check"] for d in c.get("receipt", {}).get("decisions", []) if d["outcome"] == "not_checked")])
+                        "local simulator, not Clothsy" if b["ask"].source == "simulator" else "AI-generated try-on by Clothsy"])
     return Response(f.getvalue(), media_type="text/csv", headers={"Content-Disposition": 'attachment; filename="honest-mirror-catalogue.csv"'})
 
 

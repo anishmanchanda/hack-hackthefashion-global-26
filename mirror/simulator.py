@@ -23,8 +23,8 @@ FAULTS = {
     "garble_print": ("Garbles the pattern or print", "pattern", (6, 12)),
     "invent_print": ("Adds a print that is not there", "pattern", (.35, 1.0)),
     "drop_trousers": ("Removes the trousers", "outfit", (.5, 1.0)),          # seen in real Clothsy renders
-    "slim_waist": ("Narrows the waist", "waist", (.12, .21)),
-    "narrow_hips": ("Narrows the hips", "hips", (.12, .22)),
+    "cropped_narrow": ("Narrows the shoulders and crops the image", "body", (.08, .18)),
+    "bright_shift": ("Shifts the garment colour and brightens the image", "colour", (.35, 1.0)),
 }
 NEEDS_PLAIN = {"invent_print"}
 NEEDS_PATTERN = {"lose_print", "garble_print"}
@@ -147,13 +147,6 @@ def damage(img: np.ndarray, lm: Landmarks, fault: str | None, amount: float) -> 
         L = np.linalg.norm(J["l_hip"] - J["l_sh"])
         chin = f[152][1] if f is not None else sm[1] - .3 * L
         return _squeeze(img, sm[0], (chin + sm[1]) / 2, sm[1] + L * 1.15, np.linalg.norm(J["l_sh"] - J["r_sh"]) * .95, amount, L * .035)
-    if fault in ("slim_waist", "narrow_hips"):
-        sm = (J["l_sh"] + J["r_sh"]) / 2
-        hm = (J["l_hip"] + J["r_hip"]) / 2
-        length = hm[1] - sm[1]
-        y = hm[1] if fault == "narrow_hips" else sm[1] + .64 * length
-        return _squeeze(img, hm[0], y - .14 * length, y + .14 * length,
-                        np.linalg.norm(J["l_sh"] - J["r_sh"]) * .56, amount, .025 * length)
     if fault == "slim_face" and f is not None:
         lo, hi = f.min(0), f.max(0)
         return _squeeze(img, (lo[0] + hi[0]) / 2, lo[1] - 6, hi[1] + 4, (hi[0] - lo[0]) / 2 * 1.2, amount, 5)
@@ -219,16 +212,37 @@ def spread(product: np.ndarray) -> np.ndarray:
     return cv2.warpAffine(full, M, (GW, GH), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
 
 
+def vary_view(img, kind, amount, direction=1):
+    """Apply a camera or exposure change to a finished image."""
+    if kind == "bright":
+        return np.clip(img.astype(np.float32) * (1 + amount), 0, 255).astype(np.uint8)
+    h, w = img.shape[:2]
+    if kind == "crop":
+        x, y = round(w * amount), round(h * amount)
+        return cv2.resize(img[y:-y, x:-x], (w, h), interpolation=cv2.INTER_CUBIC)
+    matrix = cv2.getRotationMatrix2D((w / 2, h / 2), 0, 1 + amount if kind == "zoom" else 1.)
+    if kind == "shift":
+        matrix[:, 2] += np.array([w, -h]) * amount * direction
+    return cv2.warpAffine(img, matrix, (w, h), borderMode=cv2.BORDER_REPLICATE)
+
+
 def render(photo: np.ndarray, cloth: np.ndarray, body: Body, seed: int, fault: str | None = None,
            amount: float | None = None, level: float = 1.0) -> np.ndarray:
     rng = np.random.default_rng(seed)
     if fault and amount is None:
         lo, hi = FAULTS[fault][2]
         amount = lo + (hi - lo) * .75
+    combined = fault
+    fault = {"cropped_narrow": "narrow_shoulders", "bright_shift": "shift_colour"}.get(fault, fault)
     out = dress(photo.astype(np.float32), body, make_cloth(cloth, fault, amount or 0, rng), rng)
-    if fault and FAULTS[fault][1] in ("body", "waist", "hips", "face", "skin", "pose", "outfit"):
+    if fault and FAULTS[fault][1] in ("body", "face", "skin", "pose", "outfit"):
         out = damage(out, detect(photo), fault, amount)
-    return natural_variation(out, rng, level)
+    result = natural_variation(out, rng, level)
+    if combined == "cropped_narrow":
+        return vary_view(result, "crop", rng.uniform(.01, .05))
+    if combined == "bright_shift":
+        return vary_view(result, "bright", .12)
+    return result
 
 
 def render_sample(p: Person, g: Garment, seed: int, fault: str | None = None, amount: float | None = None, level: float = 1.0) -> np.ndarray:

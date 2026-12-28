@@ -175,7 +175,8 @@ def test_upload_rules(web, pics):
     r = web.post("/api/tryon", json={"person": ok.json()["id"], "garment": shirt.json()["id"]})
     assert r.status_code == 200
     decisions = {d["check"] for d in r.json()["attempts"][0]["receipt"]["decisions"]}
-    assert {"body", "waist", "hips", "skin", "face", "pose", "pattern", "colour", "outfit"} <= decisions
+    assert not {"waist", "hips"} & decisions
+    assert {"body", "skin", "face", "pose", "pattern", "colour", "outfit"} <= decisions
     assert TestClient(server.app).post("/api/tryon", json={"person": ok.json()["id"], "garment": "breton"}).status_code == 404
 
 
@@ -203,14 +204,14 @@ def test_batch_and_csv(web):
         worst = max(want[c["status"]] for c in r["cells"].values())
         assert r["advice"] == ("offer", "review", "hold")[worst]
     rows = list(csv.DictReader(io.StringIO(web.get(f"/api/batch/{b['id']}/export.csv").text)))
-    assert all(r["not_checked"] == "waist, hips" for r in rows)
+    assert not {"waist_measure", "hips_measure", "not_checked"} & rows[0].keys()
     assert len(rows) == 6 and all(r["render_source"] == "local simulator, not Clothsy" and r["skin_measure"] for r in rows)
     assert web.get(f"/api/batch/{b['id']}/{d['rows'][0]['cells']['ana']['thumb']}.jpg").status_code == 200
 
 
 def test_case_page_matches_published_outcome(web):
     e = web.get("/api/evaluation").json()
-    for c in [e["cases"][0], next(c for c in e["cases"] if c["fault"] == "shift_colour" and c["outcome"] == "changed")]:
+    for c in [e["cases"][0], next(c for c in e["cases"] if c["view"] == "crop"), next(c for c in e["cases"] if c["fault"] == "shift_colour" and c["outcome"] == "changed")]:
         r = web.get("/api/case/" + c["id"]).json()
         assert r["attempts"][0]["receipt"]["outcome"] == c["outcome"]
         assert web.get(r["attempts"][0]["url"]).status_code == 200

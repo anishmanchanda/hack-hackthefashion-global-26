@@ -26,7 +26,7 @@ OUT = THRESHOLDS.parent
 def run(cid):
     c = E.case(cid)
     m, light = measure(*E.images(c))
-    return {"id": cid, "fault": c["fault"], "strength": None if c["strength"] is None else round(c["strength"], 3), "loose": c["loose"],
+    return {"id": cid, "view": c["view"], "fault": c["fault"], "strength": None if c["strength"] is None else round(c["strength"], 3), "loose": c["loose"],
             "person": c["person"].id, "garment": c["garment"].name, "metrics": m, "light": light}
 
 
@@ -76,12 +76,14 @@ def main():
         print(f"measured {len(rows)} renders in {time.time() - t:.0f} s")
     limits, res = compute(cal, test)
     THRESHOLDS.write_text(json.dumps({"limits": limits, "from": f"{len(cal)} faithful simulated renders", "margin": E.MARGIN, "floors": E.FLOORS}, indent=1) + "\n")
-    cases = [{k: r[k] for k in ("id", "fault", "strength", "garment", "outcome", "outcomes")} for r in test]
-    (OUT / "evaluation.json").write_text(json.dumps({**res, "calibration_n": len(cal), "cases": cases}, indent=1) + "\n")
+    cases = [{k: r[k] for k in ("id", "view", "fault", "strength", "garment", "outcome", "outcomes")} for r in test]
+    (OUT / "evaluation.json").write_text(json.dumps({**res, "seeds": E.SALT, "calibration_n": len(cal), "cases": cases}, indent=1) + "\n")
     print("limits", limits)
     c, b = res["clean"], res["altered"]
     print(f"faithful: {c['n']}  matches {c['matches']}  unsure {c['unsure']}  false alarms {c['changed']}")
     print(f"altered:  {b['n']}  caught {b['changed']}  unsure {b['unsure']}  missed {b['matches']}  right reason {b['right_reason']}")
+    for v in res["views"]:
+        print(f"  {v['label']:<36} n {v['n']}  wrongly rejected {v['changed']}  unsure {v['unsure']}  passed {v['matches']}")
     for f in res["faults"]:
         print(f"  {f['label']:<36} n {f['n']}  caught {f['changed']:>2}  unsure {f['unsure']:>2}  missed {f['matches']:>2}  right reason {f['right_reason']:>2}")
 

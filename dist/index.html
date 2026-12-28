@@ -4,9 +4,10 @@
 <body><div class="banner"><strong>Replay of saved results</strong> · Open the full app with <code>./run.sh</code>. No key or server needed here.</div>
 <header class="top"><a class="brand" href="#try">Honest Mirror</a>
 <nav aria-label="Main"><a href="#try">Saved Clothsy results</a><a href="#tests">Test results</a><a href="#about">How it works</a></nav></header>
-<main><section id="try" class="page"><div class="intro"><h1>What did the try-on change?</h1>
-<p>Real Clothsy requests on drawn people. No real photos were tested. Select a separate request to see its title, image and receipt.</p></div>
-<div class="examples"><select id="record" aria-label="Separate saved requests"></select></div><div id="result" class="result"></div></section>
+<main><section id="try" class="page">
+<h1 class="sr">Saved try-on comparison</h1><div id="result" class="result"></div>
+<p class="scope">Drawn samples only. No one consented to real-photo testing. Waist, hips and physical fit are not checked.</p>
+<div class="examples"><select id="record" aria-label="Separate saved requests"></select></div></section>
 <section id="tests" class="page" hidden><div class="intro"><h1>Saved simulator tests</h1><p id="tests-lead"></p></div><div id="tests-out"></div></section>
 <section id="about" class="page prose" hidden></section></main>
 <dialog id="case"><button class="close" aria-label="Close">×</button><div id="case-out" class="result"></div></dialog>

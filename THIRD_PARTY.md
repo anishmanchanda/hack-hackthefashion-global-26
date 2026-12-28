@@ -15,9 +15,16 @@ Licences are as stated by each project. Check them again before submitting.
 | pytest, websockets | Tests only | MIT, BSD 3-Clause |
 | Happy DOM | Functional tests when Chromium is unavailable | MIT |
 
-The Clothsy try-on API has its own terms, which have not been reviewed here.
+## Clothsy
 
-All sample people and products are drawn by code. No real photos were tested. Saved AI-generated try-ons are Clothsy output. The UI uses system fonts.
+The project’s review notes say the [Clothsy terms](https://clothsyai.fabricvton.com/tos), last updated 24 December 2026, were read on 28 December 2026. The following requirements and disclosures apply.
+
+- Keep the AI label. The recorder saves the original output bytes. `mirror/images.py` embeds the XMP AI label in re-encoded results, including thumbnails served by `mirror/server.py` and the offline replay built by `scripts/build_static.py`.
+- Label results as AI-generated. `web/app.js` captions saved and live previews, receipts and catalogue cells. CSV exports identify the source.
+- Use only adults who agreed. The person upload and external render forms in `web/index.html` require adulthood and consent. The upload and check endpoints in `mirror/server.py` enforce those declarations. They cannot verify identity or age.
+- Tell API users about retention and training. The upload notice, live try-on and live catalogue confirmations, How it works and the README disclose that Clothsy keeps the photos, product images and results for 90 days and uses them to train its AI. Local session deletion cannot undo training.
+
+All sample people and products are drawn by code. Saved AI-generated try-ons are Clothsy output. The UI uses system fonts.
 
 # AI use
 

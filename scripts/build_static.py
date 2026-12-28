@@ -12,9 +12,6 @@ os.environ["MIRROR_DB"] = ":memory:"
 os.environ.pop("CLOTHSY_API_KEY", None)
 from mirror import images, server, evaluation
 from mirror.checks import judge, THRESHOLDS
-from mirror.people import draw_person
-from mirror.garments import product_photo
-from mirror.simulator import render_sample
 
 OUT = ROOT / "dist"
 
@@ -45,10 +42,10 @@ def build():
         c = evaluation.case(row["id"])
         rec = judge(row["metrics"], row["light"], cfg["limits"], row["loose"])
         status = {"matches": "shown", "unsure": "caution", "changed": "held"}[rec.outcome]
-        render = render_sample(c["person"], c["garment"], c["seed"], c["fault"], c["amount"])
+        photo, product, render = evaluation.images(c)
         data["cases"][row["id"]] = dict(source="test", fault=c["fault"], status=status, chosen=0,
             attempts=[dict(url=save(f"render-{i}", render), receipt=rec.to_dict())],
-            photo=save(c["person"].id, draw_person(c["person"])), product=save(f"product-{i}", product_photo(c["garment"])))
+            photo=save(c["person"].id, photo), product=save(f"product-{i}", product))
     (OUT / "results.js").write_text("window.MIRROR_REPLAY=" + json.dumps(data, allow_nan=False, separators=(",", ":")) + ";\n")
     (OUT / "index.html").write_text("""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -56,9 +53,10 @@ def build():
 <body><div class="banner"><strong>Replay of saved results</strong> · Open the full app with <code>./run.sh</code>. No key or server needed here.</div>
 <header class="top"><a class="brand" href="#try">Honest Mirror</a>
 <nav aria-label="Main"><a href="#try">Saved Clothsy results</a><a href="#tests">Test results</a><a href="#about">How it works</a></nav></header>
-<main><section id="try" class="page"><div class="intro"><h1>What did the try-on change?</h1>
-<p>Real Clothsy requests on drawn people. No real photos were tested. Select a separate request to see its title, image and receipt.</p></div>
-<div class="examples"><select id="record" aria-label="Separate saved requests"></select></div><div id="result" class="result"></div></section>
+<main><section id="try" class="page">
+<h1 class="sr">Saved try-on comparison</h1><div id="result" class="result"></div>
+<p class="scope">Drawn samples only. No one consented to real-photo testing. Waist, hips and physical fit are not checked.</p>
+<div class="examples"><select id="record" aria-label="Separate saved requests"></select></div></section>
 <section id="tests" class="page" hidden><div class="intro"><h1>Saved simulator tests</h1><p id="tests-lead"></p></div><div id="tests-out"></div></section>
 <section id="about" class="page prose" hidden></section></main>
 <dialog id="case"><button class="close" aria-label="Close">×</button><div id="case-out" class="result"></div></dialog>
