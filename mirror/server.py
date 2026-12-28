@@ -115,7 +115,7 @@ def config():
         "people": [{"id": p.id, "label": p.label, "loose": p.loose} for p in P.PEOPLE],
         "garments": [{"id": g.id, "name": g.name, "loose": g.loose, "plain": g.pattern == "plain"} for g in G.GARMENTS],
         "faults": [{"id": k, "label": v[0], "check": v[1], "needs": "pattern" if k in NEEDS_PATTERN else "plain" if k in NEEDS_PLAIN else None} for k, v in FAULTS.items()],
-        "saved": [{k: e[k] for k in ("id", "person", "garment", "recorded", "title")} for e in saved_index()],
+        "saved": [{k: e.get(k) for k in ("id", "person", "garment", "recorded", "title", "trousers")} for e in saved_index()],
         "session_minutes": int(sessions.ttl // 60),
     }
 
@@ -455,12 +455,13 @@ def evaluation():
     if not f.exists():
         raise HTTPException(404, "Run scripts/evaluate.py first.")
     # Keep the saved AI requests separate from synthetic cases with known answers.
-    saved = {}
+    saved, outfit = {}, {}
     for entry in saved_index():
         ask = Ask(person=entry["person"], garment=entry["garment"], source="saved", saved_id=entry["id"])
         t, *_ = do_tryon(ask, None)
         saved[entry["id"]] = t.status
-    return {**json.loads(f.read_text()), "limits": load_thresholds(), "saved_status": saved}
+        outfit[entry["id"]] = next((d.outcome for d in t.attempts[0].receipt.decisions if d.check == "outfit"), "unsure")
+    return {**json.loads(f.read_text()), "limits": load_thresholds(), "saved_status": saved, "saved_outfit": outfit}
 
 
 @lru_cache(maxsize=12)

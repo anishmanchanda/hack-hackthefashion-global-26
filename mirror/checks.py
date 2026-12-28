@@ -29,6 +29,8 @@ CHECKS = {
     "colour": ("garment", "Garment colour"),
     "pattern": ("garment", "Pattern and print"),
     "outfit": ("you", "Rest of your outfit"),
+    "waist": ("you", "Waist outline"),
+    "hips": ("you", "Hip outline"),
 }
 
 
@@ -216,8 +218,60 @@ def arm_spacing(lp, lr, light):
     return max(spans, key=lambda m: m["value"], default={"value": None, "skip": True})
 
 
+def outline_widths(lp, lr, light):
+    """Compare just the connected torso span, at shared rows after registration."""
+    result = {k: {"value": None, "why": "A clear front view with arms apart is needed to compare this outline."}
+              for k in ("waist", "hips")}
+    if not light["ok"] or any(l.person is None or not l.ok("l_sh", "r_sh", "l_hip", "r_hip",
+                                                           "l_el", "r_el", "l_wr", "r_wr") for l in (lp, lr)):
+        return result
+    sh, hip = [(lp.pose["l_"+k] + lp.pose["r_"+k]) / 2 for k in ("sh", "hip")]
+    length = hip[1] - sh[1]
+    if length < 50:
+        return result
+
+    def span(l, y, x):
+        row = l.person[y] > .5
+        if not 0 <= x < row.size or not row[x]:
+            return
+        edges = np.flatnonzero(np.diff(row))
+        i = np.searchsorted(edges, x)
+        if i == 0 or i == len(edges):
+            return
+        left, right = edges[i-1:i+1]
+        if not .25 * length < right - left < 1.25 * length:
+            return
+        # Discard rows where an arm overlaps or merges with the centre run.
+        for side in ("l", "r"):
+            el, wr = (l.pose[side + k] for k in ("_el", "_wr"))
+            if min(el[1], wr[1]) - .12*length <= y <= max(el[1], wr[1]) + .16*length:
+                t = np.clip((y - el[1]) / (wr[1] - el[1] + 1e-6), 0, 1)
+                arm = el[0] + t * (wr[0] - el[0])
+                if left - .035*length <= arm <= right + .035*length:
+                    return
+        return left, right
+
+    for name, level in (("waist", .63), ("hips", .98)):
+        x, y = sh + level * (hip - sh)
+        start, stop = int(y - .075*length), int(y + .075*length)
+        if start < 0 or stop > len(lp.person):
+            continue
+        pairs = []
+        for row in range(start, stop):
+            a, b = span(lp, row, int(x)), span(lr, row, int(x))
+            if a and b:
+                pairs.append(((b[1]-b[0]) / (a[1]-a[0]), *b))
+        if len(pairs) < .55 * (stop-start):
+            continue
+        ratio, left, right = np.median(pairs, axis=0)
+        signed = float(100 * (ratio - 1))
+        result[name] = {"value": abs(signed), "unit": "%", "signed": signed, "rows": len(pairs),
+                        "mark": _box([[left, start], [right, stop]], lr.person.shape, .015)}
+    return result
+
+
 def check_you(photo, render, lp: Landmarks, lr: Landmarks, light: dict) -> dict[str, dict]:
-    m = {"arms": arm_spacing(lp, lr, light)}
+    m = {"arms": arm_spacing(lp, lr, light), **outline_widths(lp, lr, light)}
     need = ("l_sh", "r_sh", "l_hip", "r_hip", "l_el", "r_el", "l_wr", "r_wr")
     if lp.ok(*need) and lr.ok(*need):
         J = lr.pose
@@ -510,6 +564,8 @@ def load_thresholds() -> dict[str, list[float]]:
 
 def _say(check: str, m: dict, outcome: str) -> str:
     v = m["value"]
+    if check in ("waist", "hips"):
+        return f"The visible outline at the {check} is {v:.1f}% {'narrower' if m['signed'] < 0 else 'wider'}. Clothing can change this outline."
     if check == "arms":
         return f"The gap between your {m['part']} is {v:.1f}% {'smaller' if m['signed'] < 0 else 'larger'}."
     if check == "body":
@@ -548,10 +604,15 @@ def judge(metrics: dict, light: dict, limits: dict, loose: bool = False) -> Rece
             ds.append(Decision("unsure", name, reason=m["why"]))
             continue
         key = f"pattern_{m['kind']}" if m.get("kind") in ("plain", "fine") else "body_torso" if m.get("ruler") == "torso" else name
+        if name in ("waist", "hips") and m["signed"] > 0:
+            key += "_wide"
         lo, hi = limits[key]
         out: Outcome = "matches" if v <= lo else "changed" if v >= hi else "unsure"
         reason = _say(name, {**m, "value": v}, out)
-        if name == "body" and out == "changed" and loose:
+        if name in ("waist", "hips") and out == "changed" and (loose or m["signed"] > 0):
+            out = "unsure"
+            reason += " Loose fabric or a different cut could explain the difference."
+        elif name == "body" and out == "changed" and loose:
             out = "unsure"
             reason += " Loose clothing can cause this, so it is not counted as a changed body."
         elif out == "unsure":

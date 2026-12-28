@@ -139,7 +139,12 @@ def test_real_clothsy_render_without_trousers_is_caught(web, monkeypatch):
     monkeypatch.setattr(server, "SAVED", REAL)
     index = json.loads((REAL / "index.json").read_text())
     assert len(web.get("/api/config").json()["saved"]) == len(index)
-    statuses = web.get("/api/evaluation").json()["saved_status"]
+    results = web.get("/api/evaluation").json()
+    statuses = results["saved_status"]
+    assert results["saved_outfit"] == {e["id"]: "changed" if e["trousers"] == "missing" else "matches" for e in index}
+    for explicit, total, missing in ((False, 5, 4), (True, 2, 0)):
+        group = [r for r in index if r["title"].endswith("T-shirt (top only)") == explicit]
+        assert len(group) == total and sum(r["trousers"] == "missing" for r in group) == missing
     assert set(statuses) == {e["id"] for e in index}
     for e in index:
         r = web.post("/api/tryon", json={"person": e["person"], "garment": e["garment"], "source": "saved", "saved_id": e["id"]}).json()
@@ -175,7 +180,7 @@ def test_upload_rules(web, pics):
     r = web.post("/api/tryon", json={"person": ok.json()["id"], "garment": shirt.json()["id"]})
     assert r.status_code == 200
     decisions = {d["check"] for d in r.json()["attempts"][0]["receipt"]["decisions"]}
-    assert not {"waist", "hips"} & decisions
+    assert {"waist", "hips"} <= decisions
     assert {"body", "skin", "face", "pose", "pattern", "colour", "outfit"} <= decisions
     assert TestClient(server.app).post("/api/tryon", json={"person": ok.json()["id"], "garment": "breton"}).status_code == 404
 
@@ -204,7 +209,7 @@ def test_batch_and_csv(web):
         worst = max(want[c["status"]] for c in r["cells"].values())
         assert r["advice"] == ("offer", "review", "hold")[worst]
     rows = list(csv.DictReader(io.StringIO(web.get(f"/api/batch/{b['id']}/export.csv").text)))
-    assert not {"waist_measure", "hips_measure", "not_checked"} & rows[0].keys()
+    assert {"waist_measure", "hips_measure"} <= rows[0].keys()
     assert len(rows) == 6 and all(r["render_source"] == "local simulator, not Clothsy" and r["skin_measure"] for r in rows)
     assert web.get(f"/api/batch/{b['id']}/{d['rows'][0]['cells']['ana']['thumb']}.jpg").status_code == 200
 

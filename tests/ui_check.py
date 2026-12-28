@@ -59,12 +59,21 @@ try:
     assert b.js("document.querySelector('#result .caption').innerText.includes('Breton stripe')")
     assert b.js("document.querySelector('#result .mark.changed').textContent.includes('outfit')")
     assert b.js("!document.querySelector('#result .tabs')")
-    assert b.js("document.querySelectorAll('#result button').length === 1 && !document.querySelector('#chooser').open")
+    assert b.js("!document.querySelector('#chooser').open")
+    assert "4 of 5" in b.js("document.querySelector('#result .context').textContent")
+    assert "0 of 2" in b.js("document.querySelector('#result .context').textContent")
+    assert "Keep the original" in b.js("document.querySelector('#result .next-step').textContent")
+    snap("0-saved-clothsy")
     assert b.js("document.querySelector('#result summary').textContent") == "Show the measurements"
     assert b.js("!document.querySelector('#result details').open")
     b.js("document.querySelector('#result summary').click()")
     assert b.js("document.querySelector('#result details').open && !!document.querySelector('#result .meter')")
-    assert "Waist" not in b.js("document.querySelector('#result .receipt').textContent")
+    for label in ("Waist outline", "Hip outline"):
+        assert label in b.js("document.querySelector('#result .receipt').textContent")
+    snap("0-receipt", True)
+    b.js("document.querySelector('.compare-title').click()")
+    b.until("document.querySelector('#result .caption')?.textContent.includes('top only')")
+    assert b.js("document.querySelector('#result .status').textContent") == "Matches"
     step("the saved Clothsy failure opens with visible AI label and mark, measurements collapsed")
     choose()
     b.js("{const m=document.querySelector('#record');m.value='ben_breton_0';m.dispatchEvent(new Event('change',{bubbles:true}))}")
@@ -85,6 +94,8 @@ try:
     assert b.js("document.querySelectorAll('#result .mark.changed').length") >= 1
     assert b.js("document.querySelector('#result .verdict .status').textContent") == "Rejected attempt"
     snap("2-rejected-attempt")
+    b.js("document.querySelectorAll('.areas button')[1].click()")
+    assert b.js("document.querySelector('.areas button[aria-pressed=true]').textContent === document.querySelector('.mark:not([hidden])').textContent")
     b.js("{const s=document.querySelector('#result input[type=range]');s.value=70;s.dispatchEvent(new Event('input'))}")
     assert b.js("document.querySelector('.stage').style.getPropertyValue('--x')") == "70%"
     step("the rejected attempt opens with its marks and the slider moves")
@@ -144,8 +155,9 @@ try:
     b.js("location.hash='tests'")
     b.until("document.querySelectorAll('#tests-out .faithful tbody tr').length === 5")
     assert b.js("document.querySelector('.saved-summary').textContent.includes('rejected')")
-    assert b.js("document.querySelectorAll('#tests-out table:not(.faithful) tbody tr').length") == 12
+    assert b.js("document.querySelectorAll('#tests-out > .scroll table:not(.faithful) tbody tr').length") == 14
     assert b.js("document.querySelector('.faithful').textContent.includes('12% brighter')")
+    assert b.js("document.querySelectorAll('.audit button[data-record]').length") == 7
     snap("7-test-results")
     b.js("document.querySelector('#tests-out .cases:last-of-type button').click()")
     b.until("document.querySelector('#case-out .receipt')")

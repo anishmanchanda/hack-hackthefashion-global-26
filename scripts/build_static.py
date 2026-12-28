@@ -55,7 +55,7 @@ def build():
 <nav aria-label="Main"><a href="#try">Saved Clothsy results</a><a href="#tests">Test results</a><a href="#about">How it works</a></nav></header>
 <main><section id="try" class="page">
 <h1 class="sr">Saved try-on comparison</h1><div id="result" class="result"></div>
-<p class="scope">Drawn samples only. No one consented to real-photo testing. Waist, hips and physical fit are not checked.</p>
+<p class="scope">Samples use drawn adults. Real-photo accuracy is untested. Visible outlines can change with clothing. This tool cannot predict physical fit.</p>
 <div class="examples"><select id="record" aria-label="Separate saved requests"></select></div></section>
 <section id="tests" class="page" hidden><div class="intro"><h1>Saved simulator tests</h1><p id="tests-lead"></p></div><div id="tests-out"></div></section>
 <section id="about" class="page prose" hidden></section></main>

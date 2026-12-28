@@ -25,6 +25,8 @@ FAULTS = {
     "drop_trousers": ("Removes the trousers", "outfit", (.5, 1.0)),          # seen in real Clothsy renders
     "cropped_narrow": ("Narrows the shoulders and crops the image", "body", (.08, .18)),
     "bright_shift": ("Shifts the garment colour and brightens the image", "colour", (.35, 1.0)),
+    "narrow_waist": ("Narrows the waist outline", "waist", (.14, .30)),
+    "narrow_hips": ("Narrows the hip outline", "hips", (.14, .30)),
 }
 NEEDS_PLAIN = {"invent_print"}
 NEEDS_PATTERN = {"lose_print", "garble_print"}
@@ -142,6 +144,15 @@ def make_cloth(cloth: np.ndarray, fault: str | None, amount: float, rng) -> np.n
 
 def damage(img: np.ndarray, lm: Landmarks, fault: str | None, amount: float) -> np.ndarray:
     J, f = lm.pose, lm.face
+    if fault in ("narrow_waist", "narrow_hips"):
+        sh, hip = [(J["l_"+k] + J["r_"+k]) / 2 for k in ("sh", "hip")]
+        length = hip[1] - sh[1]
+        cx, cy = sh + (.62 if fault == "narrow_waist" else 1.) * (hip - sh)
+        yy, xx = np.indices(img.shape[:2], dtype=np.float32)
+        # Local deformation fades to zero before the forearms on a frontal pose.
+        taper = np.clip((.47 - np.abs(xx-cx) / length) / .16, 0, 1)
+        v = np.exp(-.5 * ((yy-cy) / (.105 * length))**2)
+        return _warp(img, (xx-cx) * taper * v * amount / (1-amount))
     if fault == "narrow_shoulders":
         sm = (J["l_sh"] + J["r_sh"]) / 2
         L = np.linalg.norm(J["l_hip"] - J["l_sh"])
@@ -235,7 +246,7 @@ def render(photo: np.ndarray, cloth: np.ndarray, body: Body, seed: int, fault: s
     combined = fault
     fault = {"cropped_narrow": "narrow_shoulders", "bright_shift": "shift_colour"}.get(fault, fault)
     out = dress(photo.astype(np.float32), body, make_cloth(cloth, fault, amount or 0, rng), rng)
-    if fault and FAULTS[fault][1] in ("body", "face", "skin", "pose", "outfit"):
+    if fault and FAULTS[fault][1] in ("body", "face", "skin", "pose", "outfit", "waist", "hips"):
         out = damage(out, detect(photo), fault, amount)
     result = natural_variation(out, rng, level)
     if combined == "cropped_narrow":

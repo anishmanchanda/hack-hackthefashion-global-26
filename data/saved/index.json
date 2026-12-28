@@ -5,7 +5,8 @@
   "garment": "sun-print",
   "file": "ana_sun-print_0.jpg",
   "recorded": "2026-12-23",
-  "title": "Sunrise print"
+  "title": "Sunrise print",
+  "trousers": "missing"
  },
  {
   "id": "ana_breton_0",
@@ -13,7 +14,8 @@
   "garment": "breton",
   "file": "ana_breton_0.jpg",
   "recorded": "2026-12-23",
-  "title": "Breton stripe"
+  "title": "Breton stripe",
+  "trousers": "missing"
  },
  {
   "id": "ben_breton_0",
@@ -21,7 +23,8 @@
   "garment": "breton",
   "file": "ben_breton_0.jpg",
   "recorded": "2026-12-23",
-  "title": "Breton stripe"
+  "title": "Breton stripe",
+  "trousers": "kept"
  },
  {
   "id": "chi_sun-print_0",
@@ -29,7 +32,8 @@
   "garment": "sun-print",
   "file": "chi_sun-print_0.jpg",
   "recorded": "2026-12-23",
-  "title": "Sunrise print"
+  "title": "Sunrise print",
+  "trousers": "missing"
  },
  {
   "id": "chi_breton_0",
@@ -37,7 +41,8 @@
   "garment": "breton",
   "file": "chi_breton_0.jpg",
   "recorded": "2026-12-23",
-  "title": "Breton stripe"
+  "title": "Breton stripe",
+  "trousers": "missing"
  },
  {
   "id": "ana_breton_1",
@@ -45,7 +50,8 @@
   "garment": "breton",
   "file": "ana_breton_1.jpg",
   "title": "Breton stripe T-shirt (top only)",
-  "recorded": "2026-12-23"
+  "recorded": "2026-12-23",
+  "trousers": "kept"
  },
  {
   "id": "chi_sun-print_1",
@@ -53,6 +59,7 @@
   "garment": "sun-print",
   "file": "chi_sun-print_1.jpg",
   "title": "Sunrise print T-shirt (top only)",
-  "recorded": "2026-12-23"
+  "recorded": "2026-12-23",
+  "trousers": "kept"
  }
 ]

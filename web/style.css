@@ -215,3 +215,15 @@ dialog{border:0;border-radius:14px;padding:26px;max-width:min(94vw,440px);width:
   .top{padding:10px 16px;gap:6px}nav a{font-size:.88rem;padding:7px 10px}
   .status{padding:4px 10px;font-size:.78rem}
 }
+.context{padding:13px 16px;margin:0 0 16px;border-radius:10px;background:#edf4f2;color:#284b42;font-size:.91rem}
+.context strong{font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.context p{margin:4px 0}.context button{text-align:left;font-weight:600;margin-top:4px}
+.next-step{margin:0 0 16px;font-size:.94rem}
+.audit summary{font-weight:600}.audit .scroll{margin:12px 0}
+.audit .link{text-align:left}
+.look:has(.context) .report{padding-bottom:0}
+.personal{margin-top:12px;font-size:.92rem}
+
+.areas{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.areas button{cursor:pointer;border:1px solid var(--line);background:white;border-radius:6px;padding:4px 9px;font-size:.85rem}
+.areas button[aria-pressed=true]{background:var(--ink);color:white}

@@ -31,6 +31,7 @@ def test_blank_image_is_unsure_not_a_verdict():
 
 
 @pytest.mark.parametrize("fault,garment,name", [
+    ("narrow_waist", "breton", "waist"), ("narrow_hips", "breton", "hips"),
     ("narrow_shoulders", "sun-print", "body"), ("slim_face", "breton", "face"), ("lighten_skin", "picnic", "skin"), ("darken_skin", "leaf-print", "skin"),
     ("move_arm", "polka", "pose"), ("shift_colour", "forest-plain", "colour"), ("lose_print", "wave-print", "pattern"), ("garble_print", "slogan", "pattern"),
     ("invent_print", "tomato-plain", "pattern"), ("drop_trousers", "breton", "outfit")])
@@ -147,7 +148,7 @@ def test_camera_move_is_distinct_from_narrowing(kind, amount, fault):
         assert y < .34 < y + h
     else:
         assert body.outcome == "matches" and rec.outcome != "changed"
-    assert not {"waist", "hips"} & {d.check for d in rec.decisions}
+    assert {"waist", "hips"} <= {d.check for d in rec.decisions}
 
 
 def test_unreliable_framing_cannot_call_a_width_change():
@@ -169,3 +170,53 @@ def test_whole_picture_brightening_and_garment_edits(garment, fault):
     assert rec.lighting["ok"] and min(rec.lighting["fabric_gain"]) > 1.1
     assert outcome(rec, "skin").outcome == "matches"
     assert outcome(rec, "colour").outcome == ("changed" if fault else "matches")
+
+
+@pytest.mark.parametrize("region,centre", [("waist", 327), ("hips", 390)])
+def test_quarter_narrower_central_outline_with_arms_unchanged(region, centre):
+    p, g = P["ana"], G["breton"]
+    original, product = draw_person(p), product_photo(g)
+    r = render_sample(p, g, 11)
+    # Independent piecewise-linear edit with a flat central band, no simulator damage().
+    y, x = np.indices(r.shape[:2], dtype=np.float32)
+    horizontal = np.clip((79 - np.abs(x - 240)) / 25, 0, 1)
+    vertical = np.clip((36 - np.abs(y - centre)) / 15, 0, 1)
+    edited = cv2.remap(r, x + (x - 240) / 3 * horizontal * vertical, y, cv2.INTER_LINEAR)
+    metrics, light = measure(original, product, edited)
+    limits = load_thresholds()
+    decision = outcome(judge(metrics, light, limits), region)
+    assert decision.outcome == "changed" and decision.data["signed"] < 0
+    _, top, _, height = decision.mark
+    assert top < centre / r.shape[0] < top + height
+    assert outcome(judge(metrics, light, limits, loose=True), region).outcome == "unsure"
+    assert outcome(check(original, product, r), region).outcome == "matches"
+
+
+def test_private_study_is_split_and_consent_gated(tmp_path):
+    import photo_study
+    from mirror.images import jpeg
+
+    # Generated fixtures exercise the manifest interface only.
+    path = tmp_path / "review.json"
+    rows = []
+    for i, (person, split, fault) in enumerate([("ana", "cal", None), ("ben", "test", None), ("ben", "test", "drop_trousers")]):
+        p, g = P[person], G["breton"]
+        row = dict(subject=person, split=split, label="fault" if fault else "faithful",
+                   loose=False, adult=True, consent=True, reviewed=True, clothsy=True)
+        for k, img in zip(("photo", "product", "render"), (draw_person(p), product_photo(g), render_sample(p, g, i, fault))):
+            row[k] = f"{k}{i}.jpg"
+            (tmp_path / row[k]).write_bytes(jpeg(img, 95))
+        rows.append(row)
+    path.write_text(json.dumps(rows))
+    report = photo_study.study(path)
+    assert report["calibration"] == 1 and report["test"] == 2
+    assert report["outcomes"]["fault"]["changed"] == 1 and report["false_alarms"] == 0
+    assert ".jpg" not in json.dumps(report)
+    rows[-1]["subject"] = "ana"
+    path.write_text(json.dumps(rows))
+    with pytest.raises(ValueError, match="distinct subjects"):
+        photo_study.study(path)
+    rows[0]["consent"] = False
+    path.write_text(json.dumps(rows))
+    with pytest.raises(ValueError, match="consent"):
+        photo_study.study(path)

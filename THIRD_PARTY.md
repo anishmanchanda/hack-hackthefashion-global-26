@@ -29,3 +29,7 @@ All sample people and products are drawn by code. Saved AI-generated try-ons are
 # AI use
 
 Software agents wrote the code, tests and documentation. The product itself uses no language model.
+
+## Local presentation materials
+
+The captures in `docs/` use the app's own sample images and saved Clothsy results. Capture and video tools were used locally only. WeasyPrint (BSD 3-Clause) rendered HTML, pypdfium2 (Apache 2.0 or BSD 3-Clause) and PDFium (BSD 3-Clause) rasterized the output, ImageMagick (ImageMagick License) set the captions, and FFmpeg with libx264 (GPL) encoded the silent walkthrough. Arial and Georgia were rendered using installed system fonts. No font files or capture binaries are distributed. An AI coding assistant supplied the visual labels and captions.

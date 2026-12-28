@@ -1,5 +1,21 @@
 {
  "limits": {
+  "waist": [
+   6.0,
+   7.5
+  ],
+  "hips": [
+   6.0,
+   7.5
+  ],
+  "waist_wide": [
+   32.35,
+   40.44
+  ],
+  "hips_wide": [
+   31.3,
+   39.13
+  ],
   "arms": [
    3.0,
    3.75
@@ -48,6 +64,10 @@
  "from": "96 faithful simulated renders",
  "margin": 1.25,
  "floors": {
+  "waist": 6.0,
+  "hips": 6.0,
+  "waist_wide": 6.0,
+  "hips_wide": 6.0,
   "arms": 3.0,
   "skin": 2.0,
   "colour": 2.5,
